@@ -1,0 +1,20 @@
+package com.zyw.zhuangdian.pojo;
+
+import com.zyw.zhuangdian.enums.MsgCode;
+import com.zyw.zhuangdian.pojo.dto.PageDto;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Resp<T> extends PageDto {
+
+    private String code = MsgCode.MSG_SUCCESS.getCode();
+    private String msg = MsgCode.MSG_SUCCESS.getMsg();
+    private T data;
+}
+

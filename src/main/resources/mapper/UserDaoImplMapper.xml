@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="UserDaoImpl">
+    <insert id="addUser" parameterType="Map">
+        insert into user(
+            uid, username, nickname, password, salt
+            <if test="email != null and email != ''">
+                , email
+            </if>
+            <if test="phone != null and phone != ''">
+                , phone
+            </if>
+        ) values (
+            #{uid},#{username},#{nickname},#{password},#{salt}
+            <if test="email != null and email != ''">
+                ,#{email}
+            </if>
+            <if test="phone != null and phone != ''">
+                , #{phone}
+            </if>
+        )
+    </insert>
+
+    <update id="updateUser" parameterType="Map">
+        update user set status = #{status}
+        <if test="nickname != null and nickname != ''">
+            ,nickname = #{nickname}
+        </if>
+        <if test="password != null and password != ''">
+            ,password = #{password}
+        </if>
+        <if test="salt != null and salt != ''">
+            ,salt = #{salt}
+        </if>
+        <if test="avatar != null and avatar != ''">
+            ,avatar = #{avatar}
+        </if>
+        <if test="birthday != null and birthday != ''">
+            ,birthday = #{birthday}
+        </if>
+        <if test="gender != null and gender != ''">
+            ,gender = #{gender}
+        </if>
+        <if test="email != null and email != ''">
+            ,email = #{email}
+        </if>
+        <if test="phone != null and phone != ''">
+            ,phone = #{phone}
+        </if>
+        <if test="token != null and token != ''">
+            ,token = #{token}
+        </if>
+        <if test="privilege != null and privilege != ''">
+            ,privilege = #{privilege}
+        </if>
+        <if test="status != null and status != ''">
+            ,status = #{status}
+        </if>
+        where id = #{id}
+    </update>
+
+    <select id="listUsers" parameterType="Map" resultType="Map">
+        select t.id,
+               t.uid,
+               t.username,
+               t.nickname,
+               t.password,
+               t.salt,
+               t.avatar,
+               t.birthday,
+               t.gender,
+               t.email,
+               t.phone,
+               t.token,
+               t.privilege,
+               t.create_time,
+               t.create_time createTime
+        from user t
+        where t.status = #{status}
+        <if test="nickname != null and nickname != ''">
+            and nickname = #{nickname}
+        </if>
+        <if test="password != null and password != ''">
+            and password = #{password}
+        </if>
+        <if test="salt != null and salt != ''">
+            and salt = #{salt}
+        </if>
+        <if test="avatar != null and avatar != ''">
+            and avatar = #{avatar}
+        </if>
+        <if test="birthday != null and birthday != ''">
+            and birthday = #{birthday}
+        </if>
+        <if test="gender != null and gender != ''">
+            and gender = #{gender}
+        </if>
+        <if test="email != null and email != ''">
+            and email = #{email}
+        </if>
+        <if test="phone != null and phone != ''">
+            and phone = #{phone}
+        </if>
+        <if test="token != null and token != ''">
+            and token = #{token}
+        </if>
+        <if test="privilege != null and privilege != ''">
+            and privilege = #{privilege}
+        </if>
+        <if test="status != null and status != ''">
+            and status = #{status}
+        </if>
+    </select>
+    <select id="listUsersCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from user t
+        where t.status = #{status}
+        <if test="nickname != null and nickname != ''">
+            and nickname = #{nickname}
+        </if>
+        <if test="password != null and password != ''">
+            and password = #{password}
+        </if>
+        <if test="salt != null and salt != ''">
+            and salt = #{salt}
+        </if>
+        <if test="avatar != null and avatar != ''">
+            and avatar = #{avatar}
+        </if>
+        <if test="birthday != null and birthday != ''">
+            and birthday = #{birthday}
+        </if>
+        <if test="gender != null and gender != ''">
+            and gender = #{gender}
+        </if>
+        <if test="email != null and email != ''">
+            and email = #{email}
+        </if>
+        <if test="phone != null and phone != ''">
+            and phone = #{phone}
+        </if>
+        <if test="token != null and token != ''">
+            and token = #{token}
+        </if>
+        <if test="privilege != null and privilege != ''">
+            and privilege = #{privilege}
+        </if>
+        <if test="status != null and status != ''">
+            and status = #{status}
+        </if>
+    </select>
+</mapper>
