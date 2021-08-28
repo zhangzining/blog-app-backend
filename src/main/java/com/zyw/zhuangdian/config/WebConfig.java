@@ -19,11 +19,16 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+
+        System.out.println(properties);
+
+//        registry.addInterceptor(new JWTInterceptor(properties)).
         registry.addInterceptor(jwtInterceptor).
-                addPathPatterns("/api/user/**").
+                addPathPatterns("/**").
                 excludePathPatterns("/error").
-                excludePathPatterns("/api/user/login").
-                excludePathPatterns("/api/user/register");
+                excludePathPatterns("/user/login").
+                excludePathPatterns("/user/register").
+                excludePathPatterns("/uploads/**");
 
         registry.addInterceptor(new CORSInterceptor()).addPathPatterns("/**");
     }
@@ -33,8 +38,7 @@ public class WebConfig implements WebMvcConfigurer {
 
         //增加静态资源访问
 
-//        registry.addResourceHandler("/api/uploads/**").addResourceLocations(properties.getUpload_file_location());
-//        registry.addResourceHandler("/api/pages/**").addResourceLocations("classpath:/static/");
+        registry.addResourceHandler("/uploads/**").addResourceLocations("file:"+properties.getUpload_file_location());
     }
 
 }

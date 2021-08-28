@@ -9,11 +9,13 @@ import org.springframework.stereotype.Component;
 @Data
 @NoArgsConstructor
 @Component
-@ConfigurationProperties(prefix = "mypwd",ignoreUnknownFields = false)
+@ConfigurationProperties(prefix = "zhuangdian",ignoreUnknownFields = false)
 public class MyProperties {
 
     // 一天 ms
     private int jwt_exp_time = 60*60*24*1000;
 
     private String token_prefix = "zhuangdian ";
+
+    private String upload_file_location = "uploads";
 }

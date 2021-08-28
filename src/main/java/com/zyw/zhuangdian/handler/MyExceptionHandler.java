@@ -2,6 +2,7 @@ package com.zyw.zhuangdian.handler;
 
 import com.zyw.zhuangdian.enums.MsgCode;
 import com.zyw.zhuangdian.exceptions.MyDaoException;
+import com.zyw.zhuangdian.exceptions.TokenInvalidException;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.util.RespUtil;
 import org.slf4j.Logger;
@@ -41,6 +42,15 @@ public class MyExceptionHandler {
     public ResponseEntity handlerMyDaoException(Exception e) {
         logger.warn(e.getMessage());
         return RespUtil.SYSTEM_ERROR(new Resp(MsgCode.MSG_DAO_ERROR.getCode(), MsgCode.MSG_DAO_ERROR.getMsg(), e.getMessage()));
+    }
+
+    /**
+     * 处理token验证抛出异常
+     */
+    @ExceptionHandler(TokenInvalidException.class)
+    public ResponseEntity handlerTokenInvalidException(TokenInvalidException e) {
+        logger.warn(e.getMessage());
+        return RespUtil.UN_AUTH(e.getMsg());
     }
 
 

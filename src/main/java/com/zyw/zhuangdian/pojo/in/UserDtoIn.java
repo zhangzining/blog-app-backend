@@ -1,6 +1,6 @@
 package com.zyw.zhuangdian.pojo.in;
 
-import com.zyw.zhuangdian.pojo.dto.User;
+import com.zyw.zhuangdian.pojo.dto.UserDto;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @ApiModel("用户信息IN")
-public class UserIn extends User {
+public class UserDtoIn extends UserDto {
 
     @ApiModelProperty("是否记住登录")
     private boolean remember;

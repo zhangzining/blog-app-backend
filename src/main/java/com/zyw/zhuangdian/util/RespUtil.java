@@ -19,6 +19,9 @@ public class RespUtil {
     public static ResponseEntity<Resp> OK(Resp data){
         return wrap(data,HttpStatus.OK);
     }
+    public static ResponseEntity<String> OK(String jsonString){
+        return new ResponseEntity<String>(jsonString,HttpStatus.OK);
+    }
 
     public static ResponseEntity<Resp> UN_AUTH(Resp data){
         return wrap(data,HttpStatus.UNAUTHORIZED);

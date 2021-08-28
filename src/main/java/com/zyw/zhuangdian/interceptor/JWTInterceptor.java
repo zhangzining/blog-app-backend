@@ -1,6 +1,9 @@
 package com.zyw.zhuangdian.interceptor;
 
+import com.zyw.zhuangdian.exceptions.TokenInvalidException;
+import com.zyw.zhuangdian.pojo.in.UserDtoIn;
 import com.zyw.zhuangdian.property.MyProperties;
+import com.zyw.zhuangdian.service.UserService;
 import com.zyw.zhuangdian.util.JWTUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,12 +18,16 @@ import javax.servlet.http.HttpServletResponse;
 public class JWTInterceptor extends HandlerInterceptorAdapter {
 
     @Autowired
+    private UserService userService;
+
+
+    @Autowired
     private MyProperties properties;
+
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
 
-//        System.out.println("================="+request.getMethod());
 
         //放行options请求
         if (HttpMethod.OPTIONS.toString().equals(request.getMethod())) {
@@ -31,17 +38,21 @@ public class JWTInterceptor extends HandlerInterceptorAdapter {
         // 获取请求头信息authorization信息
         final String authHeader = request.getHeader(JWTUtil.AUTH_HEADER_KEY);
 
-        if (StringUtils.isEmpty(authHeader) || !StringUtils.startsWith(authHeader, properties.getToken_prefix())) {
+        if (StringUtils.isNoneEmpty(authHeader) && StringUtils.startsWith(authHeader, properties.getToken_prefix())) {
+            try {
+                UserDtoIn in = new UserDtoIn();
+                in.setToken(authHeader.replace(properties.getToken_prefix(), ""));
+                userService.checkToken(in, false);
+                return true;
+            } catch (TokenInvalidException e) {
+                String contextPath = request.getContextPath();
+                response.sendRedirect(contextPath + "/error?error=401");
+                return false;
+            }
+        } else {
             String contextPath = request.getContextPath();
-            response.sendRedirect(contextPath+"/api/error?error=401");
+            response.sendRedirect(contextPath + "/error?error=401");
             return false;
-        }else{
-            return true;
         }
-
-
-        //只检查是否带token，不做合法性检查
-
-
     }
 }

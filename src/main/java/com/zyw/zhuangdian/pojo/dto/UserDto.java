@@ -15,7 +15,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @ApiModel("用户信息")
-public class User extends PageDto{
+public class UserDto extends PageDto{
     @ApiModelProperty("主键id")
     private Long id;
     @ApiModelProperty("用户id 32")

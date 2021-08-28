@@ -4,12 +4,14 @@ import com.zyw.zhuangdian.dao.BaseDao;
 import com.zyw.zhuangdian.dao.UserDao;
 import com.zyw.zhuangdian.exceptions.MyDaoException;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Map;
 
 
 @Repository
+@Transactional
 public class UserDaoImpl extends BaseDao implements UserDao {
     @Override
     public void addUser(Map in) {
