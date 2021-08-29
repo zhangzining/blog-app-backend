@@ -56,9 +56,6 @@
         <if test="privilege != null and privilege != ''">
             ,privilege = #{privilege}
         </if>
-        <if test="status != null and status != ''">
-            ,status = #{status}
-        </if>
         where id = #{id}
     </update>
 
@@ -110,8 +107,9 @@
         <if test="privilege != null and privilege != ''">
             and privilege = #{privilege}
         </if>
-        <if test="status != null and status != ''">
-            and status = #{status}
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
         </if>
     </select>
     <select id="listUsersCount" parameterType="Map" resultType="Map">
@@ -147,9 +145,6 @@
         </if>
         <if test="privilege != null and privilege != ''">
             and privilege = #{privilege}
-        </if>
-        <if test="status != null and status != ''">
-            and status = #{status}
         </if>
     </select>
 </mapper>

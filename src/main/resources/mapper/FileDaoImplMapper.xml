@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="FileDaoImpl">
+    <insert id="addFile" parameterType="Map">
+        insert into file(
+            file_md5, file_name, file_type
+        ) values (
+            #{fileMd5},#{fileName},#{fileType}
+        )
+    </insert>
+
+    <update id="updateFile" parameterType="Map">
+        update file set status = #{status}
+        <if test="fileMd5 != null and fileMd5 != ''">
+            ,file_md5 = #{fileMd5}
+        </if>
+        <if test="fileName != null and fileName != ''">
+            ,file_name = #{fileName}
+        </if>
+        <if test="fileType != null and fileType != ''">
+            ,file_type = #{fileType}
+        </if>
+        where id = #{id}
+    </update>
+
+    <select id="listFiles" parameterType="Map" resultType="Map">
+        select t.id,
+        t.file_md5,
+        t.file_md5 fileMd5,
+        t.file_name,
+        t.file_name fileName,
+        t.file_type,
+        t.file_type fileType,
+        t.create_time,
+        t.create_time createTime
+        from file t
+        where t.status = #{status}
+        <if test="fileMd5 != null and fileMd5 != ''">
+            and file_md5 = #{fileMd5}
+        </if>
+        <if test="fileName != null and fileName != ''">
+            and file_name = #{fileName}
+        </if>
+        <if test="fileType != null and fileType != ''">
+            and file_type = #{fileType}
+        </if>
+        <if test="id != null and id != ''">
+            and id = #{id}
+        </if>
+        <if test="id != null and id != ''">
+            and id = #{id}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listFilesCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from file t
+        where t.status = #{status}
+        <if test="fileMd5 != null and fileMd5 != ''">
+            and file_md5 = #{fileMd5}
+        </if>
+        <if test="fileName != null and fileName != ''">
+            and file_name = #{fileName}
+        </if>
+        <if test="fileType != null and fileType != ''">
+            and file_type = #{fileType}
+        </if>
+        <if test="id != null and id != ''">
+            and id = #{id}
+        </if>
+    </select>
+</mapper>

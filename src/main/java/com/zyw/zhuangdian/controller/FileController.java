@@ -3,6 +3,7 @@ package com.zyw.zhuangdian.controller;
 import com.alibaba.fastjson.JSONObject;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.FileDto;
+import com.zyw.zhuangdian.pojo.in.FileDtoIn;
 import com.zyw.zhuangdian.service.FileService;
 import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
@@ -28,7 +29,7 @@ public class FileController {
         Assert.hasKeyAndValue(json,"fileName","文件名不能为空");
         Assert.hasKeyAndValue(json,"fileType","文件类型不能为空");
 
-        FileDto in = BeanConvertUtil.covertBean(json, FileDto.class);
+        FileDtoIn in = BeanConvertUtil.covertBean(json, FileDtoIn.class);
         Resp<FileDto> resp = fileService.saveBase64Image(in);
         return RespUtil.OK(resp);
     }
