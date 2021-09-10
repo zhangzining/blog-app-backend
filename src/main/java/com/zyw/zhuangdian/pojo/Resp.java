@@ -16,5 +16,11 @@ public class Resp<T> extends PageDto {
     private String code = MsgCode.MSG_SUCCESS.getCode();
     private String msg = MsgCode.MSG_SUCCESS.getMsg();
     private T data;
+
+    public Resp(MsgCode msgCode) {
+        this.code = msgCode.getCode();
+        this.msg = msgCode.getMsg();
+        this.data = null;
+    }
 }
 

@@ -22,7 +22,6 @@ public class WebConfig implements WebMvcConfigurer {
 
         System.out.println(properties);
 
-//        registry.addInterceptor(new JWTInterceptor(properties)).
         registry.addInterceptor(jwtInterceptor).
                 addPathPatterns("/**").
                 excludePathPatterns("/error").

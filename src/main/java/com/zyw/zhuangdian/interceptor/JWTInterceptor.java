@@ -45,13 +45,11 @@ public class JWTInterceptor extends HandlerInterceptorAdapter {
                 userService.checkToken(in, false);
                 return true;
             } catch (TokenInvalidException e) {
-                String contextPath = request.getContextPath();
-                response.sendRedirect(contextPath + "/error?error=401");
+                request.getRequestDispatcher("/error?error=401").forward(request,response);
                 return false;
             }
         } else {
-            String contextPath = request.getContextPath();
-            response.sendRedirect(contextPath + "/error?error=401");
+            request.getRequestDispatcher( "/error?error=401").forward(request,response);
             return false;
         }
     }

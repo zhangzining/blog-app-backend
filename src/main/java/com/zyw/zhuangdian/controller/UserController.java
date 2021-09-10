@@ -35,20 +35,20 @@ public class UserController {
     private MyProperties properties;
 
     @RequestMapping(value = "/listUsers",method = RequestMethod.POST)
-    public ResponseEntity listUsers(@RequestBody JSONObject json){
+    public ResponseEntity<Resp<?>> listUsers(@RequestBody JSONObject json){
         UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
         Resp<List<UserDtoOut>> resp = userService.listUsers(in);
         return RespUtil.OK(resp);
     }
 
     @RequestMapping(value = "/register", method = RequestMethod.POST)
-    public ResponseEntity register(@RequestBody JSONObject json) {
+    public ResponseEntity<Resp<?>> register(@RequestBody JSONObject json) {
 
         Assert.hasKeyAndValue(json, "username", "用户名不能为空");
         Assert.hasKeyAndValue(json, "password", "密码不能为空");
 
         UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
-        Resp<Void> resp = userService.addUser(in);
+         userService.addUser(in);
 
         in.harmless();
         Resp<List<UserDtoOut>> userBack = userService.listUsers(in);
@@ -60,7 +60,7 @@ public class UserController {
     }
 
     @RequestMapping(value = "/login", method = RequestMethod.POST)
-    public ResponseEntity login(@RequestBody JSONObject json) {
+    public ResponseEntity<Resp<?>> login(@RequestBody JSONObject json) {
 
         Assert.hasKeyAndValue(json, "username", "用户名不能为空");
         Assert.hasKeyAndValue(json, "password", "密码不能为空");
@@ -105,7 +105,7 @@ public class UserController {
     }
 
     @RequestMapping(value = "/flush", method = RequestMethod.POST)
-    public ResponseEntity flush(HttpServletRequest request, @RequestBody JSONObject json) {
+    public ResponseEntity<Resp<?>> flush(HttpServletRequest request, @RequestBody JSONObject json) {
         String token = request.getHeader(JWTUtil.AUTH_HEADER_KEY);
         token = token.replace(properties.getToken_prefix(), "");
 
@@ -117,4 +117,6 @@ public class UserController {
         Resp<UserDtoOut> res = userService.checkToken(in, true);
         return RespUtil.OK(res);
     }
+
+
 }
