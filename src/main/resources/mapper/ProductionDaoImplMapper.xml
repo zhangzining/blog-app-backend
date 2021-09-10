@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="ProductionDaoImpl">
+    <insert id="addProduction" parameterType="Map">
+        insert into production(`title`,
+                               `brand`,
+                               `type`,
+                               `size`,
+                               `price`,
+                               `usage`,
+                               `for_skin`)
+        values (#{title},
+                #{brand},
+                #{type},
+                #{size},
+                #{price},
+                #{usage},
+                #{forSkin})
+    </insert>
+
+    <update id="updateProduction" parameterType="Map">
+        update production t set status = #{status}
+        <if test="title != null and title != ''">
+            , t.title = #{title}
+        </if>
+        <if test="brand != null and brand != ''">
+            , t.brand = #{brand}
+        </if>
+        <if test="type != null and type != ''">
+            , t.type = #{type}
+        </if>
+        <if test="size != null and size != ''">
+            , t.size = #{size}
+        </if>
+        <if test="price != null and price != ''">
+            , t.price = #{price}
+        </if>
+        <if test="usage != null and usage != ''">
+            , t.usage = #{usage}
+        </if>
+        <if test="forSkin != null and forSkin != ''">
+            , t.for_skin = #{forSkin}
+        </if>
+        where t.pid = #{pid}
+    </update>
+
+    <select id="listProductions" parameterType="Map" resultType="Map">
+        select t.pid,
+        t.title,
+        t.brand,
+        t.type,
+        t.size,
+        t.price,
+        t.usage,
+        t.for_skin,
+        t.for_skin forSkin,
+        from production t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="brand != null and brand != ''">
+            and t.brand = #{brand}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="size != null and size != ''">
+            and t.size = #{size}
+        </if>
+        <if test="price != null and price != ''">
+            and t.price = #{price}
+        </if>
+        <if test="usage != null and usage != ''">
+            and t.usage = #{usage}
+        </if>
+        <if test="forSkin != null and forSkin != ''">
+            and t.for_skin = #{forSkin}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listProductionsCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from production t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="brand != null and brand != ''">
+            and t.brand = #{brand}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="size != null and size != ''">
+            and t.size = #{size}
+        </if>
+        <if test="price != null and price != ''">
+            and t.price = #{price}
+        </if>
+        <if test="usage != null and usage != ''">
+            and t.usage = #{usage}
+        </if>
+        <if test="forSkin != null and forSkin != ''">
+            and t.for_skin = #{forSkin}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+    </select>
+</mapper>

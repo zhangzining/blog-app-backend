@@ -25,38 +25,44 @@
     </insert>
 
     <update id="updateUser" parameterType="Map">
-        update user set status = #{status}
+        update user t set status = #{status}
         <if test="nickname != null and nickname != ''">
-            ,nickname = #{nickname}
+            ,t.nickname = #{nickname}
         </if>
         <if test="password != null and password != ''">
-            ,password = #{password}
+            ,t.password = #{password}
         </if>
         <if test="salt != null and salt != ''">
-            ,salt = #{salt}
+            ,t.salt = #{salt}
         </if>
         <if test="avatar != null and avatar != ''">
-            ,avatar = #{avatar}
+            ,t.avatar = #{avatar}
         </if>
         <if test="birthday != null and birthday != ''">
-            ,birthday = #{birthday}
+            ,t.birthday = #{birthday}
         </if>
         <if test="gender != null and gender != ''">
-            ,gender = #{gender}
+            ,t.gender = #{gender}
         </if>
         <if test="email != null and email != ''">
-            ,email = #{email}
+            ,t.email = #{email}
         </if>
         <if test="phone != null and phone != ''">
-            ,phone = #{phone}
+            ,t.phone = #{phone}
         </if>
         <if test="token != null and token != ''">
-            ,token = #{token}
+            ,t.token = #{token}
         </if>
         <if test="privilege != null and privilege != ''">
-            ,privilege = #{privilege}
+            ,t.privilege = #{privilege}
         </if>
-        where id = #{id}
+        <if test="description != null">
+            ,t.description = #{description}
+        </if>
+        <if test="skinType != null">
+            ,t.skin_type = #{skinType}
+        </if>
+        where t.id = #{id}
     </update>
 
     <select id="listUsers" parameterType="Map" resultType="Map">
@@ -73,39 +79,41 @@
                t.phone,
                t.token,
                t.privilege,
+               t.description,
+               t.skin_type skinType,
                t.create_time,
                t.create_time createTime
         from user t
         where t.status = #{status}
         <if test="nickname != null and nickname != ''">
-            and nickname = #{nickname}
+            and t.nickname = #{nickname}
         </if>
         <if test="password != null and password != ''">
-            and password = #{password}
+            and t.password = #{password}
         </if>
         <if test="salt != null and salt != ''">
-            and salt = #{salt}
+            and t.salt = #{salt}
         </if>
         <if test="avatar != null and avatar != ''">
-            and avatar = #{avatar}
+            and t.avatar = #{avatar}
         </if>
         <if test="birthday != null and birthday != ''">
-            and birthday = #{birthday}
+            and t.birthday = #{birthday}
         </if>
         <if test="gender != null and gender != ''">
-            and gender = #{gender}
+            and t.gender = #{gender}
         </if>
         <if test="email != null and email != ''">
-            and email = #{email}
+            and t.email = #{email}
         </if>
         <if test="phone != null and phone != ''">
-            and phone = #{phone}
+            and t.phone = #{phone}
         </if>
         <if test="token != null and token != ''">
-            and token = #{token}
+            and t.token = #{token}
         </if>
         <if test="privilege != null and privilege != ''">
-            and privilege = #{privilege}
+            and t.privilege = #{privilege}
         </if>
         order by t.create_time desc
         <if test="page != -1 and page != null ">
@@ -117,34 +125,37 @@
         from user t
         where t.status = #{status}
         <if test="nickname != null and nickname != ''">
-            and nickname = #{nickname}
+            and t.nickname = #{nickname}
         </if>
         <if test="password != null and password != ''">
-            and password = #{password}
+            and t.password = #{password}
         </if>
         <if test="salt != null and salt != ''">
-            and salt = #{salt}
+            and t.salt = #{salt}
         </if>
         <if test="avatar != null and avatar != ''">
-            and avatar = #{avatar}
+            and t.avatar = #{avatar}
         </if>
         <if test="birthday != null and birthday != ''">
-            and birthday = #{birthday}
+            and t.birthday = #{birthday}
         </if>
         <if test="gender != null and gender != ''">
-            and gender = #{gender}
+            and t.gender = #{gender}
         </if>
         <if test="email != null and email != ''">
-            and email = #{email}
+            and t.email = #{email}
         </if>
         <if test="phone != null and phone != ''">
-            and phone = #{phone}
+            and t.phone = #{phone}
         </if>
         <if test="token != null and token != ''">
-            and token = #{token}
+            and t.token = #{token}
         </if>
         <if test="privilege != null and privilege != ''">
-            and privilege = #{privilege}
+            and t.privilege = #{privilege}
+        </if>
+        <if test="skinType != null and skinType != ''">
+            and t.skin_type = #{skinType}
         </if>
     </select>
 </mapper>

@@ -14,7 +14,7 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel("用户信息")
+@ApiModel("文件表")
 public class FileDto extends PageDto{
     @ApiModelProperty("主键id")
     private Long id;
@@ -24,7 +24,7 @@ public class FileDto extends PageDto{
     private String fileName;
     @ApiModelProperty("保存的文件扩展名 10")
     private String fileType;
-    @ApiModelProperty("记录状态 0 正常 1 失效")
+    @ApiModelProperty("记录状态 0 失效 1 有效")
     private int status = ServiceConstant.STATUS_VALID;
     @ApiModelProperty("创建时间")
     private Date createTime;

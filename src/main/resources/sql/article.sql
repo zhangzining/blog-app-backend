@@ -1,0 +1,11 @@
+CREATE TABLE `article`
+(
+    `aid`         bigint(20)  NOT NULL AUTO_INCREMENT COMMENT '主键id',
+    `publisher`   varchar(32) NOT NULL COMMENT '创建者id',
+    `title`       varchar(50) NOT NULL COMMENT '标题',
+    `content`     text        NOT NULL COMMENT '内容',
+    `status`      tinyint(4)  NOT NULL DEFAULT '1' COMMENT '记录状态 0 失效 1 可见 2 隐藏',
+    `create_time` timestamp   NULL     DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (`aid`)
+) ENGINE = InnoDB
+  DEFAULT CHARSET = utf8mb4 COMMENT ='文章表'

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="CommentDaoImpl">
+    <insert id="addComment" parameterType="Map">
+        insert into comments(`aid`,
+                            `uid`,
+                            `content`,
+                            `pics`)
+        values (#{aid},
+                #{uid},
+                #{content},
+                #{pics})
+    </insert>
+
+    <update id="updateComment" parameterType="Map">
+        update comments t set status = #{status}
+        <if test="aid != null and aid != ''">
+            , t.aid = #{aid}
+        </if>
+        <if test="uid != null and uid != ''">
+            , t.uid = #{uid}
+        </if>
+        <if test="content != null and content != ''">
+            , t.content = #{content}
+        </if>
+        <if test="pics != null and pics != ''">
+            , t.pics = #{pics}
+        </if>
+        where t.cid = #{cid}
+    </update>
+
+    <select id="listComments" parameterType="Map" resultType="Map">
+        select t.cid,
+        t.aid,
+        t.uid,
+        t.content,
+        t.pics,
+        from comments t
+        where t.status = #{status}
+        <if test="aid != null and aid != ''">
+            and t.aid = #{aid}
+        </if>
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="content != null and content != ''">
+            and t.content = #{content}
+        </if>
+        <if test="pics != null and pics != ''">
+            and t.pics = #{pics}
+        </if>
+        <if test="cid != null and cid != ''">
+            and t.cid = #{cid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listCommentsCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from comments t
+        where t.status = #{status}
+        <if test="aid != null and aid != ''">
+            and t.aid = #{aid}
+        </if>
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="content != null and content != ''">
+            and t.content = #{content}
+        </if>
+        <if test="pics != null and pics != ''">
+            and t.pics = #{pics}
+        </if>
+        <if test="cid != null and cid != ''">
+            and t.cid = #{cid}
+        </if>
+    </select>
+</mapper>

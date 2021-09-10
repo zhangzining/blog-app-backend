@@ -23,11 +23,11 @@
         <if test="fileType != null and fileType != ''">
             ,file_type = #{fileType}
         </if>
-        where id = #{id}
+        where fid = #{fid}
     </update>
 
     <select id="listFiles" parameterType="Map" resultType="Map">
-        select t.id,
+        select t.fid,
         t.file_md5,
         t.file_md5 fileMd5,
         t.file_name,
@@ -39,19 +39,16 @@
         from file t
         where t.status = #{status}
         <if test="fileMd5 != null and fileMd5 != ''">
-            and file_md5 = #{fileMd5}
+            and t.file_md5 = #{fileMd5}
         </if>
         <if test="fileName != null and fileName != ''">
-            and file_name = #{fileName}
+            and t.file_name = #{fileName}
         </if>
         <if test="fileType != null and fileType != ''">
-            and file_type = #{fileType}
+            and t.file_type = #{fileType}
         </if>
         <if test="id != null and id != ''">
-            and id = #{id}
-        </if>
-        <if test="id != null and id != ''">
-            and id = #{id}
+            and t.fid = #{fid}
         </if>
         order by t.create_time desc
         <if test="page != -1 and page != null ">
@@ -63,16 +60,16 @@
         from file t
         where t.status = #{status}
         <if test="fileMd5 != null and fileMd5 != ''">
-            and file_md5 = #{fileMd5}
+            and t.file_md5 = #{fileMd5}
         </if>
         <if test="fileName != null and fileName != ''">
-            and file_name = #{fileName}
+            and t.file_name = #{fileName}
         </if>
         <if test="fileType != null and fileType != ''">
-            and file_type = #{fileType}
+            and t.file_type = #{fileType}
         </if>
         <if test="id != null and id != ''">
-            and id = #{id}
+            and t.fid = #{fid}
         </if>
     </select>
 </mapper>
