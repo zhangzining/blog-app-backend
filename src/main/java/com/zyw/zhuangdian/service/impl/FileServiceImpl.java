@@ -1,5 +1,6 @@
 package com.zyw.zhuangdian.service.impl;
 
+import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.FileDao;
 import com.zyw.zhuangdian.enums.MsgCode;
 import com.zyw.zhuangdian.pojo.Resp;
@@ -19,6 +20,7 @@ import org.springframework.util.DigestUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -32,6 +34,33 @@ public class FileServiceImpl implements FileService {
 
     @Autowired
     private FileDao fileDao;
+
+    @Override
+    public Resp<Void> deleteFiles(FileDtoIn in) {
+        Resp<Void> resp = new Resp<>();
+        in.setStatus(ServiceConstant.STATUS_INVALID);
+        if (in.getFileIds()!=null && in.getFileIds().size()!=0) {
+            fileDao.updateFile(BeanConvertUtil.beanCovertMap(in));
+        }
+        return resp;
+    }
+
+    @Override
+    public Resp<List<FileDto>> listFiles(FileDto in) {
+        Resp<List<FileDto>> resp = new Resp<>();
+        int count = fileDao.listFilesCount(BeanConvertUtil.beanCovertMap(in));
+        List<FileDto> fileDtos = new ArrayList<>();
+        if (count > 0){
+            fileDtos = BeanConvertUtil.covertBeanList(
+                    fileDao.listFiles(BeanConvertUtil.beanCovertMap(in)),FileDto.class);
+            resp.setData(fileDtos);
+        }
+        resp.setTotal(count);
+        resp.setRecords((int) Math.ceil((double)count / (double)in.getRow()));
+        resp.setPage(in.getPage());
+        resp.setRow(in.getRow());
+        return resp;
+    }
 
     @Override
     public Resp<FileDto> saveBase64Image(FileDtoIn in) {

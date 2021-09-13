@@ -23,7 +23,16 @@
         <if test="fileType != null and fileType != ''">
             ,file_type = #{fileType}
         </if>
-        where fid = #{fid}
+        where 1 = 1
+        <if test="fid != null and fid != ''">
+            and fid = #{fid}
+        </if>
+        <if test="fileIds != null">
+            and fid in
+            <foreach collection="fileIds" item="id" open="(" close=")" separator=",">
+                #{id}
+            </foreach>
+        </if>
     </update>
 
     <select id="listFiles" parameterType="Map" resultType="Map">
@@ -47,7 +56,7 @@
         <if test="fileType != null and fileType != ''">
             and t.file_type = #{fileType}
         </if>
-        <if test="id != null and id != ''">
+        <if test="fid != null and fid != ''">
             and t.fid = #{fid}
         </if>
         order by t.create_time desc

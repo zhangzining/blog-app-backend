@@ -18,5 +18,7 @@ public class UserDtoIn extends UserDto {
 
     @ApiModelProperty("是否记住登录")
     private boolean remember;
+    @ApiModelProperty("验证码")
+    private String verifyCode;
 
 }

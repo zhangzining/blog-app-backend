@@ -10,11 +10,9 @@ import org.springframework.context.annotation.Configuration;
 import java.nio.charset.StandardCharsets;
 
 @Configuration
-public class JSONConvertre {
+public class JSONConverter {
     @Bean
-    public HttpMessageConverters fastJosnMessageConverter(){
-//      -->  HttpMessageConverters(new FastJsonHttpMessageConverter(new FastJsonConfig()));
-
+    public HttpMessageConverters fastJsonMessageConverter(){
         FastJsonHttpMessageConverter fastJsonHttpMessageConverter = new FastJsonHttpMessageConverter();
         FastJsonConfig fastJsonConfig = new FastJsonConfig();
 
@@ -39,7 +37,6 @@ public class JSONConvertre {
         fastJsonConfig.setSerializerFeatures(serializerFeatures);
 
         fastJsonConfig.setCharset(StandardCharsets.UTF_8);
-
 
 
         fastJsonHttpMessageConverter.setFastJsonConfig(fastJsonConfig);

@@ -27,6 +27,9 @@ public class WebConfig implements WebMvcConfigurer {
                 excludePathPatterns("/error").
                 excludePathPatterns("/user/login").
                 excludePathPatterns("/user/register").
+                excludePathPatterns("/user/getVerifyCode").
+                excludePathPatterns("/user/forget").
+                excludePathPatterns("/user/flush").
                 excludePathPatterns("/uploads/**");
 
         registry.addInterceptor(new CORSInterceptor()).addPathPatterns("/**");

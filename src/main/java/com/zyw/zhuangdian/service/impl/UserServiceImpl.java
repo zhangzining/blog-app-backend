@@ -49,6 +49,11 @@ public class UserServiceImpl implements UserService {
     public Resp<Void> updateUser(UserDtoIn in) {
         Resp<Void> resp = new Resp<>();
 
+        if (StringUtils.isNotBlank(in.getPassword())){
+            in.setSalt(BCrypt.gensalt());
+            in.setPassword(BCrypt.hashpw(in.getPassword(),in.getSalt()));
+        }
+
         userDao.updateUser(BeanConvertUtil.beanCovertMap(in));
         return resp;
     }
@@ -82,43 +87,20 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Resp<UserDtoOut> checkToken(UserDtoIn in, boolean flush) {
+    public Resp<List<UserDtoOut>> listUsersForLogin(UserDtoIn in) {
+        Resp<List<UserDtoOut>> resp = new Resp<>();
 
-        Resp<List<UserDtoOut>> resp = listUsers(in);
-        if (resp.getTotal() != 1 || StringUtils.isBlank(in.getToken())) {
-            throw new TokenInvalidException(MsgCode.MSG_UN_AUTH);
+        int count = userDao.listUsersCountForLogin(BeanConvertUtil.beanCovertMap(in));
+        if (count > 0){
+            List<Map> users = userDao.listUsersForLogin(BeanConvertUtil.beanCovertMap(in));
+            resp.setData(BeanConvertUtil.covertBeanList(users, UserDtoOut.class));
         }
 
-        UserDtoOut out = resp.getData().get(0);
-        String token = in.getToken();
+        resp.setTotal(count);
+        resp.setRecords((int) Math.ceil((double)count / (double)in.getRow()));
+        resp.setPage(in.getPage());
+        resp.setRow(in.getRow());
 
-        if (JWTUtil.verify(token, out.getUid(), out.getSalt()) && !JWTUtil.isExpiration(token)) {
-            if (flush) {
-                // 刷新 token
-                if (!in.isRemember()) {
-                    token = JWTUtil.sign(
-                            out.getUid(), out.getSalt(),
-                            new Date(System.currentTimeMillis() + properties.getJwt_exp_time()));
-                    logger.info("exp_time: 一天");
-                } else {
-                    token = JWTUtil.sign(
-                            out.getUid(), out.getSalt(),
-                            new Date(System.currentTimeMillis() + 7L * properties.getJwt_exp_time()));
-                    logger.info("exp_time: 七天");
-                }
-                out.setToken(token);
-                in.setToken(token);
-                in.setId(out.getId());
-                updateUser(in);
-            }
-            out.harmless();
-            Resp<UserDtoOut> res = new Resp<>();
-            res.setData(out);
-            return res;
-        } else {
-            throw new TokenInvalidException(MsgCode.MSG_WRONG_LOGIN);
-        }
+        return resp;
     }
-
-
 }

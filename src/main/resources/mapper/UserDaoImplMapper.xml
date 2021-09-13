@@ -38,7 +38,7 @@
         <if test="avatar != null and avatar != ''">
             ,t.avatar = #{avatar}
         </if>
-        <if test="birthday != null and birthday != ''">
+        <if test="birthday != null">
             ,t.birthday = #{birthday}
         </if>
         <if test="gender != null and gender != ''">
@@ -50,9 +50,6 @@
         <if test="phone != null and phone != ''">
             ,t.phone = #{phone}
         </if>
-        <if test="token != null and token != ''">
-            ,t.token = #{token}
-        </if>
         <if test="privilege != null and privilege != ''">
             ,t.privilege = #{privilege}
         </if>
@@ -62,7 +59,7 @@
         <if test="skinType != null">
             ,t.skin_type = #{skinType}
         </if>
-        where t.id = #{id}
+        where t.uid = #{uid}
     </update>
 
     <select id="listUsers" parameterType="Map" resultType="Map">
@@ -77,7 +74,6 @@
                t.gender,
                t.email,
                t.phone,
-               t.token,
                t.privilege,
                t.description,
                t.skin_type skinType,
@@ -85,8 +81,14 @@
                t.create_time createTime
         from user t
         where t.status = #{status}
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
         <if test="nickname != null and nickname != ''">
             and t.nickname = #{nickname}
+        </if>
+        <if test="username != null and username != ''">
+            and t.username = #{username}
         </if>
         <if test="password != null and password != ''">
             and t.password = #{password}
@@ -97,7 +99,7 @@
         <if test="avatar != null and avatar != ''">
             and t.avatar = #{avatar}
         </if>
-        <if test="birthday != null and birthday != ''">
+        <if test="birthday != null">
             and t.birthday = #{birthday}
         </if>
         <if test="gender != null and gender != ''">
@@ -109,11 +111,35 @@
         <if test="phone != null and phone != ''">
             and t.phone = #{phone}
         </if>
-        <if test="token != null and token != ''">
-            and t.token = #{token}
-        </if>
         <if test="privilege != null and privilege != ''">
             and t.privilege = #{privilege}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listUsersForLogin" parameterType="Map" resultType="Map">
+        select t.id,
+               t.uid,
+               t.username,
+               t.nickname,
+               t.password,
+               t.salt,
+               t.avatar,
+               t.birthday,
+               t.gender,
+               t.email,
+               t.phone,
+               t.privilege,
+               t.description,
+               t.skin_type skinType,
+               t.create_time,
+               t.create_time createTime
+        from user t
+        where t.status = #{status}
+        <if test="username != null and username != ''">
+            and (t.phone = #{username} or t.email = #{username})
         </if>
         order by t.create_time desc
         <if test="page != -1 and page != null ">
@@ -124,6 +150,12 @@
         select count(1) count
         from user t
         where t.status = #{status}
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="username != null and username != ''">
+            and t.username = #{username}
+        </if>
         <if test="nickname != null and nickname != ''">
             and t.nickname = #{nickname}
         </if>
@@ -136,7 +168,7 @@
         <if test="avatar != null and avatar != ''">
             and t.avatar = #{avatar}
         </if>
-        <if test="birthday != null and birthday != ''">
+        <if test="birthday != null">
             and t.birthday = #{birthday}
         </if>
         <if test="gender != null and gender != ''">
@@ -148,11 +180,19 @@
         <if test="phone != null and phone != ''">
             and t.phone = #{phone}
         </if>
-        <if test="token != null and token != ''">
-            and t.token = #{token}
-        </if>
         <if test="privilege != null and privilege != ''">
             and t.privilege = #{privilege}
+        </if>
+        <if test="skinType != null and skinType != ''">
+            and t.skin_type = #{skinType}
+        </if>
+    </select>
+    <select id="listUsersCountForLogin" parameterType="Map" resultType="Map">
+        select count(1) count
+        from user t
+        where t.status = #{status}
+        <if test="username != null and username != ''">
+            and (t.phone = #{username} or t.email = #{username})
         </if>
         <if test="skinType != null and skinType != ''">
             and t.skin_type = #{skinType}

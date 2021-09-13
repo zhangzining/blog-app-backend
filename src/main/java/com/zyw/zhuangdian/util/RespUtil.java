@@ -19,6 +19,10 @@ public class RespUtil {
     public static ResponseEntity<Resp<?>> OK(Resp<?> data){
         return wrap(data,HttpStatus.OK);
     }
+    public static ResponseEntity<Resp<?>> OK(MsgCode msg){
+        Resp<?> resp= new Resp<>(msg.getCode(), msg.getMsg(), null);
+        return wrap(resp,HttpStatus.OK);
+    }
     public static ResponseEntity<String> OK(String jsonString){
         return new ResponseEntity<>(jsonString,HttpStatus.OK);
     }

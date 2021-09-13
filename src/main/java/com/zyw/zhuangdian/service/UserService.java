@@ -11,5 +11,6 @@ public interface UserService {
     Resp<Void> updateUser(UserDtoIn user);
     Resp<Void> deleteUser(UserDtoIn user);
     Resp<List<UserDtoOut>> listUsers(UserDtoIn user);
-    Resp<UserDtoOut> checkToken(UserDtoIn user, boolean flush);
+    Resp<List<UserDtoOut>> listUsersForLogin(UserDtoIn user);
+
 }

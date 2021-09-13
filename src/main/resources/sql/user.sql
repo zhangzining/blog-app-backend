@@ -11,7 +11,6 @@ CREATE TABLE `user`
     `gender`      tinyint(4) DEFAULT NULL COMMENT '性别',
     `email`       varchar(40) CHARACTER SET utf8  DEFAULT NULL COMMENT '邮箱',
     `phone`       varchar(20) CHARACTER SET utf8  DEFAULT NULL COMMENT '手机号',
-    `token`       varchar(250) CHARACTER SET utf8 DEFAULT NULL COMMENT 'token',
     `description` varchar(50) CHARACTER SET utf8  DEFAULT NULL COMMENT '个性签名',
     `skin_type`   varchar(30) CHARACTER SET utf8  DEFAULT NULL COMMENT '用户肤质',
     `privilege`   tinyint(4) NOT NULL DEFAULT '1' COMMENT '用户权限 0 禁用 1 普通 2 管理员 3 admin',
