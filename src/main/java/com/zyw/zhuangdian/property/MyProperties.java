@@ -13,9 +13,20 @@ import org.springframework.stereotype.Component;
 public class MyProperties {
 
     // 一天 ms
-    private int jwt_exp_time = 60*60*24*1000;
+    private int jwtExpTime = 60*60*24*1000;
 
-    private String token_prefix = "zhuangdian ";
+    // 5 分钟
+    private long verifyCodeExpTimeMin = 5;
+
+    private String tokenPrefix = "zhuangdian ";
+
+    private String cacheVerifyCodePrefix="VERIFY_CODE-";
+
+    private String cacheTokenPrefix="TOKEN-";
 
     private String upload_file_location = "uploads";
+
+    public long getCacheJwtExpTime(){
+        return jwtExpTime/60000;
+    }
 }

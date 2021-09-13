@@ -3,6 +3,7 @@ package com.zyw.zhuangdian.interceptor;
 import com.zyw.zhuangdian.exceptions.TokenInvalidException;
 import com.zyw.zhuangdian.pojo.in.UserDtoIn;
 import com.zyw.zhuangdian.property.MyProperties;
+import com.zyw.zhuangdian.service.CacheService;
 import com.zyw.zhuangdian.service.UserService;
 import com.zyw.zhuangdian.util.JWTUtil;
 import org.apache.commons.lang3.StringUtils;
@@ -18,8 +19,7 @@ import javax.servlet.http.HttpServletResponse;
 public class JWTInterceptor extends HandlerInterceptorAdapter {
 
     @Autowired
-    private UserService userService;
-
+    private CacheService cacheService;
 
     @Autowired
     private MyProperties properties;
@@ -38,18 +38,18 @@ public class JWTInterceptor extends HandlerInterceptorAdapter {
         // 获取请求头信息authorization信息
         final String authHeader = request.getHeader(JWTUtil.AUTH_HEADER_KEY);
 
-        if (StringUtils.isNoneEmpty(authHeader) && StringUtils.startsWith(authHeader, properties.getToken_prefix())) {
-            try {
-                UserDtoIn in = new UserDtoIn();
-                in.setToken(authHeader.replace(properties.getToken_prefix(), ""));
-                userService.checkToken(in, false);
+        if (StringUtils.isNoneEmpty(authHeader) && StringUtils.startsWith(authHeader, properties.getTokenPrefix())) {
+            String token = authHeader.replace(properties.getTokenPrefix(), "");
+            String uid = JWTUtil.getUserId(token);
+            String key = properties.getCacheTokenPrefix() + uid;
+            if (cacheService.hasKey(key)) {
                 return true;
-            } catch (TokenInvalidException e) {
-                request.getRequestDispatcher("/error?error=401").forward(request,response);
+            } else {
+                request.getRequestDispatcher("/error?error=401").forward(request, response);
                 return false;
             }
         } else {
-            request.getRequestDispatcher( "/error?error=401").forward(request,response);
+            request.getRequestDispatcher("/error?error=401").forward(request, response);
             return false;
         }
     }
