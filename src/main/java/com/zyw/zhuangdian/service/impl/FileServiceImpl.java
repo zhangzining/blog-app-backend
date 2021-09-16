@@ -73,10 +73,13 @@ public class FileServiceImpl implements FileService {
             String base64String = in.getBase64File();
             if (base64String.contains("data:image/png;")){
                 base64String = base64String.replace("data:image/png;base64,","");
+                in.setFileType("png");
             }else if (base64String.contains("data:image/jpeg;")){
                 base64String = base64String.replace("data:image/jpeg;base64,","");
+                in.setFileType("jpeg");
             }else if (base64String.contains("data:image/gif;")){
                 base64String = base64String.replace("data:image/gif;base64,","");
+                in.setFileType("gif");
             }else{
                 throw new IllegalArgumentException("不支持的图片格式");
             }
@@ -151,7 +154,7 @@ public class FileServiceImpl implements FileService {
         if (StringUtils.isBlank(in.getFileType())){
             throw new IllegalArgumentException("文件类型不能为空");
         }
-
+        // 计算md5
         String md5 = DigestUtils.md5DigestAsHex(data);
         FileDto check = new FileDto();
         check.setFileMd5(md5);

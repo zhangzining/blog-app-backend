@@ -28,8 +28,6 @@ public class FileController {
     @RequestMapping(value = "saveImage",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> saveBase64Image(@RequestBody JSONObject json){
         Assert.hasKeyAndValue(json,"base64File","文件内容不能为空");
-        Assert.hasKeyAndValue(json,"fileName","文件名不能为空");
-        Assert.hasKeyAndValue(json,"fileType","文件类型不能为空");
 
         FileDtoIn in = BeanConvertUtil.covertBean(json, FileDtoIn.class);
         Resp<FileDto> resp = fileService.saveBase64Image(in);

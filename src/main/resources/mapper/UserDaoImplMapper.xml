@@ -26,6 +26,9 @@
 
     <update id="updateUser" parameterType="Map">
         update user t set status = #{status}
+        <if test="username != null and username != ''">
+            ,t.username = #{username}
+        </if>
         <if test="nickname != null and nickname != ''">
             ,t.nickname = #{nickname}
         </if>

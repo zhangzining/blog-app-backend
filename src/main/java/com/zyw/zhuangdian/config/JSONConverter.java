@@ -20,13 +20,13 @@ public class JSONConverter {
                 //    输出key是包含双引号
 //                SerializerFeature.QuoteFieldNames,
                 //    是否输出为null的字段,若为null 则显示该字段
-                SerializerFeature.WriteMapNullValue,
-                //    数值字段如果为null，则输出为0
-                SerializerFeature.WriteNullNumberAsZero,
+//                SerializerFeature.WriteMapNullValue,
+//                    数值字段如果为null，则输出为0
+//                SerializerFeature.WriteNullNumberAsZero,
                 //     List字段如果为null,输出为[],而非null
                 SerializerFeature.WriteNullListAsEmpty,
                 //    字符类型字段如果为null,输出为"",而非null
-                SerializerFeature.WriteNullStringAsEmpty,
+//                SerializerFeature.WriteNullStringAsEmpty,
                 //    Boolean字段如果为null,输出为false,而非null
                 SerializerFeature.WriteNullBooleanAsFalse,
                 //    Date的日期转换器

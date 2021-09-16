@@ -34,7 +34,7 @@ public class UserDto extends PageDto{
     @ApiModelProperty("生日")
     private Date birthday;
     @ApiModelProperty("性别 0男 1女")
-    private Integer gender;
+    private String gender;
     @ApiModelProperty("邮箱 40")
     private String email;
     @ApiModelProperty("手机号 20")

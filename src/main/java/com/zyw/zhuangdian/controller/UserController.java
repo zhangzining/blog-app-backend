@@ -55,18 +55,19 @@ public class UserController {
         UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
 
         // 如果有验证码或者手机号，进入手机号验证码模式
-        if (StringUtils.isNotBlank(json.getString("verifyCode")) || StringUtils.isNotBlank(json.getString("phone"))){
+        if (StringUtils.isNotBlank(json.getString("verifyCode")) || StringUtils.isNotBlank(json.getString("phone"))) {
             String phone = json.getString("phone");
             String verifyCode = json.getString("verifyCode");
             String key = properties.getCacheVerifyCodePrefix() + phone;
             String truth = cacheService.getKey(key);
-            if (StringUtils.isBlank(truth) || !truth.equals(verifyCode)){
+            if (StringUtils.isBlank(truth) || !truth.equals(verifyCode)) {
                 return RespUtil.OK(MsgCode.MSG_INCORRECT_VERIFY_CODE);
             }
             cacheService.delKey(key);
         }
 
-
+        in.setNickname("用户_" + in.getUsername());
+        in.setDescription("Hello ~");
         userService.addUser(in);
 
         in.harmless();
@@ -83,7 +84,7 @@ public class UserController {
         Assert.hasKeyAndValue(json, "username", "用户名不能为空");
 
         // 如果密码或者验证码都不在，返回
-        if (StringUtils.isBlank(json.getString("password")) && StringUtils.isBlank(json.getString("verifyCode"))){
+        if (StringUtils.isBlank(json.getString("password")) && StringUtils.isBlank(json.getString("verifyCode"))) {
             return RespUtil.OK(MsgCode.MSG_ILLEGAL_ARGUMENT);
         }
 
@@ -102,19 +103,19 @@ public class UserController {
         }
 
         UserDtoOut out = queryOut.getData().get(0);
-        if (StringUtils.isNotBlank(verifyCode)){
+        if (StringUtils.isNotBlank(verifyCode)) {
             // 核对验证码 缓存内存在且与传入的相同
-            String cachedCode = cacheService.getKey(properties.getCacheVerifyCodePrefix()+ in.getUsername());
-            if (StringUtils.isBlank(cachedCode) || !cachedCode.equals(verifyCode)){
+            String cachedCode = cacheService.getKey(properties.getCacheVerifyCodePrefix() + in.getUsername());
+            if (StringUtils.isBlank(cachedCode) || !cachedCode.equals(verifyCode)) {
                 return RespUtil.OK(MsgCode.MSG_INCORRECT_VERIFY_CODE);
             }
-            cacheService.delKey(properties.getCacheVerifyCodePrefix()+ in.getUsername());
-        }else if (StringUtils.isNotBlank(password)){
+            cacheService.delKey(properties.getCacheVerifyCodePrefix() + in.getUsername());
+        } else if (StringUtils.isNotBlank(password)) {
             // 核对密码 密码要相同
-            if (!BCrypt.hashpw(password, out.getSalt()).equals(out.getPassword())){
+            if (!BCrypt.hashpw(password, out.getSalt()).equals(out.getPassword())) {
                 return RespUtil.OK(MsgCode.MSG_INCORRECT_PASSWORD);
             }
-        }else{
+        } else {
             return RespUtil.OK(MsgCode.MSG_ILLEGAL_ARGUMENT);
         }
 
@@ -135,7 +136,7 @@ public class UserController {
             // 写入token到缓存
             cacheService.setKeyValueExpire(key, token, properties.getCacheJwtExpTime());
         }
-        out.setToken(token);
+        out.setToken(properties.getTokenPrefix() + token);
         out.harmless();
         Resp<UserDtoOut> res = new Resp<>();
         res.setData(out);
@@ -143,7 +144,11 @@ public class UserController {
     }
 
     @RequestMapping(value = "/flush", method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> flush(HttpServletRequest request, @RequestBody JSONObject json) {
+    public ResponseEntity<Resp<?>> flush(HttpServletRequest request) {
+        String authHeader = request.getHeader(JWTUtil.AUTH_HEADER_KEY);
+        if (StringUtils.isBlank(authHeader) || !StringUtils.startsWith(authHeader, properties.getTokenPrefix())) {
+            return RespUtil.UN_AUTH(MsgCode.MSG_UN_AUTH);
+        }
         // 从 token 中解析出 uid 然后查数据库得到用户信息
         String token = request.getHeader(JWTUtil.AUTH_HEADER_KEY).replace(properties.getTokenPrefix(), "");
         String uid = JWTUtil.getUserId(token);
@@ -174,7 +179,7 @@ public class UserController {
             // 写入token到缓存
             cacheService.setKeyValueExpire(key, token, 7L * properties.getCacheJwtExpTime());
         }
-        out.setToken(token);
+        out.setToken(properties.getTokenPrefix() + token);
         out.harmless();
         Resp<UserDtoOut> res = new Resp<>();
         res.setData(out);
@@ -186,8 +191,19 @@ public class UserController {
         Assert.hasKeyAndValue(json, "phone", "用户手机号不能为空");
         String phone = json.getString("phone");
 
+        UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
+        in.harmless();
+        in.setUsername(in.getPhone());
+
+        Resp<List<UserDtoOut>> queryOut = userService.listUsersForLogin(in);
+
+        // 查不到用户
+        if (queryOut.getTotal() != 1) {
+            return RespUtil.OK(MsgCode.MSG_USER_NOT_EXIST);
+        }
+
         //写入缓存
-        String verifyCode = String.valueOf(Math.random()*414141+495721).substring(0,6);
+        String verifyCode = String.valueOf(Math.random() * 414141 + 495721).substring(0, 6);
 
         String key = properties.getCacheVerifyCodePrefix() + phone;
         cacheService.setKeyValueExpire(key, verifyCode, properties.getVerifyCodeExpTimeMin());
@@ -203,18 +219,18 @@ public class UserController {
         Assert.hasKeyAndValue(json, "verifyCode", "验证码不能为空");
         Assert.hasKeyAndValue(json, "password", "密码不能为空");
 
-        UserDtoIn in = BeanConvertUtil.covertBean(json,UserDtoIn.class);
+        UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
 
         in.setUsername(in.getPhone());
         String password = in.getPassword();
         in.setPassword("");
 
         // 核对验证码
-        String cachedCode = cacheService.getKey(properties.getCacheVerifyCodePrefix()+ in.getUsername());
-        if (StringUtils.isBlank(cachedCode) || !cachedCode.equals(in.getVerifyCode())){
+        String cachedCode = cacheService.getKey(properties.getCacheVerifyCodePrefix() + in.getUsername());
+        if (StringUtils.isBlank(cachedCode) || !cachedCode.equals(in.getVerifyCode())) {
             return RespUtil.OK(MsgCode.MSG_INCORRECT_VERIFY_CODE);
         }
-        cacheService.delKey(properties.getCacheVerifyCodePrefix()+ in.getUsername());
+        cacheService.delKey(properties.getCacheVerifyCodePrefix() + in.getUsername());
         // 查找用户
         Resp<List<UserDtoOut>> queryOut = userService.listUsersForLogin(in);
 
@@ -229,6 +245,50 @@ public class UserController {
         in.setPassword(password);
         Resp<Void> resp = userService.updateUser(in);
 
+        return RespUtil.OK(resp);
+    }
+
+    @RequestMapping(value = "/changeInfo", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> changeInfo(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "uid", "uid不能为空");
+
+        UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
+        in.harmless();
+        // 根据验证码修改手机号
+        if (StringUtils.isNotBlank(json.getString("verifyCode")) && StringUtils.isNotBlank(json.getString("phone"))) {
+            // 核对验证码 缓存内存在且与传入的相同
+            String cachedCode = cacheService.getKey(properties.getCacheVerifyCodePrefix() + in.getPhone());
+            if (StringUtils.isBlank(cachedCode) || !cachedCode.equals(in.getVerifyCode())) {
+                return RespUtil.OK(MsgCode.MSG_INCORRECT_VERIFY_CODE);
+            }
+            cacheService.delKey(properties.getCacheVerifyCodePrefix() + in.getPhone());
+            in.setUsername(in.getPhone());
+        }
+
+        // 根据新旧密码修改密码
+        if (StringUtils.isNotBlank(json.getString("oldPassword")) && StringUtils.isNotBlank(json.getString("newPassword"))) {
+            UserDtoIn check = new UserDtoIn();
+            check.setUid(in.getUid());
+            Resp<List<UserDtoOut>> listUsers = userService.listUsers(check);
+            if (listUsers.getTotal() != 1){
+                return RespUtil.OK(MsgCode.MSG_USER_NOT_EXIST);
+            }
+            UserDtoOut userDto = listUsers.getData().get(0);
+            if (!BCrypt.checkpw(json.getString("oldPassword"),userDto.getPassword())){
+                return RespUtil.OK(MsgCode.MSG_INCORRECT_PASSWORD);
+            }
+            in.setPassword(json.getString("newPassword"));
+        }
+
+        Resp<Void> resp = userService.updateUser(in);
+        if (resp.getCode().equals(MsgCode.MSG_SUCCESS.getCode())) {
+            Resp<List<UserDtoOut>> users = userService.listUsers(in);
+            Resp<UserDtoOut> resp1 = new Resp<>();
+            UserDtoOut userDtoOut = users.getData().get(0);
+            userDtoOut.harmless();
+            resp1.setData(userDtoOut);
+            return RespUtil.OK(resp1);
+        }
         return RespUtil.OK(resp);
     }
 
