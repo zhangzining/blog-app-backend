@@ -8,7 +8,16 @@ public class ServiceConstant {
 
     public static final int PRIVILEGE_DISABLE = 0;
     public static final int PRIVILEGE_NORMAL = 1;
-    public static final int PRIVILEGE_SUPER = 2;
+    public static final int PRIVILEGE_ADMINISTRATOR = 2;
     public static final int PRIVILEGE_ADMIN = 3;
+
+    public static final int PRODUCTION_VISIBLE = 1;
+    public static final int PRODUCTION_INVISIBLE = 2;
+
+    public static final int ARTICLE_VISIBLE = 1;
+    public static final int ARTICLE_INVISIBLE = 2;
+
+    public static final int MESSAGE_UNREAD = 1;
+    public static final int MESSAGE_READ = 2;
 
 }

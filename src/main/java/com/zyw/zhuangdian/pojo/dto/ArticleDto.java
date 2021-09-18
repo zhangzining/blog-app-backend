@@ -25,7 +25,7 @@ public class ArticleDto extends PageDto{
     @ApiModelProperty("内容")
     private String content;
     @ApiModelProperty("记录状态 0 失效 1 可见 2 隐藏")
-    private int status = ServiceConstant.STATUS_VALID;
+    private int status = ServiceConstant.ARTICLE_VISIBLE;
     @ApiModelProperty("创建时间")
     private Date createTime;
 }

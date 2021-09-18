@@ -142,7 +142,7 @@
         from user t
         where t.status = #{status}
         <if test="username != null and username != ''">
-            and (t.phone = #{username} or t.email = #{username})
+            and (t.phone = #{username} or t.email = #{username} or t.username = #{username})
         </if>
         order by t.create_time desc
         <if test="page != -1 and page != null ">
@@ -195,10 +195,7 @@
         from user t
         where t.status = #{status}
         <if test="username != null and username != ''">
-            and (t.phone = #{username} or t.email = #{username})
-        </if>
-        <if test="skinType != null and skinType != ''">
-            and t.skin_type = #{skinType}
+            and (t.phone = #{username} or t.email = #{username} or t.username = #{username})
         </if>
     </select>
 </mapper>

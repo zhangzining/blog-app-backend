@@ -1,6 +1,7 @@
 package com.zyw.zhuangdian.controller;
 
 import com.alibaba.fastjson.JSONObject;
+import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.enums.MsgCode;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.UserDto;
@@ -39,16 +40,13 @@ public class UserController {
     @Autowired
     private MyProperties properties;
 
-    @RequestMapping(value = "/listUsers", method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> listUsers(@RequestBody JSONObject json) {
-        UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
-        Resp<List<UserDtoOut>> resp = userService.listUsers(in);
-        return RespUtil.OK(resp);
-    }
-
+    /**
+     * 用户注册
+     * @param json
+     * @return
+     */
     @RequestMapping(value = "/register", method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> register(@RequestBody JSONObject json) {
-
         Assert.hasKeyAndValue(json, "username", "用户名不能为空");
         Assert.hasKeyAndValue(json, "password", "密码不能为空");
 
@@ -60,7 +58,7 @@ public class UserController {
             String verifyCode = json.getString("verifyCode");
             String key = properties.getCacheVerifyCodePrefix() + phone;
             String truth = cacheService.getKey(key);
-            if (StringUtils.isBlank(truth) || !truth.equals(verifyCode)) {
+            if (StringUtils.isEmpty(truth) || !truth.equals(verifyCode)) {
                 return RespUtil.OK(MsgCode.MSG_INCORRECT_VERIFY_CODE);
             }
             cacheService.delKey(key);
@@ -79,6 +77,11 @@ public class UserController {
         return RespUtil.OK(out);
     }
 
+    /**
+     * 用户登录
+     * @param json
+     * @return
+     */
     @RequestMapping(value = "/login", method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> login(@RequestBody JSONObject json) {
         Assert.hasKeyAndValue(json, "username", "用户名不能为空");
@@ -120,6 +123,7 @@ public class UserController {
         }
 
         String key = properties.getCacheTokenPrefix() + out.getUid();
+        String adminKey = properties.getCacheAdminPrefix() + out.getUid();
         String token = "";
         if (in.isRemember()) {
             token = JWTUtil.sign(
@@ -128,6 +132,9 @@ public class UserController {
             logger.info("exp_time: 七天");
             // 写入token到缓存
             cacheService.setKeyValueExpire(key, token, 7L * properties.getCacheJwtExpTime());
+            if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
+                cacheService.setKeyValueExpire(adminKey, token, 7L * properties.getCacheJwtExpTime());
+            }
         } else {
             token = JWTUtil.sign(
                     out.getUid(), out.getSalt(),
@@ -135,7 +142,11 @@ public class UserController {
             logger.info("exp_time: 一天");
             // 写入token到缓存
             cacheService.setKeyValueExpire(key, token, properties.getCacheJwtExpTime());
+            if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
+                cacheService.setKeyValueExpire(adminKey, token, properties.getCacheJwtExpTime());
+            }
         }
+
         out.setToken(properties.getTokenPrefix() + token);
         out.harmless();
         Resp<UserDtoOut> res = new Resp<>();
@@ -143,15 +154,27 @@ public class UserController {
         return RespUtil.OK(res);
     }
 
+    /**
+     * 刷新用户登录，凭借token刷新
+     * @param request
+     * @return
+     */
     @RequestMapping(value = "/flush", method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> flush(HttpServletRequest request) {
         String authHeader = request.getHeader(JWTUtil.AUTH_HEADER_KEY);
         if (StringUtils.isBlank(authHeader) || !StringUtils.startsWith(authHeader, properties.getTokenPrefix())) {
             return RespUtil.UN_AUTH(MsgCode.MSG_UN_AUTH);
         }
-        // 从 token 中解析出 uid 然后查数据库得到用户信息
+        // 从 token 中解析出 uid
         String token = request.getHeader(JWTUtil.AUTH_HEADER_KEY).replace(properties.getTokenPrefix(), "");
         String uid = JWTUtil.getUserId(token);
+
+        // 查缓存得到用户 token，判断 token 是否一致
+        String key = properties.getCacheTokenPrefix() + uid;
+        if (!cacheService.getKey(key).equals(token)){
+            return RespUtil.UN_AUTH(MsgCode.MSG_UN_AUTH);
+        }
+
         UserDtoIn in = new UserDtoIn();
         in.setUid(uid);
 
@@ -163,21 +186,29 @@ public class UserController {
 
         // 生成 token
         UserDtoOut out = resp.getData().get(0);
-        String key = properties.getCacheTokenPrefix() + uid;
+        String adminKey = properties.getCacheAdminPrefix() + uid;
         if (!in.isRemember()) {
             token = JWTUtil.sign(
                     out.getUid(), out.getSalt(),
                     new Date(System.currentTimeMillis() + properties.getJwtExpTime()));
             logger.info("exp_time: 一天");
-            // 写入token到缓存
+            // 写入普通 token 到缓存
             cacheService.setKeyValueExpire(key, token, properties.getCacheJwtExpTime());
+            if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
+                // 写入 admin 接口 token 到缓存
+                cacheService.setKeyValueExpire(adminKey, token, properties.getCacheJwtExpTime());
+            }
         } else {
             token = JWTUtil.sign(
                     out.getUid(), out.getSalt(),
                     new Date(System.currentTimeMillis() + 7L * properties.getJwtExpTime()));
             logger.info("exp_time: 七天");
-            // 写入token到缓存
+            // 写入普通 token 到缓存
             cacheService.setKeyValueExpire(key, token, 7L * properties.getCacheJwtExpTime());
+            if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
+                // 写入 admin 接口 token 到缓存
+                cacheService.setKeyValueExpire(adminKey, token, 7L * properties.getCacheJwtExpTime());
+            }
         }
         out.setToken(properties.getTokenPrefix() + token);
         out.harmless();
@@ -186,6 +217,11 @@ public class UserController {
         return RespUtil.OK(res);
     }
 
+    /**
+     * 获取验证码
+     * @param json
+     * @return
+     */
     @RequestMapping(value = "/getVerifyCode", method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> getVerifyCode(@RequestBody JSONObject json) {
         Assert.hasKeyAndValue(json, "phone", "用户手机号不能为空");
@@ -213,6 +249,11 @@ public class UserController {
         return RespUtil.OK(resp);
     }
 
+    /**
+     * 根据手机号验证码重置密码
+     * @param json
+     * @return
+     */
     @RequestMapping(value = "/forget", method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> forget(@RequestBody JSONObject json) {
         Assert.hasKeyAndValue(json, "phone", "用户手机号不能为空");
@@ -225,12 +266,13 @@ public class UserController {
         String password = in.getPassword();
         in.setPassword("");
 
-        // 核对验证码
+        // 核对验证码 成功后删除验证码
         String cachedCode = cacheService.getKey(properties.getCacheVerifyCodePrefix() + in.getUsername());
         if (StringUtils.isBlank(cachedCode) || !cachedCode.equals(in.getVerifyCode())) {
             return RespUtil.OK(MsgCode.MSG_INCORRECT_VERIFY_CODE);
         }
         cacheService.delKey(properties.getCacheVerifyCodePrefix() + in.getUsername());
+
         // 查找用户
         Resp<List<UserDtoOut>> queryOut = userService.listUsersForLogin(in);
 
@@ -248,6 +290,11 @@ public class UserController {
         return RespUtil.OK(resp);
     }
 
+    /**
+     * 修改用户信息
+     * @param json
+     * @return
+     */
     @RequestMapping(value = "/changeInfo", method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> changeInfo(@RequestBody JSONObject json) {
         Assert.hasKeyAndValue(json, "uid", "uid不能为空");
@@ -280,6 +327,7 @@ public class UserController {
             in.setPassword(json.getString("newPassword"));
         }
 
+        // 更新用户信息
         Resp<Void> resp = userService.updateUser(in);
         if (resp.getCode().equals(MsgCode.MSG_SUCCESS.getCode())) {
             Resp<List<UserDtoOut>> users = userService.listUsers(in);

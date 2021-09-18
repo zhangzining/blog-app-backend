@@ -2,8 +2,6 @@ package com.zyw.zhuangdian.service.impl;
 
 import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.UserDao;
-import com.zyw.zhuangdian.enums.MsgCode;
-import com.zyw.zhuangdian.exceptions.TokenInvalidException;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.UserService;
 import com.zyw.zhuangdian.pojo.Resp;
@@ -11,7 +9,6 @@ import com.zyw.zhuangdian.pojo.in.UserDtoIn;
 import com.zyw.zhuangdian.pojo.out.UserDtoOut;
 import com.zyw.zhuangdian.util.Base64Util;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
-import com.zyw.zhuangdian.util.JWTUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.mindrot.jbcrypt.BCrypt;
 import org.slf4j.Logger;
@@ -19,7 +16,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 

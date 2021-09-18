@@ -24,6 +24,8 @@ public class MyProperties {
 
     private String cacheTokenPrefix="TOKEN-";
 
+    private String cacheAdminPrefix="ADMIN-";
+
     private String upload_file_location = "uploads";
 
     public long getCacheJwtExpTime(){

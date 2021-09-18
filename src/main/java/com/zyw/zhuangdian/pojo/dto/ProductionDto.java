@@ -33,7 +33,7 @@ public class ProductionDto extends PageDto{
     @ApiModelProperty("产品适合肤质 50")
     private String forSkin;
     @ApiModelProperty("记录状态 0 失效 1 可见 2 隐藏")
-    private int status = ServiceConstant.STATUS_VALID;
+    private int status = ServiceConstant.PRODUCTION_VISIBLE;
     @ApiModelProperty("创建时间")
     private Date createTime;
 }

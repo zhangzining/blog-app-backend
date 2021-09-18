@@ -25,7 +25,7 @@ public class MessageDto extends PageDto{
     @ApiModelProperty("消息内容")
     private String content;
     @ApiModelProperty("记录状态 0 失效 1 未读 2 已读")
-    private int status = ServiceConstant.STATUS_VALID;
+    private int status = ServiceConstant.MESSAGE_UNREAD;
     @ApiModelProperty("创建时间")
     private Date createTime;
 
