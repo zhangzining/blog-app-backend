@@ -2,6 +2,7 @@ package com.zyw.zhuangdian.service.impl;
 
 import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.UserDao;
+import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.UserService;
 import com.zyw.zhuangdian.pojo.Resp;
@@ -35,7 +36,7 @@ public class UserServiceImpl implements UserService {
 
         in.setUid(Base64Util.newUUID());
         in.setSalt(BCrypt.gensalt());
-        in.setPassword(BCrypt.hashpw(in.getPassword(),in.getSalt()));
+        in.setPassword(BCrypt.hashpw(in.getPassword(), in.getSalt()));
 
         userDao.addUser(BeanConvertUtil.beanCovertMap(in));
         return resp;
@@ -45,9 +46,9 @@ public class UserServiceImpl implements UserService {
     public Resp<Void> updateUser(UserDtoIn in) {
         Resp<Void> resp = new Resp<>();
 
-        if (StringUtils.isNotBlank(in.getPassword())){
+        if (StringUtils.isNotBlank(in.getPassword())) {
             in.setSalt(BCrypt.gensalt());
-            in.setPassword(BCrypt.hashpw(in.getPassword(),in.getSalt()));
+            in.setPassword(BCrypt.hashpw(in.getPassword(), in.getSalt()));
         }
 
         userDao.updateUser(BeanConvertUtil.beanCovertMap(in));
@@ -67,17 +68,20 @@ public class UserServiceImpl implements UserService {
     @Override
     public Resp<List<UserDtoOut>> listUsers(UserDtoIn in) {
         Resp<List<UserDtoOut>> resp = new Resp<>();
+        in.setPrivilege(null);
 
         int count = userDao.listUsersCount(BeanConvertUtil.beanCovertMap(in));
-        if (count > 0){
+        if (count > 0) {
             List<Map> users = userDao.listUsers(BeanConvertUtil.beanCovertMap(in));
             resp.setData(BeanConvertUtil.covertBeanList(users, UserDtoOut.class));
         }
 
         resp.setTotal(count);
-        resp.setRecords((int) Math.ceil((double)count / (double)in.getRow()));
-        resp.setPage(in.getPage());
-        resp.setRow(in.getRow());
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
 
         return resp;
     }
@@ -87,15 +91,17 @@ public class UserServiceImpl implements UserService {
         Resp<List<UserDtoOut>> resp = new Resp<>();
 
         int count = userDao.listUsersCountForLogin(BeanConvertUtil.beanCovertMap(in));
-        if (count > 0){
+        if (count > 0) {
             List<Map> users = userDao.listUsersForLogin(BeanConvertUtil.beanCovertMap(in));
             resp.setData(BeanConvertUtil.covertBeanList(users, UserDtoOut.class));
         }
 
         resp.setTotal(count);
-        resp.setRecords((int) Math.ceil((double)count / (double)in.getRow()));
-        resp.setPage(in.getPage());
-        resp.setRow(in.getRow());
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
 
         return resp;
     }

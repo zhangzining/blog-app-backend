@@ -5,6 +5,7 @@ import com.zyw.zhuangdian.dao.FileDao;
 import com.zyw.zhuangdian.enums.MsgCode;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.FileDto;
+import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.FileDtoIn;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.FileService;
@@ -56,9 +57,11 @@ public class FileServiceImpl implements FileService {
             resp.setData(fileDtos);
         }
         resp.setTotal(count);
-        resp.setRecords((int) Math.ceil((double)count / (double)in.getRow()));
-        resp.setPage(in.getPage());
-        resp.setRow(in.getRow());
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
         return resp;
     }
 

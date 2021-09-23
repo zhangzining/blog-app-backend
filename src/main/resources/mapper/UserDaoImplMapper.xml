@@ -114,7 +114,7 @@
         <if test="phone != null and phone != ''">
             and t.phone = #{phone}
         </if>
-        <if test="privilege != null and privilege != ''">
+        <if test="privilege != null">
             and t.privilege = #{privilege}
         </if>
         order by t.create_time desc

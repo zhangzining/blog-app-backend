@@ -3,6 +3,7 @@ package com.zyw.zhuangdian.service.impl;
 import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.ProductionDao;
 import com.zyw.zhuangdian.pojo.Resp;
+import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.ProductionDtoIn;
 import com.zyw.zhuangdian.pojo.out.ProductionDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
@@ -63,10 +64,11 @@ public class ProductionServiceImpl implements ProductionService {
         }
 
         resp.setTotal(count);
-        resp.setRecords((int) Math.ceil((double)count / (double)in.getRow()));
-        resp.setPage(in.getPage());
-        resp.setRow(in.getRow());
-
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
         return resp;
     }
 }

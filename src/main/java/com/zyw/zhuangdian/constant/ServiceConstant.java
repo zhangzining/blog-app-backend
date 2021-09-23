@@ -20,4 +20,8 @@ public class ServiceConstant {
     public static final int MESSAGE_UNREAD = 1;
     public static final int MESSAGE_READ = 2;
 
+    public static final int MENU_TOP = 1;
+    public static final int MENU_SUB = 2;
+
+
 }

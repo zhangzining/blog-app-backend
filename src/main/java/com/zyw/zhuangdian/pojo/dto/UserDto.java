@@ -48,7 +48,7 @@ public class UserDto extends PageDto{
     private String skinType;
 
     @ApiModelProperty("用户权限 0 禁用 1 普通 2 超管 3 admin")
-    private int privilege = ServiceConstant.PRIVILEGE_NORMAL;
+    private Integer privilege = ServiceConstant.PRIVILEGE_NORMAL;
     @ApiModelProperty("记录状态 0 失效 1 有效")
     private int status = ServiceConstant.STATUS_VALID;
     @ApiModelProperty("创建时间")
