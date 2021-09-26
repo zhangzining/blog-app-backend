@@ -45,8 +45,11 @@ public class AdminController {
     @RequestMapping(value = "/listUsers", method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> listUsers(@RequestBody JSONObject json) {
         UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
+        in.setPrivilege(ServiceConstant.PRIVILEGE_NORMAL);
         Resp<List<UserDtoOut>> resp = userService.listUsers(in);
-        resp.getData().forEach(UserDto::harmless);
+        if (resp.getTotal()>0){
+            resp.getData().forEach(UserDto::harmless);
+        }
         return RespUtil.OK(resp);
     }
 
@@ -60,7 +63,9 @@ public class AdminController {
         UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
         in.setPrivilege(ServiceConstant.PRIVILEGE_ADMINISTRATOR);
         Resp<List<UserDtoOut>> resp = userService.listUsers(in);
-        resp.getData().forEach(UserDto::harmless);
+        if (resp.getTotal()>0){
+            resp.getData().forEach(UserDto::harmless);
+        }
         return RespUtil.OK(resp);
     }
 

@@ -69,10 +69,13 @@ public class UserController {
         userService.addUser(in);
 
         in.harmless();
+        in.setPrivilege(null);
         Resp<List<UserDtoOut>> userBack = userService.listUsers(in);
 
         Resp<UserDtoOut> out = new Resp<>();
-        out.setData(userBack.getData().get(0));
+        UserDtoOut outUser = userBack.getData().get(0);
+        outUser.harmless();
+        out.setData(outUser);
 
         return RespUtil.OK(out);
     }
@@ -98,6 +101,7 @@ public class UserController {
         in.setPassword("");
         String verifyCode = in.getVerifyCode();
         in.setVerifyCode("");
+        in.setPrivilege(null);
         Resp<List<UserDtoOut>> queryOut = userService.listUsersForLogin(in);
 
         // 查不到用户
@@ -179,6 +183,7 @@ public class UserController {
         in.setUid(uid);
 
         // 查不到用户
+        in.setPrivilege(null);
         Resp<List<UserDtoOut>> resp = userService.listUsers(in);
         if (resp.getTotal() != 1) {
             return RespUtil.OK(MsgCode.MSG_USER_NOT_EXIST);
@@ -231,6 +236,7 @@ public class UserController {
         in.harmless();
         in.setUsername(in.getPhone());
 
+        in.setPrivilege(null);
         Resp<List<UserDtoOut>> queryOut = userService.listUsersForLogin(in);
 
         // 查不到用户
@@ -274,6 +280,7 @@ public class UserController {
         cacheService.delKey(properties.getCacheVerifyCodePrefix() + in.getUsername());
 
         // 查找用户
+        in.setPrivilege(null);
         Resp<List<UserDtoOut>> queryOut = userService.listUsersForLogin(in);
 
         // 查不到用户
@@ -316,6 +323,7 @@ public class UserController {
         if (StringUtils.isNotBlank(json.getString("oldPassword")) && StringUtils.isNotBlank(json.getString("newPassword"))) {
             UserDtoIn check = new UserDtoIn();
             check.setUid(in.getUid());
+            check.setPrivilege(null);
             Resp<List<UserDtoOut>> listUsers = userService.listUsers(check);
             if (listUsers.getTotal() != 1){
                 return RespUtil.OK(MsgCode.MSG_USER_NOT_EXIST);

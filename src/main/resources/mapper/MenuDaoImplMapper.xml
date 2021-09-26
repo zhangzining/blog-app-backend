@@ -46,7 +46,7 @@
         <if test="seq != null and seq != ''">
             , t.seq = #{seq}
         </if>
-        where t.mid = #{mid}
+        where t.mid = #{mid} or t.belong_to = #{mid}
     </update>
 
     <select id="listMenus" parameterType="Map" resultType="Map">

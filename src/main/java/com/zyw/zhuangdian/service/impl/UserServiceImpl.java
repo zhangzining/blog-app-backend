@@ -17,6 +17,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -68,12 +69,20 @@ public class UserServiceImpl implements UserService {
     @Override
     public Resp<List<UserDtoOut>> listUsers(UserDtoIn in) {
         Resp<List<UserDtoOut>> resp = new Resp<>();
-        in.setPrivilege(null);
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
 
         int count = userDao.listUsersCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0) {
             List<Map> users = userDao.listUsers(BeanConvertUtil.beanCovertMap(in));
             resp.setData(BeanConvertUtil.covertBeanList(users, UserDtoOut.class));
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

@@ -7,7 +7,6 @@ import com.zyw.zhuangdian.pojo.dto.MenuDto;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.MenuDtoIn;
 import com.zyw.zhuangdian.pojo.out.MenuDtoOut;
-import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.MenuService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import org.slf4j.Logger;
@@ -23,10 +22,6 @@ public class MenuServiceImpl implements MenuService {
 
     @Autowired
     private MenuDao menuDao;
-
-    @Autowired
-    private MyProperties properties;
-
 
     @Override
     public Resp<Void> addMenu(MenuDtoIn in) {
@@ -57,6 +52,14 @@ public class MenuServiceImpl implements MenuService {
     @Override
     public Resp<List<MenuDto>> listMenus(MenuDtoIn in) {
         Resp<List<MenuDto>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+
         int count = menuDao.listMenusCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
             List<Map> users = menuDao.listMenus(BeanConvertUtil.beanCovertMap(in));
@@ -82,6 +85,14 @@ public class MenuServiceImpl implements MenuService {
     @Override
     public Resp<List<MenuDtoOut>> showMenus(MenuDtoIn in) {
         Resp<List<MenuDtoOut>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+
         int count = menuDao.listMenusCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
             Map<Long,MenuDtoOut> map = new HashMap<>();

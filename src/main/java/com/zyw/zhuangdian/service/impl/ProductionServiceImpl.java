@@ -56,6 +56,13 @@ public class ProductionServiceImpl implements ProductionService {
     @Override
     public Resp<List<ProductionDtoOut>> listProductions(ProductionDtoIn in) {
         Resp<List<ProductionDtoOut>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
 
         int count = productionDao.listProductionsCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){

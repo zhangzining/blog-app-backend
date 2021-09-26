@@ -88,7 +88,7 @@
             and t.uid = #{uid}
         </if>
         <if test="nickname != null and nickname != ''">
-            and t.nickname = #{nickname}
+            and t.nickname like concat('%',#{nickname},'%')
         </if>
         <if test="username != null and username != ''">
             and t.username = #{username}
@@ -160,7 +160,7 @@
             and t.username = #{username}
         </if>
         <if test="nickname != null and nickname != ''">
-            and t.nickname = #{nickname}
+            and t.nickname like concat('%',#{nickname},'%')
         </if>
         <if test="password != null and password != ''">
             and t.password = #{password}

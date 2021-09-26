@@ -80,7 +80,7 @@ public class MenuController {
      */
     @RequestMapping(value = "showMenu",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> showMenu(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"privilege","菜单权限不能为空");
+//        Assert.hasKeyAndValue(json,"privilege","菜单权限不能为空");
 
         MenuDtoIn in = BeanConvertUtil.covertBean(json, MenuDtoIn.class);
         Resp<List<MenuDtoOut>> resp = menuService.showMenus(in);

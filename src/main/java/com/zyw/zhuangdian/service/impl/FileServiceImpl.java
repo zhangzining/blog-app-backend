@@ -49,6 +49,14 @@ public class FileServiceImpl implements FileService {
     @Override
     public Resp<List<FileDto>> listFiles(FileDto in) {
         Resp<List<FileDto>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+
         int count = fileDao.listFilesCount(BeanConvertUtil.beanCovertMap(in));
         List<FileDto> fileDtos = new ArrayList<>();
         if (count > 0){
