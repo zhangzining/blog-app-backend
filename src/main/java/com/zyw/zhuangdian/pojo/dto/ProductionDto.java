@@ -32,6 +32,8 @@ public class ProductionDto extends PageDto{
     private String usage;
     @ApiModelProperty("产品适合肤质 50")
     private String forSkin;
+    @ApiModelProperty("产品图片")
+    private String pictures;
     @ApiModelProperty("记录状态 0 失效 1 可见 2 隐藏")
     private int status = ServiceConstant.PRODUCTION_VISIBLE;
     @ApiModelProperty("创建时间")

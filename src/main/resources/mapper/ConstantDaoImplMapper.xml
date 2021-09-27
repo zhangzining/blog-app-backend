@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="ConstantDaoImpl">
+    <insert id="addConstant" parameterType="Map">
+        insert into constant(
+            `key`,
+            `key_name`,
+            `value`,
+            `value_name`,
+            `status`
+        ) values (
+                     #{key},
+                     #{keyName},
+                     #{value},
+                     #{valueName},
+                     #{status}
+                 )
+    </insert>
+
+    <update id="updateConstant" parameterType="Map">
+        update constant t set status = #{status}
+        <if test="newKey != null and newKey != ''">
+            , t.key = #{newKey}
+        </if>
+        <if test="value != null and value != ''">
+            , t.value = #{value}
+        </if>
+        <if test="keyName != null and keyName != ''">
+            , t.key_name = #{keyName}
+        </if>
+        <if test="value != null and value != ''">
+            , t.value_name = #{valueName}
+        </if>
+        <if test="status != null and status != ''">
+            , t.status = #{status}
+        </if>
+        where 1=1
+        <if test="cid != null and cid != ''">
+            and t.cid = #{cid}
+        </if><if test="key != null and key != ''">
+            and t.key = #{key}
+        </if>
+    </update>
+
+    <select id="listConstants" parameterType="Map" resultType="Map">
+        select t.cid,
+        t.key,
+        t.key_name keyName,
+        t.value,
+        t.value_name valueName,
+        t.status
+        from constant t
+        where t.status = #{status}
+        <if test="key != null and key != ''">
+            and t.key = #{key}
+        </if>
+        <if test="value != null and value != ''">
+            and t.value = #{value}
+        </if>
+        <if test="keyName != null and keyName != ''">
+            and t.key_name = #{keyName}
+        </if>
+        <if test="valueName != null and valueName != ''">
+            and t.value_name = #{valueName}
+        </if>
+        <if test="status != null and status != ''">
+            and t.status = #{status}
+        </if>
+        <if test="cid != null and cid != ''">
+            and t.cid = #{cid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listConstantsCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from constant t
+        where t.status = #{status}
+        <if test="key != null and key != ''">
+            and t.key = #{key}
+        </if>
+        <if test="value != null and value != ''">
+            and t.value = #{value}
+        </if>
+        <if test="keyName != null and keyName != ''">
+            and t.key_name = #{keyName}
+        </if>
+        <if test="valueName != null and valueName != ''">
+            and t.value_name = #{valueName}
+        </if>
+        <if test="status != null and status != ''">
+            and t.status = #{status}
+        </if>
+        <if test="cid != null and cid != ''">
+            and t.cid = #{cid}
+        </if>
+    </select>
+</mapper>

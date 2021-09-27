@@ -8,6 +8,7 @@ CREATE TABLE `production`
     `price`       varchar(20) CHARACTER SET utf8 NOT NULL COMMENT '产品参考价格',
     `usage`       varchar(50) CHARACTER SET utf8 NULL COMMENT '产品主要功效',
     `for_skin`    varchar(50) CHARACTER SET utf8 NULL COMMENT '产品适合肤质',
+    `pictures`    text CHARACTER SET utf8        NULL COMMENT '产品图片',
     `status`      tinyint(4)                     NOT NULL DEFAULT '1' COMMENT '记录状态 0 失效 1 未读 2 已读',
     `create_time` timestamp                      NULL     DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     PRIMARY KEY (`pid`)

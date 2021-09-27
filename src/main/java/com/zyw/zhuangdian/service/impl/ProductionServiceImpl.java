@@ -9,11 +9,13 @@ import com.zyw.zhuangdian.pojo.out.ProductionDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.ProductionService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -67,7 +69,21 @@ public class ProductionServiceImpl implements ProductionService {
         int count = productionDao.listProductionsCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
             List<Map> users = productionDao.listProductions(BeanConvertUtil.beanCovertMap(in));
-            resp.setData(BeanConvertUtil.covertBeanList(users, ProductionDtoOut.class));
+            List<ProductionDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(users, ProductionDtoOut.class);
+            dtoOuts.forEach(item->{
+                if (StringUtils.isNotBlank(item.getPictures())){
+                    List<String> picList = new ArrayList<>();
+                    String pics = item.getPictures();
+                    String[] strings = pics.split(",");
+                    for(String pic :strings){
+                        if (!",".equals(pic)){
+                            picList.add(pic);
+                        }
+                    }
+                    item.setPictureList(picList);
+                }
+            });
+            resp.setData(dtoOuts);
         }
 
         resp.setTotal(count);
