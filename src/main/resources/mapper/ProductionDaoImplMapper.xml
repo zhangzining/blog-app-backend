@@ -63,10 +63,13 @@
         t.for_skin,
         t.for_skin forSkin,
         t.pictures,
+        t.create_time createTime,
+        c.value_name brandName
         from production t
+        left join constant c on t.brand = c.value
         where t.status = #{status}
         <if test="title != null and title != ''">
-            and t.title = #{title}
+            and t.title like concat('%',#{title},'%')
         </if>
         <if test="brand != null and brand != ''">
             and t.brand = #{brand}
@@ -84,7 +87,7 @@
             and t.usage = #{usage}
         </if>
         <if test="forSkin != null and forSkin != ''">
-            and t.for_skin = #{forSkin}
+            and t.for_skin like concat('%',#{forSkin},'%')
         </if>
         <if test="pictures != null and pictures != ''">
             and t.pictures = #{pictures}
@@ -102,7 +105,7 @@
         from production t
         where t.status = #{status}
         <if test="title != null and title != ''">
-            and t.title = #{title}
+            and t.title like concat('%',#{title},'%')
         </if>
         <if test="brand != null and brand != ''">
             and t.brand = #{brand}
@@ -120,7 +123,7 @@
             and t.usage = #{usage}
         </if>
         <if test="forSkin != null and forSkin != ''">
-            and t.for_skin = #{forSkin}
+            and t.for_skin like concat('%',#{forSkin},'%')
         </if>
         <if test="pictures != null and pictures != ''">
             and t.pictures = #{pictures}

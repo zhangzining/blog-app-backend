@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface FileService {
     Resp<FileDto> saveBase64Image(FileDtoIn in);
+    Resp<List<FileDto>> saveBase64Images(FileDtoIn in);
     Resp<FileDto> saveFormDataImage(MultipartFile in);
     Resp<List<FileDto>> listFiles(FileDto in);
     Resp<Void> deleteFiles(FileDtoIn in);

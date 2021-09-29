@@ -18,6 +18,8 @@ import java.util.List;
 public class FileDtoIn extends FileDto {
     @ApiModelProperty("以base64编码的文件")
     private String base64File;
+    @ApiModelProperty("以base64编码的文件s")
+    private List<String> base64Files;
     @ApiModelProperty("要删除的文件ids")
     private List<Integer> fileIds;
 }

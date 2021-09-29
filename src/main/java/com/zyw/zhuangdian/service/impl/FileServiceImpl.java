@@ -17,11 +17,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Base64Utils;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -116,6 +118,58 @@ public class FileServiceImpl implements FileService {
             FileDto outFileDto = new FileDto();
             outFileDto.setFileName(filename);
             out.setData(outFileDto);
+            return out;
+        } catch (IOException e) {
+            throw new IllegalArgumentException("文件保存失败");
+        }
+    }
+
+    @Override
+    public Resp<List<FileDto>> saveBase64Images(FileDtoIn in) {
+        Resp<List<FileDto>> out = new Resp<>();
+        if (CollectionUtils.isEmpty(in.getBase64Files())){
+            throw new IllegalArgumentException("上传图片内容为空");
+        }
+
+        try {
+            List<FileDto> outList = new ArrayList<>();
+            for (String base64String:in.getBase64Files()) {
+                FileDtoIn inData = new FileDtoIn();
+                inData.setBase64File(base64String);
+                if (base64String.contains("data:image/png;")) {
+                    base64String = base64String.replace("data:image/png;base64,", "");
+                    inData.setFileType("png");
+                } else if (base64String.contains("data:image/jpeg;")) {
+                    base64String = base64String.replace("data:image/jpeg;base64,", "");
+                    inData.setFileType("jpeg");
+                } else if (base64String.contains("data:image/gif;")) {
+                    base64String = base64String.replace("data:image/gif;base64,", "");
+                    inData.setFileType("gif");
+                } else {
+                    throw new IllegalArgumentException("不支持的图片格式");
+                }
+                //Base64解码
+                byte[] b = Base64Utils.decodeFromString(base64String);
+
+                // 生成保存路径
+                Resp<String> resp = checkCachedFile(inData, b);
+                String filename = resp.getData();
+                // 当code为success时为新文件，保存
+                if (resp.getCode().equals(MsgCode.MSG_SUCCESS.getCode())) {
+                    //保存图片
+                    String sb = properties.getUpload_file_location() +
+                            File.separator +
+                            filename;
+                    OutputStream localFile = new FileOutputStream(sb);
+                    localFile.write(b);
+                    localFile.flush();
+                    localFile.close();
+                }
+                FileDto outFileDto = new FileDto();
+                outFileDto.setFileName(filename);
+                outList.add(outFileDto);
+            }
+            out.setData(outList);
             return out;
         } catch (IOException e) {
             throw new IllegalArgumentException("文件保存失败");

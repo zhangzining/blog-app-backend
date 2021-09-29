@@ -18,4 +18,6 @@ import java.util.List;
 public class ProductionDtoOut extends ProductionDto {
     @ApiModelProperty("产品图片")
     private List<String> pictureList;
+    @ApiModelProperty("品牌中文名")
+    private String brandName;
 }

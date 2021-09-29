@@ -33,6 +33,14 @@ public class FileController {
         Resp<FileDto> resp = fileService.saveBase64Image(in);
         return RespUtil.OK(resp);
     }
+    @RequestMapping(value = "saveImages",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> saveBase64Images(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"base64Files","文件内容不能为空");
+
+        FileDtoIn in = BeanConvertUtil.covertBean(json, FileDtoIn.class);
+        Resp<List<FileDto>> resp = fileService.saveBase64Images(in);
+        return RespUtil.OK(resp);
+    }
 
     @RequestMapping(value = "saveImageFD",method = RequestMethod.POST)
     public ResponseEntity<String> saveFormDataImage(@RequestParam("img") MultipartFile file){

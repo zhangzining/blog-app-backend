@@ -40,7 +40,8 @@
         where 1=1
         <if test="cid != null and cid != ''">
             and t.cid = #{cid}
-        </if><if test="key != null and key != ''">
+        </if>
+        <if test="key != null and key != ''">
             and t.key = #{key}
         </if>
     </update>

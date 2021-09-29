@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +65,10 @@ public class ProductionServiceImpl implements ProductionService {
             }else{
                 in.setPage((in.getPage() - 1) * in.getRow());
             }
+        }
+
+        if (!CollectionUtils.isEmpty(in.getFitSkins())){
+            in.setForSkin(String.join("%",in.getFitSkins()));
         }
 
         int count = productionDao.listProductionsCount(BeanConvertUtil.beanCovertMap(in));
