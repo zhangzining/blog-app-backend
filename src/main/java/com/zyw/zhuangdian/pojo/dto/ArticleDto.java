@@ -24,6 +24,12 @@ public class ArticleDto extends PageDto{
     private String title;
     @ApiModelProperty("内容")
     private String content;
+    @ApiModelProperty("文章类型 'article/review' 20")
+    private String type;
+    @ApiModelProperty("关联产品Id")
+    private Long pid;
+    @ApiModelProperty("标签 300")
+    private String tags;
     @ApiModelProperty("记录状态 0 失效 1 可见 2 隐藏")
     private int status = ServiceConstant.ARTICLE_VISIBLE;
     @ApiModelProperty("创建时间")

@@ -7,10 +7,16 @@
     <insert id="addArticle" parameterType="Map">
         insert into article(`publisher`,
                             `title`,
-                            `content`)
+                            `content`,
+                            `type`,
+                            `pid`,
+                            `tags`)
         values (#{publisher},
                 #{title},
-                #{content})
+                #{content},
+                #{type},
+                #{pid},
+                #{tags})
     </insert>
 
     <update id="updateArticle" parameterType="Map">
@@ -24,6 +30,15 @@
         <if test="content != null and content != ''">
             , t.content = #{content}
         </if>
+        <if test="type != null and type != ''">
+            , t.type = #{type}
+        </if>
+        <if test="pid != null and pid != ''">
+            , t.pid = #{pid}
+        </if>
+        <if test="tags != null and tags != ''">
+            , t.tags = #{tags}
+        </if>
         where t.aid = #{aid}
     </update>
 
@@ -32,6 +47,9 @@
         t.publisher,
         t.title,
         t.content,
+        t.type,
+        t.pid,
+        t.tags,
         from article t
         where t.status = #{status}
         <if test="publisher != null and publisher != ''">
@@ -42,6 +60,15 @@
         </if>
         <if test="content != null and content != ''">
             and t.content = #{content}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="tags != null and tags != ''">
+            and t.tags like concat('%',#{tags},'%')
         </if>
         <if test="aid != null and aid != ''">
             and t.aid = #{aid}
@@ -63,6 +90,15 @@
         </if>
         <if test="content != null and content != ''">
             and t.content = #{content}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="tags != null and tags != ''">
+            and t.tags like concat('%',#{tags},'%')
         </if>
         <if test="aid != null and aid != ''">
             and t.aid = #{aid}
