@@ -307,6 +307,9 @@ public class UserController {
         Assert.hasKeyAndValue(json, "uid", "uid不能为空");
 
         UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
+        if(!json.containsKey("privilege")){
+            in.setPrivilege(null);
+        }
         in.harmless();
         // 根据验证码修改手机号
         if (StringUtils.isNotBlank(json.getString("verifyCode")) && StringUtils.isNotBlank(json.getString("phone"))) {
