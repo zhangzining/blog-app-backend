@@ -60,7 +60,7 @@ public class ArticleController {
 
     /**
      * 删除文章
-     * @param json
+     * @param json aid
      * @return
      */
     @RequestMapping(value = "deleteArticle",method = RequestMethod.POST)
@@ -74,7 +74,7 @@ public class ArticleController {
 
     /**
      * 列出文章
-     * @param json privilege,level,(belongTo)
+     * @param json
      * @return
      */
     @RequestMapping(value = "listArticle",method = RequestMethod.POST)

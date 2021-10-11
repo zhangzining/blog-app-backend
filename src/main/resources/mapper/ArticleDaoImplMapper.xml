@@ -50,7 +50,15 @@
         t.type,
         t.pid,
         t.tags,
+        t.create_time createTime,
+        u.uid,
+        u.nickname,
+        u.avatar,
+        u.description,
+        u.skin_type skinType
+
         from article t
+        left join user u on t.publisher = u.uid and u.status = '1'
         where t.status = #{status}
         <if test="publisher != null and publisher != ''">
             and t.publisher = #{publisher}

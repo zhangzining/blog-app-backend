@@ -6,6 +6,7 @@ import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.ArticleDtoIn;
 import com.zyw.zhuangdian.pojo.out.ArticleDtoOut;
+import com.zyw.zhuangdian.pojo.out.UserDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.ArticleService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
@@ -66,12 +67,16 @@ public class ArticleServiceImpl implements ArticleService {
                 in.setPage((in.getPage() - 1) * in.getRow());
             }
         }
-
-
+        // 手动装配
         int count = ArticleDao.listArticlesCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
-            List<Map> users = ArticleDao.listArticles(BeanConvertUtil.beanCovertMap(in));
-            List<ArticleDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(users, ArticleDtoOut.class);
+            List<Map> articles = ArticleDao.listArticles(BeanConvertUtil.beanCovertMap(in));
+            List<ArticleDtoOut> dtoOuts = new ArrayList<>();
+            for (Map m: articles){
+                ArticleDtoOut o = BeanConvertUtil.covertBean(m,ArticleDtoOut.class);
+                o.setPublisherUser(BeanConvertUtil.covertBean(m,UserDtoOut.class));
+                dtoOuts.add(o);
+            }
             resp.setData(dtoOuts);
         }
 
