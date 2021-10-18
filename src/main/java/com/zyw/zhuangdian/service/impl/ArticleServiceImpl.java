@@ -10,12 +10,10 @@ import com.zyw.zhuangdian.pojo.out.UserDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.ArticleService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
-import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,6 +73,7 @@ public class ArticleServiceImpl implements ArticleService {
             for (Map m: articles){
                 ArticleDtoOut o = BeanConvertUtil.covertBean(m,ArticleDtoOut.class);
                 o.setPublisherUser(BeanConvertUtil.covertBean(m,UserDtoOut.class));
+                o.getPublisherUser().harmless();
                 dtoOuts.add(o);
             }
             resp.setData(dtoOuts);

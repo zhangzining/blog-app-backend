@@ -26,6 +26,10 @@ public class CommentDto extends PageDto{
     private String content;
     @ApiModelProperty("评论图片")
     private String pics;
+    @ApiModelProperty("评分 type=production 时使用")
+    private String score;
+    @ApiModelProperty("评论类型 article/production")
+    private String type;
     @ApiModelProperty("记录状态 0 失效 1 有效")
     private int status = ServiceConstant.STATUS_VALID;
     @ApiModelProperty("创建时间")
