@@ -16,5 +16,9 @@ import lombok.NoArgsConstructor;
 public class ArticleDtoOut extends ArticleDto {
     @ApiModelProperty("发布者")
     private UserDtoOut publisherUser;
+    @ApiModelProperty("点赞状态")
+    private Integer approved;
+    @ApiModelProperty("点赞数")
+    private Integer approveCount;
 
 }

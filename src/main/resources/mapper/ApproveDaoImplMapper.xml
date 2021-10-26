@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="ApproveDaoImpl">
+    <insert id="addApprove" parameterType="Map">
+        insert into approve(
+            `from_uid`,
+            `to_aid`,
+            `type`
+        ) values (
+                     #{fromUid},
+                     #{toAid},
+                     #{type}
+                 )
+    </insert>
+
+    <update id="updateApprove" parameterType="Map">
+        update approve t set status = #{status}
+        <if test="fromUid != null and fromUid != ''">
+            , t.from_uid = #{fromUid}
+        </if>
+        <if test="toAid != null and toAid != ''">
+            , t.to_aid = #{toAid}
+        </if>
+        <if test="type != null and type != ''">
+            , t.type = #{type}
+        </if>
+        where t.aid = #{aid}
+    </update>
+
+    <select id="listApproves" parameterType="Map" resultType="Map">
+        select t.aid,
+        t.from_uid,
+        t.from_uid fromUid,
+        t.to_aid,
+        t.to_aid toAid,
+        t.type,
+        from approve t
+        where t.status = #{status}
+        <if test="fromUid != null and fromUid != ''">
+            and t.from_uid = #{fromUid}
+        </if>
+        <if test="toAid != null and toAid != ''">
+            and t.to_aid = #{toAid}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="aid != null and aid != ''">
+            and t.aid = #{aid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listApprovesCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from approve t
+        where t.status = #{status}
+        <if test="fromUid != null and fromUid != ''">
+            and t.from_uid = #{fromUid}
+        </if>
+        <if test="toAid != null and toAid != ''">
+            and t.to_aid = #{toAid}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="aid != null and aid != ''">
+            and t.aid = #{aid}
+        </if>
+    </select>
+    <delete id="deleteApprove" parameterType="Map">
+        delete from approve
+        where status = #{status}
+        <if test="fromUid != null and fromUid != ''">
+            and from_uid = #{fromUid}
+        </if>
+        <if test="toAid != null and toAid != ''">
+            and to_aid = #{toAid}
+        </if>
+        <if test="type != null and type != ''">
+            and type = #{type}
+        </if>
+        <if test="aid != null and aid != ''">
+            and aid = #{aid}
+        </if>
+    </delete>
+</mapper>

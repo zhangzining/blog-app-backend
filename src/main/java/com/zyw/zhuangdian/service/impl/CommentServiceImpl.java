@@ -1,10 +1,12 @@
 package com.zyw.zhuangdian.service.impl;
 
 import com.zyw.zhuangdian.constant.ServiceConstant;
+import com.zyw.zhuangdian.dao.ApproveDao;
 import com.zyw.zhuangdian.dao.CommentDao;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.dto.UserDto;
+import com.zyw.zhuangdian.pojo.in.ApproveDtoIn;
 import com.zyw.zhuangdian.pojo.in.CommentDtoIn;
 import com.zyw.zhuangdian.pojo.out.CommentDtoOut;
 import com.zyw.zhuangdian.service.CommentService;
@@ -24,6 +26,9 @@ public class CommentServiceImpl implements CommentService {
 
     @Autowired
     private CommentDao CommentDao;
+
+    @Autowired
+    private ApproveDao approveDao;
 
     @Override
     public Resp<Void> addComment(CommentDtoIn in) {
@@ -48,6 +53,11 @@ public class CommentServiceImpl implements CommentService {
         in.setStatus(ServiceConstant.STATUS_INVALID);
 
         CommentDao.updateComment(BeanConvertUtil.beanCovertMap(in));
+//        级联删除点赞记录
+        ApproveDtoIn approveDtoIn = new ApproveDtoIn();
+        approveDtoIn.setToAid(in.getCid());
+        approveDtoIn.setType("comment");
+        approveDao.deleteApprove(BeanConvertUtil.beanCovertMap(approveDtoIn));
         return resp;
     }
 

@@ -22,7 +22,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/comment")
 public class CommentController {
-    private final Logger logger = LoggerFactory.getLogger(FileController.class);
+    private final Logger logger = LoggerFactory.getLogger(CommentController.class);
 
     @Autowired
     private CommentService commentService;

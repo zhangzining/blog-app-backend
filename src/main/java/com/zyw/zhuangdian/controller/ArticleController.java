@@ -22,7 +22,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/article")
 public class ArticleController {
-    private final Logger logger = LoggerFactory.getLogger(FileController.class);
+    private final Logger logger = LoggerFactory.getLogger(ArticleController.class);
 
     @Autowired
     private ArticleService articleService;

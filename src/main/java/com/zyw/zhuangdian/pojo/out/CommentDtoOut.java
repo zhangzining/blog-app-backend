@@ -17,4 +17,8 @@ import lombok.NoArgsConstructor;
 public class CommentDtoOut extends CommentDto {
     @ApiModelProperty("评论者信息")
     private UserDto user;
+    @ApiModelProperty("点赞数")
+    private Integer approveCount;
+    @ApiModelProperty("当前用户是否已点赞")
+    private Integer approved;
 }

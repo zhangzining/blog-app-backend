@@ -23,7 +23,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/production")
 public class ProductionController {
-    private final Logger logger = LoggerFactory.getLogger(FileController.class);
+    private final Logger logger = LoggerFactory.getLogger(ProductionController.class);
 
     @Autowired
     private ProductionService productionService;

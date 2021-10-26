@@ -55,10 +55,15 @@
         u.nickname,
         u.avatar,
         u.description,
-        u.skin_type skinType
-
+        u.skin_type skinType,
+        ifnull(res.count,0) approveCount,
+        a2.aid approved
         from article t
         left join user u on t.publisher = u.uid and u.status = '1'
+        left join (
+        select count(a.aid) count,a.to_aid from approve a where a.type='article' group by a.to_aid
+        ) res on res.to_aid = t.aid
+        left join approve a2 on t.aid = a2.to_aid and t.type = a2.type and a2.from_uid = #{currentUid}
         where t.status = #{status}
         <if test="publisher != null and publisher != ''">
             and t.publisher = #{publisher}

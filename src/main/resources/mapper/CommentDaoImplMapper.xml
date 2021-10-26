@@ -54,9 +54,15 @@
         u.nickname,
         u.avatar,
         u.description,
-        u.skin_type skinType
+        u.skin_type skinType,
+        ifnull(res.count,0) approveCount,
+        a2.aid approved
         from comments t
         left join user u on t.uid = u.uid and u.status = '1'
+        left join (
+        select count(a.aid) count,a.to_aid from approve a where a.type='comment' group by a.to_aid
+        ) res on res.to_aid = t.cid
+        left join approve a2 on a2.to_aid = t.cid and a2.type = 'comment' and a2.from_uid = #{currentUid}
         where t.status = #{status}
         <if test="aid != null and aid != ''">
             and t.aid = #{aid}
