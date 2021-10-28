@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @AllArgsConstructor
-@ApiModel("点赞OUT")
+@ApiModel("点赞IN")
 public class ApproveDtoIn extends ApproveDto {
 }

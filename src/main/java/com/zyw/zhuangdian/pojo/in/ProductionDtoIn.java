@@ -18,4 +18,6 @@ import java.util.List;
 public class ProductionDtoIn extends ProductionDto {
     @ApiModelProperty("查询符合肤质的产品")
     private List<String> fitSkins;
+    @ApiModelProperty("当前登录用户")
+    private String currentUid;
 }

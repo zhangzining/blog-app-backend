@@ -19,7 +19,9 @@ public class FavouriteDto extends PageDto{
     @ApiModelProperty("主键id")
     private Long fid;
     @ApiModelProperty("收藏者id 32")
-    private String from;
+    private String fromUid;
+    @ApiModelProperty("收藏内容id aid/pid")
+    private Long toAid;
     @ApiModelProperty("类型 article/production")
     private String type;
     @ApiModelProperty("记录状态 0 失效 1 有效")

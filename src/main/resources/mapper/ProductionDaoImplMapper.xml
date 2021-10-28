@@ -64,9 +64,15 @@
         t.for_skin forSkin,
         t.pictures,
         t.create_time createTime,
-        c.value_name brandName
+        c.value_name brandName,
+        ifnull(res2.count,0) favouriteCount,
+        f2.fid favourite
         from production t
         left join constant c on t.brand = c.value
+        left join (
+        select count(f.fid) count,f.to_aid from favourite f where f.type='production' group by f.to_aid
+        ) res2 on res2.to_aid = t.pid
+        left join favourite f2 on t.pid = f2.to_aid and f2.type='production' and f2.from_uid = #{currentUid}
         where t.status = #{status}
         <if test="title != null and title != ''">
             and t.title like concat('%',#{title},'%')

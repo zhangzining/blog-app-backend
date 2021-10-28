@@ -19,9 +19,9 @@ public class SubscribeDto extends PageDto{
     @ApiModelProperty("主键id")
     private Long sid;
     @ApiModelProperty("关注者id 32")
-    private String from;
+    private String fromUid;
     @ApiModelProperty("被关注者id 32")
-    private String to;
+    private String toUid;
     @ApiModelProperty("记录状态 0 失效 1 有效")
     private int status = ServiceConstant.STATUS_VALID;
     @ApiModelProperty("创建时间")

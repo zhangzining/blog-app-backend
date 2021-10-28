@@ -20,4 +20,9 @@ public class ProductionDtoOut extends ProductionDto {
     private List<String> pictureList;
     @ApiModelProperty("品牌中文名")
     private String brandName;
+
+    @ApiModelProperty("收藏状态")
+    private Integer favourite;
+    @ApiModelProperty("收藏数")
+    private Integer favouriteCount;
 }
