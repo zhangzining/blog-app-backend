@@ -59,7 +59,8 @@
         ifnull(res.count,0) approveCount,
         a2.aid approved,
         ifnull(res2.count,0) favouriteCount,
-        f2.fid favourite
+        f2.fid favourite,
+        ifnull(s.sid,0) subscribed
         from article t
         left join user u on t.publisher = u.uid and u.status = '1'
 
@@ -73,6 +74,7 @@
         ) res2 on res2.to_aid = t.aid
         left join favourite f2 on t.aid = f2.to_aid and f2.type='article' and f2.from_uid = #{currentUid}
 
+        left join subscribe s on t.publisher = s.to_uid and s.from_uid = #{currentUid}
         where t.status = #{status}
         <if test="publisher != null and publisher != ''">
             and t.publisher = #{publisher}

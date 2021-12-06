@@ -20,5 +20,7 @@ public class UserDtoIn extends UserDto {
     private boolean remember;
     @ApiModelProperty("验证码")
     private String verifyCode;
+    @ApiModelProperty("关注者ID")
+    private String fromUid;
 
 }

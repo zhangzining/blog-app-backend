@@ -81,8 +81,10 @@
                t.description,
                t.skin_type skinType,
                t.create_time,
-               t.create_time createTime
+               t.create_time createTime,
+               ifnull(s.sid,0) subscribed
         from user t
+        left join subscribe s on t.uid = s.to_uid and s.from_uid = #{fromUid}
         where t.status = #{status}
         <if test="uid != null and uid != ''">
             and t.uid = #{uid}

@@ -15,6 +15,7 @@ public enum MsgCode {
     MSG_ILLEGAL_ARGUMENT("9990","参数错误"),
     MSG_DAO_ERROR("9991","数据处理失败"),
 
+    MSG_ILLEGAL_SUBSCRIBE("9101","不能自己关注自己")
     ;
 
 

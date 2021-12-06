@@ -351,4 +351,21 @@ public class UserController {
         return RespUtil.OK(resp);
     }
 
+    /**
+     * 列出某个用户信息
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "/getUser", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listUsers(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "uid", "uid不能为空");
+
+        UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
+        in.setPrivilege(null);
+        Resp<List<UserDtoOut>> resp = userService.listUsers(in);
+        if (resp.getTotal()>0){
+            resp.getData().forEach(UserDto::harmless);
+        }
+        return RespUtil.OK(resp);
+    }
 }

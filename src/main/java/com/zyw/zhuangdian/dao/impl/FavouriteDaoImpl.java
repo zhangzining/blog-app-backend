@@ -43,6 +43,18 @@ public class FavouriteDaoImpl extends BaseDao implements FavouriteDao {
     }
 
     @Override
+    public List<Map> listFavouriteProductions(Map in) {
+        List<Map> list = sqlTemplate.selectList("FavouriteDaoImpl.listFavouriteProductions",in);
+        return list;
+    }
+
+    @Override
+    public List<Map> listFavouriteArticles(Map in) {
+        List<Map> list = sqlTemplate.selectList("FavouriteDaoImpl.listFavouriteArticles",in);
+        return list;
+    }
+
+    @Override
     public int listFavouritesCount(Map in) {
         List<Map> list = sqlTemplate.selectList("FavouriteDaoImpl.listFavouritesCount",in);
         if (list.size() < 1){

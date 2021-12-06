@@ -1,16 +1,11 @@
-CREATE TABLE `production`
+drop table if exists subscribe;
+CREATE TABLE `subscribe`
 (
-    `pid`         bigint(20)  NOT NULL AUTO_INCREMENT COMMENT '主键id',
-    `title`       varchar(40) NOT NULL COMMENT '产品名称',
-    `brand`       varchar(40) NOT NULL COMMENT '品牌',
-    `type`        varchar(20) NOT NULL COMMENT '产品类型',
-    `size`        varchar(30) NOT NULL COMMENT '产品规格',
-    `price`       varchar(20) NOT NULL COMMENT '产品参考价格',
-    `usage`       varchar(50) NULL COMMENT '产品主要功效',
-    `for_skin`    varchar(50) NULL COMMENT '产品适合肤质',
-    `pictures`    text        NULL COMMENT '产品图片',
-    `status`      tinyint(4)  NOT NULL DEFAULT '1' COMMENT '记录状态 0 失效 1 未读 2 已读',
+    `sid`         bigint(20)  NOT NULL AUTO_INCREMENT COMMENT '主键id',
+    `from_uid`       varchar(40) NOT NULL COMMENT '关注者',
+    `to_uid`       varchar(40) NOT NULL COMMENT '被关注',
+    `status`      tinyint(4)  NOT NULL DEFAULT '1' COMMENT '记录状态 0 失效 1 有效',
     `create_time` timestamp   NULL     DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    PRIMARY KEY (`pid`)
+    PRIMARY KEY (`sid`)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4 COMMENT ='关注表'

@@ -2,8 +2,8 @@ package com.zyw.zhuangdian.controller;
 
 import com.alibaba.fastjson.JSONObject;
 import com.zyw.zhuangdian.pojo.Resp;
+import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.FavouriteDtoIn;
-import com.zyw.zhuangdian.pojo.out.FavouriteDtoOut;
 import com.zyw.zhuangdian.service.FavouriteService;
 import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
@@ -28,7 +28,7 @@ public class FavouriteController {
     private FavouriteService favouriteService;
 
     /**
-     * 新增文章
+     * 新增收藏
      * @param json
      * @return
      */
@@ -45,7 +45,7 @@ public class FavouriteController {
 
 
     /**
-     * 删除文章
+     * 删除收藏
      * @param json aid
      * @return
      */
@@ -61,14 +61,17 @@ public class FavouriteController {
     }
 
     /**
-     * 列出文章
+     * 列出收藏
      * @param json
      * @return
      */
     @RequestMapping(value = "listFavourite",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> listFavourite(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"fromUid","收藏者id不能为空");
+        Assert.hasKeyAndValue(json,"type","收藏类型不能为空"); // production or article
+
         FavouriteDtoIn in = BeanConvertUtil.covertBean(json, FavouriteDtoIn.class);
-        Resp<List<FavouriteDtoOut>> resp = favouriteService.listFavourites(in);
+        Resp<List<? extends PageDto>> resp = favouriteService.listFavourites(in);
         return RespUtil.OK(resp);
     }
 }

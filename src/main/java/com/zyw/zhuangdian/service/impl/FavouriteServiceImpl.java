@@ -1,10 +1,16 @@
 package com.zyw.zhuangdian.service.impl;
 
+import com.zyw.zhuangdian.constant.ServiceConstant;
+import com.zyw.zhuangdian.dao.ArticleDao;
 import com.zyw.zhuangdian.dao.FavouriteDao;
+import com.zyw.zhuangdian.dao.ProductionDao;
+import com.zyw.zhuangdian.enums.MsgCode;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.FavouriteDtoIn;
+import com.zyw.zhuangdian.pojo.out.ArticleDtoOut;
 import com.zyw.zhuangdian.pojo.out.FavouriteDtoOut;
+import com.zyw.zhuangdian.pojo.out.ProductionDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.FavouriteService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
@@ -14,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -23,6 +30,12 @@ public class FavouriteServiceImpl implements FavouriteService {
 
     @Autowired
     private FavouriteDao FavouriteDao;
+
+    @Autowired
+    private ProductionDao productionDao;
+
+    @Autowired
+    private ArticleDao articleDao;
 
     @Autowired
     private MyProperties properties;
@@ -51,8 +64,8 @@ public class FavouriteServiceImpl implements FavouriteService {
     }
 
     @Override
-    public Resp<List<FavouriteDtoOut>> listFavourites(FavouriteDtoIn in) {
-        Resp<List<FavouriteDtoOut>> resp = new Resp<>();
+    public Resp<List<? extends PageDto>> listFavourites(FavouriteDtoIn in) {
+        Resp<List<? extends PageDto>> resp = new Resp<>();
         if (in.getPage() != PageDto.DEFAULT_PAGE){
             if (in.getRow() == PageDto.DEFAULT_PAGE){
                 in.setPage(PageDto.DEFAULT_PAGE);
@@ -60,13 +73,28 @@ public class FavouriteServiceImpl implements FavouriteService {
                 in.setPage((in.getPage() - 1) * in.getRow());
             }
         }
-        // 手动装配
-        int count = FavouriteDao.listFavouritesCount(BeanConvertUtil.beanCovertMap(in));
-        if (count > 0){
-            List<Map> articles = FavouriteDao.listFavourites(BeanConvertUtil.beanCovertMap(in));
-            List<FavouriteDtoOut> dtoOuts = new ArrayList<>();
-//
-            resp.setData(dtoOuts);
+
+        int count = 0;
+
+        if("production".equals(in.getType())){
+            count = FavouriteDao.listFavouritesCount(BeanConvertUtil.beanCovertMap(in));
+            if (count > 0){
+                List<Map> productions = FavouriteDao.listFavouriteProductions(BeanConvertUtil.beanCovertMap(in));
+                List<ProductionDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(productions,ProductionDtoOut.class);
+                dtoOuts.forEach(item->item.setPictureList(Arrays.asList(item.getPictures().split(","))));
+                resp.setData(dtoOuts);
+            }
+        }else if ("article".equals(in.getType())){
+            count = FavouriteDao.listFavouritesCount(BeanConvertUtil.beanCovertMap(in));
+            if (count > 0){
+                List<Map> productions = FavouriteDao.listFavouriteArticles(BeanConvertUtil.beanCovertMap(in));
+                List<ArticleDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(productions,ArticleDtoOut.class);
+                resp.setData(dtoOuts);
+            }
+        }else{
+            resp.setCode(MsgCode.MSG_ILLEGAL_ARGUMENT.getCode());
+            resp.setMsg(MsgCode.MSG_ILLEGAL_ARGUMENT.getMsg());
+            return resp;
         }
 
         resp.setTotal(count);

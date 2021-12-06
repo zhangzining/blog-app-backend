@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="SubscribeDaoImpl">
+    <insert id="addSubscribe" parameterType="Map">
+        insert into subscribe(
+            `from_uid`,
+            `to_uid`
+        ) values (
+                     #{fromUid},
+                     #{toUid}
+                 )
+    </insert>
+
+    <update id="updateSubscribe" parameterType="Map">
+        update subscribe t set status = #{status}
+        <if test="fromUid != null and fromUid != ''">
+            , t.from_uid = #{fromUid}
+        </if>
+        <if test="toUid != null and toUid != ''">
+            , t.to_uid = #{toUid}
+        </if>
+        where t.sid = #{sid}
+    </update>
+
+    <delete id="deleteSubscribe" parameterType="Map">
+        delete from subscribe where from_uid = #{fromUid} and to_uid = #{toUid}
+    </delete>
+
+    <select id="listSubscribes" parameterType="Map" resultType="Map">
+        select
+        u.uid,
+        u.nickname,
+        u.avatar,
+        u.description,
+        u.skin_type skinType
+        from subscribe t,user u
+        where t.status = #{status}
+        and t.from_uid = #{fromUid} and u.uid = t.to_uid
+        <if test="sid != null and sid != ''">
+            and t.sid = #{sid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listSubscribers" parameterType="Map" resultType="Map">
+        select
+        u.uid,
+        u.nickname,
+        u.avatar,
+        u.description,
+        u.skin_type skinType
+        from subscribe t,user u
+        where t.status = #{status}
+        and t.to_uid = #{toUid} and u.uid = t.from_uid
+        <if test="sid != null and sid != ''">
+            and t.sid = #{sid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listSubscribesCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from subscribe t
+        where t.status = #{status}
+        <if test="fromUid != null and fromUid != ''">
+            and t.from_uid = #{fromUid}
+        </if>
+        <if test="toUid != null and toUid != ''">
+            and t.to_uid = #{toUid}
+        </if>
+        <if test="sid != null and sid != ''">
+            and t.sid = #{sid}
+        </if>
+    </select>
+</mapper>

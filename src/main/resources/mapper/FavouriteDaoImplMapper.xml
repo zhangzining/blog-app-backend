@@ -45,7 +45,7 @@
         t.from_uid fromUid,
         t.to_aid,
         t.to_aid toAid,
-        t.type,
+        t.type
         from favourite t
         where t.status = #{status}
         <if test="fromUid != null and fromUid != ''">
@@ -80,6 +80,74 @@
         </if>
         <if test="fid != null and fid != ''">
             and t.fid = #{fid}
+        </if>
+    </select>
+
+    <select id="listFavouriteProductions" parameterType="Map" resultType="Map">
+        select t.pid,
+        t.title,
+        t.brand,
+        t.type,
+        t.size,
+        t.price,
+        t.usage,
+        t.for_skin,
+        t.for_skin forSkin,
+        t.pictures,
+        t.create_time createTime,
+        c.value_name brandName,
+        ifnull(res2.count,0) favouriteCount
+        from (production t,favourite f)
+        left join constant c on t.brand = c.value
+
+        left join (
+            select count(f.fid) count,f.to_aid from favourite f where f.type='production' group by f.to_aid
+        ) res2 on res2.to_aid = t.pid
+
+        where t.status = #{status}
+        and t.pid = f.to_aid
+        and f.type = 'production'
+
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listFavouriteArticles" parameterType="Map" resultType="Map">
+        select t.aid,
+        t.publisher,
+        t.title,
+        t.content,
+        t.type,
+        t.pid,
+        t.tags,
+        t.create_time createTime,
+        u.uid,
+        u.nickname,
+        u.avatar,
+        u.description,
+        u.skin_type skinType,
+        ifnull(res.count,0) approveCount,
+        ifnull(res2.count,0) favouriteCount
+        from (article t,favourite f)
+        left join user u on t.publisher = u.uid and u.status = '1'
+
+        left join (
+            select count(a.aid) count,a.to_aid from approve a where a.type='article' group by a.to_aid
+        ) res on res.to_aid = t.aid
+
+        left join (
+            select count(f.fid) count,f.to_aid from favourite f where f.type='article' group by f.to_aid
+        ) res2 on res2.to_aid = t.aid
+
+        where t.status = #{status}
+        and t.aid = f.to_aid
+        and f.type = 'article'
+
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
         </if>
     </select>
 </mapper>
