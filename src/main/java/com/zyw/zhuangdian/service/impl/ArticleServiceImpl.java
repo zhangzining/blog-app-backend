@@ -65,7 +65,6 @@ public class ArticleServiceImpl implements ArticleService {
                 in.setPage((in.getPage() - 1) * in.getRow());
             }
         }
-        // 手动装配
         int count = ArticleDao.listArticlesCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
             List<Map> articles = ArticleDao.listArticles(BeanConvertUtil.beanCovertMap(in));

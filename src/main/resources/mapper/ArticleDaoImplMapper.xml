@@ -60,21 +60,28 @@
         a2.aid approved,
         ifnull(res2.count,0) favouriteCount,
         f2.fid favourite,
+
+        ifnull(res3.count,0) commentCount,
         ifnull(s.sid,0) subscribed
         from article t
         left join user u on t.publisher = u.uid and u.status = '1'
 
         left join (
-        select count(a.aid) count,a.to_aid from approve a where a.type='article' group by a.to_aid
+        select count(a.aid) count,a.to_aid from approve a where a.type='article' and a.status='1' group by a.to_aid
         ) res on res.to_aid = t.aid
-        left join approve a2 on t.aid = a2.to_aid and a2.type='article' and a2.from_uid = #{currentUid}
+        left join approve a2 on t.aid = a2.to_aid and a2.type='article' and a2.from_uid = #{currentUid} and a2.status = '1'
 
         left join (
-        select count(f.fid) count,f.to_aid from favourite f where f.type='article' group by f.to_aid
+        select count(f.fid) count,f.to_aid from favourite f where f.type='article' and f.status='1' group by f.to_aid
         ) res2 on res2.to_aid = t.aid
-        left join favourite f2 on t.aid = f2.to_aid and f2.type='article' and f2.from_uid = #{currentUid}
+        left join favourite f2 on t.aid = f2.to_aid and f2.type='article' and f2.from_uid = #{currentUid} and f2.status = '1'
 
-        left join subscribe s on t.publisher = s.to_uid and s.from_uid = #{currentUid}
+        left join subscribe s on t.publisher = s.to_uid and s.from_uid = #{currentUid} and s.status = '1'
+
+        left join (
+        select count(c.cid) count,c.aid from comments c where c.type='article' and c.status = '1' group by c.aid
+        ) res3 on res3.aid = t.aid
+
         where t.status = #{status}
         <if test="publisher != null and publisher != ''">
             and t.publisher = #{publisher}

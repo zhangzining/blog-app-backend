@@ -9,7 +9,6 @@ import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.FavouriteDtoIn;
 import com.zyw.zhuangdian.pojo.out.ArticleDtoOut;
-import com.zyw.zhuangdian.pojo.out.FavouriteDtoOut;
 import com.zyw.zhuangdian.pojo.out.ProductionDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.FavouriteService;
@@ -76,7 +75,7 @@ public class FavouriteServiceImpl implements FavouriteService {
 
         int count = 0;
 
-        if("production".equals(in.getType())){
+        if(ServiceConstant.PRODUCTION.equals(in.getType())){
             count = FavouriteDao.listFavouritesCount(BeanConvertUtil.beanCovertMap(in));
             if (count > 0){
                 List<Map> productions = FavouriteDao.listFavouriteProductions(BeanConvertUtil.beanCovertMap(in));
@@ -84,7 +83,7 @@ public class FavouriteServiceImpl implements FavouriteService {
                 dtoOuts.forEach(item->item.setPictureList(Arrays.asList(item.getPictures().split(","))));
                 resp.setData(dtoOuts);
             }
-        }else if ("article".equals(in.getType())){
+        }else if (ServiceConstant.ARTICLE.equals(in.getType())){
             count = FavouriteDao.listFavouritesCount(BeanConvertUtil.beanCovertMap(in));
             if (count > 0){
                 List<Map> productions = FavouriteDao.listFavouriteArticles(BeanConvertUtil.beanCovertMap(in));

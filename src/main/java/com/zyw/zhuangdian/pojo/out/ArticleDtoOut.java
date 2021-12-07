@@ -26,5 +26,6 @@ public class ArticleDtoOut extends ArticleDto {
     private Integer favouriteCount;
     @ApiModelProperty("是否关注")
     private Integer subscribed;
-
+    @ApiModelProperty("评论数")
+    private Integer commentCount;
 }

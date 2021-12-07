@@ -67,16 +67,16 @@
         c.value_name brandName,
         ifnull(res2.count,0) favouriteCount,
         f2.fid favourite,
-        svgRes.svgScore svgScore
+        avgRes.avgScore avgScore
         from production t
         left join constant c on t.brand = c.value
         left join (
-        select count(f.fid) count,f.to_aid from favourite f where f.type='production' group by f.to_aid
+        select count(f.fid) count,f.to_aid from favourite f where f.type='production' and f.status = '1' group by f.to_aid
         ) res2 on res2.to_aid = t.pid
 
-        left join favourite f2 on t.pid = f2.to_aid and f2.type='production' and f2.from_uid = #{currentUid}
+        left join favourite f2 on t.pid = f2.to_aid and f2.type='production' and f2.from_uid = #{currentUid} and f2.status = '1'
 
-        left join (select avg(c.score) svgScore from comments c where c.type='production' and c.aid = #{pid}) as svgRes on 1=1
+        left join (select avg(c.score) avgScore from comments c where c.type='production' and c.aid = #{pid}) as avgRes on 1=1
 
         where t.status = #{status}
         <if test="title != null and title != ''">

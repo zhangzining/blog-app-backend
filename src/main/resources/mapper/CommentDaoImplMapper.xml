@@ -60,9 +60,9 @@
         from comments t
         left join user u on t.uid = u.uid and u.status = '1'
         left join (
-        select count(a.aid) count,a.to_aid from approve a where a.type='comment' group by a.to_aid
+        select count(a.aid) count,a.to_aid from approve a where a.type='comment' and a.status = '1' group by a.to_aid
         ) res on res.to_aid = t.cid
-        left join approve a2 on a2.to_aid = t.cid and a2.type = 'comment' and a2.from_uid = #{currentUid}
+        left join approve a2 on a2.to_aid = t.cid and a2.type = 'comment' and a2.from_uid = #{currentUid} and a2.status = '1'
         where t.status = #{status}
         <if test="aid != null and aid != ''">
             and t.aid = #{aid}

@@ -84,7 +84,7 @@
                t.create_time createTime,
                ifnull(s.sid,0) subscribed
         from user t
-        left join subscribe s on t.uid = s.to_uid and s.from_uid = #{fromUid}
+        left join subscribe s on t.uid = s.to_uid and s.from_uid = #{fromUid} and s.status = '1'
         where t.status = #{status}
         <if test="uid != null and uid != ''">
             and t.uid = #{uid}

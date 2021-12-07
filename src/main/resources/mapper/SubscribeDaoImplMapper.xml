@@ -37,7 +37,7 @@
         u.description,
         u.skin_type skinType
         from subscribe t,user u
-        where t.status = #{status}
+        where t.status = #{status} and u.status = #{status}
         and t.from_uid = #{fromUid} and u.uid = t.to_uid
         <if test="sid != null and sid != ''">
             and t.sid = #{sid}
@@ -56,7 +56,7 @@
         u.description,
         u.skin_type skinType
         from subscribe t,user u
-        where t.status = #{status}
+        where t.status = #{status} and u.status = #{status}
         and t.to_uid = #{toUid} and u.uid = t.from_uid
         <if test="sid != null and sid != ''">
             and t.sid = #{sid}

@@ -83,4 +83,20 @@ public class ArticleController {
         Resp<List<ArticleDtoOut>> resp = articleService.listArticles(in);
         return RespUtil.OK(resp);
     }
+
+    /**
+     * 列出用户编写的文章
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "listUserArticle",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listUserArticle(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"currentUid","发布者ID不能为空");
+        Assert.hasKeyAndValue(json,"type","文章类型不能为空");
+
+        ArticleDtoIn in = BeanConvertUtil.covertBean(json, ArticleDtoIn.class);
+        in.setPublisher(in.getCurrentUid());
+        Resp<List<ArticleDtoOut>> resp = articleService.listArticles(in);
+        return RespUtil.OK(resp);
+    }
 }

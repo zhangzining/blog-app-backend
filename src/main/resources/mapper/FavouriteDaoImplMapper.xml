@@ -98,10 +98,10 @@
         c.value_name brandName,
         ifnull(res2.count,0) favouriteCount
         from (production t,favourite f)
-        left join constant c on t.brand = c.value
+        left join constant c on t.brand = c.value and c.status = '1'
 
         left join (
-            select count(f.fid) count,f.to_aid from favourite f where f.type='production' group by f.to_aid
+            select count(f.fid) count,f.to_aid from favourite f where f.type='production' and f.status = '1' group by f.to_aid
         ) res2 on res2.to_aid = t.pid
 
         where t.status = #{status}

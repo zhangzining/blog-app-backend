@@ -26,5 +26,5 @@ public class ProductionDtoOut extends ProductionDto {
     @ApiModelProperty("收藏数")
     private Integer favouriteCount;
     @ApiModelProperty("平均分")
-    private String svgScore;
+    private String avgScore;
 }

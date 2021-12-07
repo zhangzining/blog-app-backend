@@ -24,4 +24,10 @@ public class ServiceConstant {
     public static final int MENU_SUB = 2;
 
 
+    public static final String PRODUCTION = "production";
+    public static final String SUBSCRIBE = "production";
+    public static final String ARTICLE = "article";
+    public static final String REVIEW = "review";
+
+
 }
