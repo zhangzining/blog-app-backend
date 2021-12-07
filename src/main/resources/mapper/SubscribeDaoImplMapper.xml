@@ -35,8 +35,24 @@
         u.nickname,
         u.avatar,
         u.description,
-        u.skin_type skinType
+        u.skin_type skinType,
+        ifnull(res1.count,0) subscribeCount,
+        ifnull(res2.count,0) subscriberCount,
+        ifnull(res3.count,0) articleCount
         from subscribe t,user u
+
+        left join (
+        select count(s1.sid) count,s1.to_uid from subscribe s1 where s1.status='1' group by s1.to_uid
+        ) res1 on res1.to_uid = u.uid
+
+        left join (
+        select count(s2.sid) count,s2.from_uid from subscribe s2 where s2.status='1' group by s2.from_uid
+        ) res2 on res2.from_uid = u.uid
+
+        left join (
+        select count(a.aid) count,a.publisher from article a where a.status='1' group by a.publisher
+        ) res3 on res3.publisher = u.uid
+
         where t.status = #{status} and u.status = #{status}
         and t.from_uid = #{fromUid} and u.uid = t.to_uid
         <if test="sid != null and sid != ''">
@@ -54,8 +70,24 @@
         u.nickname,
         u.avatar,
         u.description,
-        u.skin_type skinType
+        u.skin_type skinType,
+        ifnull(res1.count,0) subscribeCount,
+        ifnull(res2.count,0) subscriberCount,
+        ifnull(res3.count,0) articleCount
         from subscribe t,user u
+
+        left join (
+        select count(s1.sid) count,s1.to_uid from subscribe s1 where s1.status='1' group by s1.to_uid
+        ) res1 on res1.to_uid = u.uid
+
+        left join (
+        select count(s2.sid) count,s2.from_uid from subscribe s2 where s2.status='1' group by s2.from_uid
+        ) res2 on res2.from_uid = u.uid
+
+        left join (
+        select count(a.aid) count,a.publisher from article a where a.status='1' group by a.publisher
+        ) res3 on res3.publisher = u.uid
+
         where t.status = #{status} and u.status = #{status}
         and t.to_uid = #{toUid} and u.uid = t.from_uid
         <if test="sid != null and sid != ''">

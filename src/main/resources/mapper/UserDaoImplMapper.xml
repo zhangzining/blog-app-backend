@@ -82,9 +82,25 @@
                t.skin_type skinType,
                t.create_time,
                t.create_time createTime,
-               ifnull(s.sid,0) subscribed
+               ifnull(s.sid,0) subscribed,
+               ifnull(res1.count,0) subscribeCount,
+               ifnull(res2.count,0) subscriberCount,
+               ifnull(res3.count,0) articleCount
         from user t
         left join subscribe s on t.uid = s.to_uid and s.from_uid = #{fromUid} and s.status = '1'
+
+        left join (
+        select count(s1.sid) count,s1.to_uid from subscribe s1 where s1.status='1' group by s1.to_uid
+        ) res1 on res1.to_uid = t.uid
+
+        left join (
+        select count(s2.sid) count,s2.from_uid from subscribe s2 where s2.status='1' group by s2.from_uid
+        ) res2 on res2.from_uid = t.uid
+
+        left join (
+        select count(a.aid) count,a.publisher from article a where a.status='1' group by a.publisher
+        ) res3 on res3.publisher = t.uid
+
         where t.status = #{status}
         <if test="uid != null and uid != ''">
             and t.uid = #{uid}
