@@ -66,7 +66,7 @@ public class SubscribeController {
     }
 
     /**
-     * 列出关注列表
+     * 列出该用户关注列表
      * @param json
      * @return
      */
@@ -81,7 +81,7 @@ public class SubscribeController {
     }
 
     /**
-     * 列出关注列表数量
+     * 列出该用户关注数量
      * @param json
      * @return
      */
@@ -95,7 +95,7 @@ public class SubscribeController {
         return RespUtil.OK(resp);
     }
     /**
-     * 列出关注者列表
+     * 列出关注者用户列表
      * @param json
      * @return
      */
@@ -110,7 +110,7 @@ public class SubscribeController {
     }
 
     /**
-     * 列出关注列表者数量
+     * 列出关注者用户数量
      * @param json
      * @return
      */

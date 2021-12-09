@@ -25,7 +25,7 @@ public class ApproveController {
     private final Logger logger = LoggerFactory.getLogger(ApproveController.class);
 
     @Autowired
-    private ApproveService articleService;
+    private ApproveService approveService;
 
     /**
      * 新增文章
@@ -39,7 +39,7 @@ public class ApproveController {
         Assert.hasKeyAndValue(json,"type","文章类型不能为空");
 
         ApproveDtoIn in = BeanConvertUtil.covertBean(json, ApproveDtoIn.class);
-        Resp<Void> resp = articleService.addApprove(in);
+        Resp<Void> resp = approveService.addApprove(in);
         return RespUtil.OK(resp);
     }
 
@@ -56,7 +56,7 @@ public class ApproveController {
         Assert.hasKeyAndValue(json,"type","文章类型不能为空");
 
         ApproveDtoIn in = BeanConvertUtil.covertBean(json, ApproveDtoIn.class);
-        Resp<Void> resp = articleService.deleteApprove(in);
+        Resp<Void> resp = approveService.deleteApprove(in);
         return RespUtil.OK(resp);
     }
 
@@ -68,7 +68,7 @@ public class ApproveController {
     @RequestMapping(value = "listApprove",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> listApprove(@RequestBody JSONObject json){
         ApproveDtoIn in = BeanConvertUtil.covertBean(json, ApproveDtoIn.class);
-        Resp<List<ApproveDtoOut>> resp = articleService.listApproves(in);
+        Resp<List<ApproveDtoOut>> resp = approveService.listApproves(in);
         return RespUtil.OK(resp);
     }
 }

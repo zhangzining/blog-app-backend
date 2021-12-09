@@ -36,8 +36,8 @@
         u.avatar,
         u.description,
         u.skin_type skinType,
-        ifnull(res1.count,0) subscribeCount,
-        ifnull(res2.count,0) subscriberCount,
+        ifnull(res1.count,0) subscriberCount,
+        ifnull(res2.count,0) subscribeCount,
         ifnull(res3.count,0) articleCount
         from subscribe t,user u
 
@@ -71,8 +71,8 @@
         u.avatar,
         u.description,
         u.skin_type skinType,
-        ifnull(res1.count,0) subscribeCount,
-        ifnull(res2.count,0) subscriberCount,
+        ifnull(res1.count,0) subscriberCount,
+        ifnull(res2.count,0) subscribeCount,
         ifnull(res3.count,0) articleCount
         from subscribe t,user u
 

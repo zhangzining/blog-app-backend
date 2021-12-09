@@ -25,9 +25,10 @@ public class ServiceConstant {
 
 
     public static final String PRODUCTION = "production";
-    public static final String SUBSCRIBE = "production";
+    public static final String SUBSCRIBE = "subscribe";
     public static final String ARTICLE = "article";
     public static final String REVIEW = "review";
+    public static final String ALL = "all";
 
 
 }

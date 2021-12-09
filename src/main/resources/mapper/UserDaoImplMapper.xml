@@ -83,8 +83,8 @@
                t.create_time,
                t.create_time createTime,
                ifnull(s.sid,0) subscribed,
-               ifnull(res1.count,0) subscribeCount,
-               ifnull(res2.count,0) subscriberCount,
+               ifnull(res1.count,0) subscriberCount,
+               ifnull(res2.count,0) subscribeCount,
                ifnull(res3.count,0) articleCount
         from user t
         left join subscribe s on t.uid = s.to_uid and s.from_uid = #{fromUid} and s.status = '1'

@@ -107,7 +107,7 @@
         where t.status = #{status}
         and t.pid = f.to_aid
         and f.type = 'production'
-
+        and f.from_uid = #{fromUid}
         order by t.create_time desc
         <if test="page != -1 and page != null ">
             limit #{page}, #{row}
@@ -144,7 +144,7 @@
         where t.status = #{status}
         and t.aid = f.to_aid
         and f.type = 'article'
-
+        and f.from_uid = #{fromUid}
         order by t.create_time desc
         <if test="page != -1 and page != null ">
             limit #{page}, #{row}
