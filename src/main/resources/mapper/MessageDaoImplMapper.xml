@@ -7,41 +7,81 @@
     <insert id="addMessage" parameterType="Map">
         insert into message(`from_uid`,
                             `to_uid`,
+                            `title`,
+                            `type`,
                             `content`)
-        values (#{from_uid},
-                #{to_uid},
+        values (#{fromUid},
+                #{toUid},
+                #{title},
+                #{type},
                 #{content})
     </insert>
 
+    <insert id="readMessages" parameterType="Map">
+        insert into read_message(`mid`,`receiver_uid`)
+        values
+        <foreach collection="midList" separator="," item="mid" close="" open="" >
+            (#{mid},#{receiverUid})
+        </foreach>
+    </insert>
+
+    <delete id="unreadMessages" parameterType="Map">
+        delete from read_message where 1=0
+        <if test="midList != null">
+            and `receiver_uid` = #{receiverUid}
+            or `mid` in
+            <foreach collection="midList" separator="," item="mid" close=")" open="(" >
+                #{mid}
+            </foreach>
+        </if>
+    </delete>
+
     <update id="updateMessage" parameterType="Map">
         update message t set status = #{status}
-        <if test="from_uid != null and from_uid != ''">
-            , t.from_uid = #{from_uid}
+        <if test="fromUid != null and fromUid != ''">
+            , t.from_uid = #{fromUid}
         </if>
-        <if test="to_uid != null and to_uid != ''">
-            , t.to_uid = #{to_uid}
+        <if test="toUid != null and toUid != ''">
+            , t.to_uid = #{toUid}
         </if>
         <if test="content != null and content != ''">
             , t.content = #{content}
+        </if>
+        <if test="type != null and type != ''">
+            , t.type = #{type}
+        </if>
+        <if test="title != null and title != ''">
+            , t.title = #{title}
         </if>
         where t.mid = #{mid}
     </update>
 
     <select id="listMessages" parameterType="Map" resultType="Map">
-        select t.mid,
-        t.from_uid,
-        t.to_uid,
+        select distinct t.mid,
+        t.from_uid fromUid,
+        t.to_uid toUid,
         t.content,
+        t.type,
+        t.title,
+        t.create_time createTime,
+        if(rm.rid,2,1) status
         from message t
+        left join read_message rm on t.mid = rm.mid and rm.receiver_uid = #{toUid}
         where t.status = #{status}
-        <if test="from_uid != null and from_uid != ''">
-            and t.from_uid = #{from_uid}
+        <if test="fromUid != null and fromUid != ''">
+            and t.from_uid = #{fromUid}
         </if>
-        <if test="to_uid != null and to_uid != ''">
-            and t.to_uid = #{to_uid}
+        <if test="toUid != null and toUid != ''">
+            and (t.to_uid = #{toUid} or t.to_uid = 'ALL' )
         </if>
         <if test="content != null and content != ''">
             and t.content = #{content}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="title != null and title != ''">
+            and t.title like concat('%', #{title}, '%')
         </if>
         <if test="mid != null and mid != ''">
             and t.mid = #{mid}
@@ -51,21 +91,79 @@
             limit #{page}, #{row}
         </if>
     </select>
+
     <select id="listMessagesCount" parameterType="Map" resultType="Map">
         select count(1) count
         from message t
         where t.status = #{status}
-        <if test="from_uid != null and from_uid != ''">
-            and t.from_uid = #{from_uid}
+        <if test="fromUid != null and fromUid != ''">
+            and t.from_uid = #{fromUid}
         </if>
-        <if test="to_uid != null and to_uid != ''">
-            and t.to_uid = #{to_uid}
+        <if test="toUid != null and toUid != ''">
+            and (t.to_uid = #{toUid} or t.to_uid = 'ALL' )
         </if>
         <if test="content != null and content != ''">
             and t.content = #{content}
         </if>
         <if test="mid != null and mid != ''">
             and t.mid = #{mid}
+        </if>
+    </select>
+
+    <select id="listUnreadMessageCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from message t
+        left join read_message rm on t.mid = rm.mid and rm.receiver_uid = #{toUid}
+        where t.status = #{status}
+            and rm.rid IS NULL
+        <if test="fromUid != null and fromUid != ''">
+            and t.from_uid = #{fromUid}
+        </if>
+        <if test="toUid != null and toUid != ''">
+            and (t.to_uid = #{toUid} or t.to_uid = 'ALL' )
+        </if>
+        <if test="content != null and content != ''">
+            and t.content = #{content}
+        </if>
+        <if test="mid != null and mid != ''">
+            and t.mid = #{mid}
+        </if>
+    </select>
+
+    <select id="listUnreadMessages" parameterType="Map" resultType="Map">
+        select distinct t.mid,
+        t.from_uid fromUid,
+        t.to_uid toUid,
+        t.content,
+        t.type,
+        t.title,
+        t.create_time createTime,
+        if(rm.rid,2,1) status
+        from message t
+        left join read_message rm on t.mid = rm.mid and rm.receiver_uid = #{toUid}
+        where t.status = #{status}
+        and rm.rid IS NULL
+        <if test="fromUid != null and fromUid != ''">
+            and t.from_uid = #{fromUid}
+        </if>
+        <if test="toUid != null and toUid != ''">
+            and (t.to_uid = #{toUid} or t.to_uid = 'ALL' )
+        </if>
+        <if test="content != null and content != ''">
+            and t.content = #{content}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="title != null and title != ''">
+            and t.title like concat('%', #{title}, '%')
+        </if>
+        <if test="mid != null and mid != ''">
+            and t.mid = #{mid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
         </if>
     </select>
 </mapper>

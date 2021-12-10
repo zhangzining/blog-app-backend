@@ -20,4 +20,6 @@ CREATE TABLE `user`
     UNIQUE KEY `user_username_uindex` (`username`),
     UNIQUE KEY `user_email_uindex` (`email`),
     UNIQUE KEY `user_phone_uindex` (`phone`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
+
+create index user_uid_index on user(`uid`);

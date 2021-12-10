@@ -7,6 +7,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @EqualsAndHashCode(callSuper = true)
 @Data
 @AllArgsConstructor
@@ -21,6 +23,15 @@ public class Resp<T> extends PageDto {
         this.code = msgCode.getCode();
         this.msg = msgCode.getMsg();
         this.data = null;
+    }
+    public boolean hasData(){
+        if(data == null){
+            return false;
+        }
+        return !(data instanceof List) || ((List<?>) data).size() != 0;
+    }
+    public boolean hasNoData(){
+        return !hasData();
     }
 }
 
