@@ -1,33 +1,22 @@
 package com.zyw.zhuangdian.service.impl;
 
-import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.ApproveDao;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.ApproveDtoIn;
 import com.zyw.zhuangdian.pojo.out.ApproveDtoOut;
-import com.zyw.zhuangdian.pojo.out.UserDtoOut;
-import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.ApproveService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class ApproveServiceImpl implements ApproveService {
-    private final Logger logger = LoggerFactory.getLogger(ApproveServiceImpl.class);
-
-    @Autowired
-    private ApproveDao ApproveDao;
-
-    @Autowired
-    private MyProperties properties;
+    private final ApproveDao ApproveDao;
 
     @Override
     public Resp<Void> addApprove(ApproveDtoIn in) {
@@ -66,7 +55,7 @@ public class ApproveServiceImpl implements ApproveService {
         int count = ApproveDao.listApprovesCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
             List<Map> articles = ApproveDao.listApproves(BeanConvertUtil.beanCovertMap(in));
-            List<ApproveDtoOut> dtoOuts = new ArrayList<>();
+            List<ApproveDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,ApproveDtoOut.class);
 //
             resp.setData(dtoOuts);
         }
