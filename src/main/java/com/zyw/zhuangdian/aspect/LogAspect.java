@@ -7,7 +7,6 @@ import com.zyw.zhuangdian.pojo.dto.HistoryDto;
 import com.zyw.zhuangdian.pojo.in.UserDtoIn;
 import com.zyw.zhuangdian.pojo.out.UserDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
-import com.zyw.zhuangdian.service.CacheService;
 import com.zyw.zhuangdian.service.HistoryService;
 import com.zyw.zhuangdian.service.UserService;
 import com.zyw.zhuangdian.util.JWTUtil;

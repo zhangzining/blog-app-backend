@@ -12,9 +12,8 @@ import com.zyw.zhuangdian.service.UserService;
 import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import com.zyw.zhuangdian.util.RespUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,17 +24,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/admin")
+@RequiredArgsConstructor
+@Slf4j
 public class AdminController {
-    private final Logger logger = LoggerFactory.getLogger(AdminController.class);
-
-    @Autowired
-    private UserService userService;
-
-    @Autowired
-    private CacheService cacheService;
-
-    @Autowired
-    private MyProperties properties;
+    private final UserService userService;
+    private final CacheService cacheService;
+    private final MyProperties properties;
 
     /**
      * 列出普通用户

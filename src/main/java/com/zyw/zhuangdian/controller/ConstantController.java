@@ -8,9 +8,8 @@ import com.zyw.zhuangdian.service.ConstantService;
 import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import com.zyw.zhuangdian.util.RespUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,11 +20,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/constant")
+@RequiredArgsConstructor
+@Slf4j
 public class ConstantController {
-    private final Logger logger = LoggerFactory.getLogger(ConstantController.class);
-
-    @Autowired
-    private ConstantService ConstantService;
+    private final ConstantService ConstantService;
 
     /**
      * 增加常量项

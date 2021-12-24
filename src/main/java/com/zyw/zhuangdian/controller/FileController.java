@@ -8,9 +8,8 @@ import com.zyw.zhuangdian.service.FileService;
 import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import com.zyw.zhuangdian.util.RespUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,11 +18,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/file")
+@RequiredArgsConstructor
+@Slf4j
 public class FileController {
-    private final Logger logger = LoggerFactory.getLogger(FileController.class);
-
-    @Autowired
-    private FileService fileService;
+    private final FileService fileService;
 
     @RequestMapping(value = "saveImage",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> saveBase64Image(@RequestBody JSONObject json){

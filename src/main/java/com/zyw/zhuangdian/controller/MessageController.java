@@ -9,9 +9,8 @@ import com.zyw.zhuangdian.service.MessageService;
 import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import com.zyw.zhuangdian.util.RespUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,11 +22,10 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/message")
+@RequiredArgsConstructor
+@Slf4j
 public class MessageController {
-    private final Logger logger = LoggerFactory.getLogger(MessageController.class);
-
-    @Autowired
-    private MessageService messageService;
+    private final MessageService messageService;
 
     /**
      * 新增消息

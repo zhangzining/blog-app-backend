@@ -13,9 +13,8 @@ import com.zyw.zhuangdian.service.ProductionService;
 import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import com.zyw.zhuangdian.util.RespUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,14 +23,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/content")
+@RequiredArgsConstructor
+@Slf4j
 public class ContentController {
-
-    private final Logger logger = LoggerFactory.getLogger(ApproveController.class);
-
-    @Autowired
-    private ProductionService productionService;
-    @Autowired
-    private ArticleService articleService;
+    private final ProductionService productionService;
+    private final ArticleService articleService;
 
     /**
      * 搜索内容

@@ -14,11 +14,10 @@ import com.zyw.zhuangdian.util.Assert;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import com.zyw.zhuangdian.util.JWTUtil;
 import com.zyw.zhuangdian.util.RespUtil;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.mindrot.jbcrypt.BCrypt;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,17 +27,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/user")
+@RequiredArgsConstructor
+@Slf4j
 public class UserController {
-    private final Logger logger = LoggerFactory.getLogger(UserController.class);
-
-    @Autowired
-    private UserService userService;
-
-    @Autowired
-    private CacheService cacheService;
-
-    @Autowired
-    private MyProperties properties;
+    private final UserService userService;
+    private final CacheService cacheService;
+    private final MyProperties properties;
 
     /**
      * 用户注册
@@ -133,7 +127,7 @@ public class UserController {
             token = JWTUtil.sign(
                     out.getUid(), out.getSalt(),
                     new Date(System.currentTimeMillis() + 7L * properties.getJwtExpTime()));
-            logger.info("exp_time: 七天");
+            log.info("exp_time: 七天");
             // 写入token到缓存
             cacheService.setKeyValueExpire(key, token, 7L * properties.getCacheJwtExpTime());
             if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
@@ -143,7 +137,7 @@ public class UserController {
             token = JWTUtil.sign(
                     out.getUid(), out.getSalt(),
                     new Date(System.currentTimeMillis() + properties.getJwtExpTime()));
-            logger.info("exp_time: 一天");
+            log.info("exp_time: 一天");
             // 写入token到缓存
             cacheService.setKeyValueExpire(key, token, properties.getCacheJwtExpTime());
             if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
@@ -196,7 +190,7 @@ public class UserController {
             token = JWTUtil.sign(
                     out.getUid(), out.getSalt(),
                     new Date(System.currentTimeMillis() + properties.getJwtExpTime()));
-            logger.info("exp_time: 一天");
+            log.info("exp_time: 一天");
             // 写入普通 token 到缓存
             cacheService.setKeyValueExpire(key, token, properties.getCacheJwtExpTime());
             if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
@@ -207,7 +201,7 @@ public class UserController {
             token = JWTUtil.sign(
                     out.getUid(), out.getSalt(),
                     new Date(System.currentTimeMillis() + 7L * properties.getJwtExpTime()));
-            logger.info("exp_time: 七天");
+            log.info("exp_time: 七天");
             // 写入普通 token 到缓存
             cacheService.setKeyValueExpire(key, token, 7L * properties.getCacheJwtExpTime());
             if (out.getPrivilege()>ServiceConstant.PRIVILEGE_NORMAL){
