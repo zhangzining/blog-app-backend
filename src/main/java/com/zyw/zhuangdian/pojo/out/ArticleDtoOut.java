@@ -3,15 +3,12 @@ package com.zyw.zhuangdian.pojo.out;
 import com.zyw.zhuangdian.pojo.dto.ArticleDto;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-@AllArgsConstructor
 @ApiModel("文章详情OUT")
+@ToString(callSuper = true)
 @NoArgsConstructor
 public class ArticleDtoOut extends ArticleDto {
     @ApiModelProperty("发布者")

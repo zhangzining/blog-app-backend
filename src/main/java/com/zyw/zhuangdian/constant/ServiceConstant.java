@@ -39,4 +39,8 @@ public class ServiceConstant {
     public static final String MSG_TITLE_ADMIN = "管理员信息";
 
 
+    public static final String USERNAME = "Username";
+    public static final String NICKNAME = "Nickname";
+
+
 }

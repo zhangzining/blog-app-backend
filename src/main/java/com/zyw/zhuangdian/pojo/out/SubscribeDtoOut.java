@@ -5,10 +5,11 @@ import io.swagger.annotations.ApiModel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-@AllArgsConstructor
 @ApiModel("关注OUT")
+@ToString(callSuper = true)
 public class SubscribeDtoOut extends SubscribeDto {
 }
