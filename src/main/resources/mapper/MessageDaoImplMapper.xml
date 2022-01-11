@@ -9,16 +9,26 @@
                             `to_uid`,
                             `title`,
                             `type`,
+                            `status`,
                             `content`)
         values (#{fromUid},
                 #{toUid},
                 #{title},
                 #{type},
+                #{status},
                 #{content})
     </insert>
 
     <insert id="readMessages" parameterType="Map">
         insert into read_message(`mid`,`receiver_uid`)
+        values
+        <foreach collection="midList" separator="," item="mid" close="" open="" >
+            (#{mid},#{receiverUid})
+        </foreach>
+    </insert>
+
+    <insert id="deleteAllMessage" parameterType="Map">
+        insert into delete_message(`mid`,`receiver_uid`)
         values
         <foreach collection="midList" separator="," item="mid" close="" open="" >
             (#{mid},#{receiverUid})
@@ -56,18 +66,38 @@
         where t.mid = #{mid}
     </update>
 
+    <delete id="deleteMessage" parameterType="Map">
+        delete t1,t2,t3
+        from message t1
+        left join read_message t2 on t1.mid = t2.mid
+        left join delete_message t3 on t1.mid = t3.mid
+        where t1.mid = #{mid}
+    </delete>
+
     <select id="listMessages" parameterType="Map" resultType="Map">
         select distinct t.mid,
         t.from_uid fromUid,
+        ifnull(u1.nickname,'ALL') fromName,
         t.to_uid toUid,
+        ifnull(u2.nickname,'ALL') toName,
         t.content,
         t.type,
         t.title,
+        t.status,
         t.create_time createTime,
-        if(rm.rid,2,1) status
+        if(rm.rid,2,1) readStatus
         from message t
+        left join user u1 on t.from_uid = u1.uid
+        left join user u2 on t.to_uid = u2.uid
         left join read_message rm on t.mid = rm.mid and rm.receiver_uid = #{toUid}
-        where t.status = #{status}
+        left join delete_message dm on t.mid = dm.mid and dm.receiver_uid = #{toUid}
+        where dm.rid IS NULL
+        <if test="sideStatus != null and sideStatus != ''">
+            and (t.status = #{status} or t.status = #{sideStatus})
+        </if>
+        <if test="sideStatus == null or sideStatus == ''">
+            and t.status = #{status}
+        </if>
         <if test="fromUid != null and fromUid != ''">
             and t.from_uid = #{fromUid}
         </if>
@@ -95,7 +125,14 @@
     <select id="listMessagesCount" parameterType="Map" resultType="Map">
         select count(1) count
         from message t
-        where t.status = #{status}
+        left join delete_message dm on t.mid = dm.mid and dm.receiver_uid = #{toUid}
+        where dm.rid IS NULL
+        <if test="sideStatus != null and sideStatus != ''">
+            and (t.status = #{status} or t.status = #{sideStatus})
+        </if>
+        <if test="sideStatus == null or sideStatus == ''">
+            and t.status = #{status}
+        </if>
         <if test="fromUid != null and fromUid != ''">
             and t.from_uid = #{fromUid}
         </if>
@@ -114,8 +151,10 @@
         select count(1) count
         from message t
         left join read_message rm on t.mid = rm.mid and rm.receiver_uid = #{toUid}
+        left join delete_message dm on t.mid = dm.mid and dm.receiver_uid = #{toUid}
         where t.status = #{status}
-            and rm.rid IS NULL
+        and rm.rid IS NULL
+        and dm.rid IS NULL
         <if test="fromUid != null and fromUid != ''">
             and t.from_uid = #{fromUid}
         </if>
@@ -133,16 +172,23 @@
     <select id="listUnreadMessages" parameterType="Map" resultType="Map">
         select distinct t.mid,
         t.from_uid fromUid,
+        ifnull(u1.nickname,'ALL') fromName,
         t.to_uid toUid,
+        ifnull(u2.nickname,'ALL') toName,
         t.content,
         t.type,
         t.title,
+        t.status,
         t.create_time createTime,
-        if(rm.rid,2,1) status
+        if(rm.rid,2,1) readStatus
         from message t
+        left join user u1 on t.from_uid = u1.uid
+        left join user u2 on t.to_uid = u2.uid
         left join read_message rm on t.mid = rm.mid and rm.receiver_uid = #{toUid}
+        left join delete_message dm on t.mid = dm.mid and dm.receiver_uid = #{toUid}
         where t.status = #{status}
         and rm.rid IS NULL
+        and dm.rid IS NULL
         <if test="fromUid != null and fromUid != ''">
             and t.from_uid = #{fromUid}
         </if>

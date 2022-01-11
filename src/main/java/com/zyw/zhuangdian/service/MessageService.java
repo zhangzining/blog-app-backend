@@ -15,4 +15,5 @@ public interface MessageService {
     Resp<List<MessageDtoOut>> listMessages(MessageDtoIn in);
     Resp<List<MessageDtoOut>> listUnreadMessages(MessageDtoIn in);
     Resp<Integer> listUnreadMessageCount(MessageDtoIn in);
+    Resp<Void> deleteAllMessage(MessageDtoIn in);
 }

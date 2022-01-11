@@ -5,11 +5,9 @@ import com.zyw.zhuangdian.enums.MsgCode;
 import com.zyw.zhuangdian.interceptor.JWTInterceptor;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.HistoryDto;
-import com.zyw.zhuangdian.pojo.in.UserDtoIn;
-import com.zyw.zhuangdian.pojo.out.UserDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.HistoryService;
-import com.zyw.zhuangdian.service.UserService;
+import com.zyw.zhuangdian.util.Base64Util;
 import com.zyw.zhuangdian.util.JWTUtil;
 import com.zyw.zhuangdian.util.RespUtil;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +26,6 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import javax.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Order(-1)
@@ -73,7 +70,11 @@ public class LogAspect {
             }
             history.setUid(uid);
             // 获取用户昵称
-            String nickname = Optional.ofNullable(request.getHeader(ServiceConstant.NICKNAME)).orElse("未知用户");
+            String nickname = "未知用户";
+            if (StringUtils.isNotBlank(request.getHeader(ServiceConstant.NICKNAME))) {
+                String str = request.getHeader(ServiceConstant.NICKNAME);
+                nickname = Base64Util.decode(str);
+            }
             history.setNickname(nickname);
             out = (ResponseEntity<Resp<?>>) point.proceed();
             log.info("==== 请求出参 ====:{}", out);

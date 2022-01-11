@@ -29,15 +29,16 @@ public class MessageController {
 
     /**
      * 新增消息
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "addMessage",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> addMessage(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"title","消息标题不能为空");
-        Assert.hasKeyAndValue(json,"fromUid","发布人不能为空");
-        Assert.hasKeyAndValue(json,"toUid","接受人不能为空");
-        Assert.hasKeyAndValue(json,"content","消息内容不能为空");
+    @RequestMapping(value = "addMessage", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> addMessage(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "title", "消息标题不能为空");
+        Assert.hasKeyAndValue(json, "fromUid", "发布人不能为空");
+        Assert.hasKeyAndValue(json, "toUid", "接受人不能为空");
+        Assert.hasKeyAndValue(json, "content", "消息内容不能为空");
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         Resp<Void> resp = messageService.addMessage(in);
@@ -46,12 +47,13 @@ public class MessageController {
 
     /**
      * 修改消息
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "updateMessage",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> updateMessage(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"mid","主键ID不能为空");
+    @RequestMapping(value = "updateMessage", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> updateMessage(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "mid", "主键ID不能为空");
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         Resp<Void> resp = messageService.updateMessage(in);
@@ -60,12 +62,13 @@ public class MessageController {
 
     /**
      * 删除消息
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "deleteMessage",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> deleteMessage(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"mid","主键ID不能为空");
+    @RequestMapping(value = "deleteMessage", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> deleteMessage(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "mid", "主键ID不能为空");
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         Resp<Void> resp = messageService.deleteMessage(in);
@@ -74,11 +77,12 @@ public class MessageController {
 
     /**
      * 列出消息
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "listMessages",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> listMessages(@RequestBody JSONObject json){
+    @RequestMapping(value = "listMessages", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listMessages(@RequestBody JSONObject json) {
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         Resp<List<MessageDtoOut>> resp = messageService.listMessages(in);
@@ -87,12 +91,13 @@ public class MessageController {
 
     /**
      * 列出未读消息数
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "listUnreadMessageCount",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> listUnreadMessageCount(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"toUid","接受人不能为空");
+    @RequestMapping(value = "listUnreadMessageCount", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listUnreadMessageCount(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "toUid", "接受人不能为空");
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         Resp<Integer> resp = messageService.listUnreadMessageCount(in);
@@ -101,13 +106,14 @@ public class MessageController {
 
     /**
      * 标记消息已读
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "readMessage",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> readMessage(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"receiverUid","接受人不能为空");
-        Assert.hasKeyAndValue(json,"midList","消息ID不能为空");
+    @RequestMapping(value = "readMessage", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> readMessage(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "receiverUid", "接受人不能为空");
+        Assert.hasKeyAndValue(json, "midList", "消息ID不能为空");
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         Resp<Void> resp = messageService.readMessages(in);
@@ -116,17 +122,18 @@ public class MessageController {
 
     /**
      * 标记消息已读
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "readAllMessage",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> readAllMessage(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"toUid","接受人不能为空");
+    @RequestMapping(value = "readAllMessage", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> readAllMessage(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "toUid", "接受人不能为空");
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         // 查出所有未读消息 并标记为已读
         Resp<List<MessageDtoOut>> resp = messageService.listUnreadMessages(in);
-        if (resp.hasData()){
+        if (resp.hasData()) {
             List<MessageDtoOut> dtoOuts = resp.getData();
             List<Long> mids = dtoOuts.stream().map(MessageDtoOut::getMid).collect(Collectors.toList());
 
@@ -140,14 +147,41 @@ public class MessageController {
     }
 
     /**
-     * 解除标记消息已读
+     * 删除所有消息
+     *
      * @param json
      * @return
      */
-    @RequestMapping(value = "unreadMessage",method = RequestMethod.POST)
-    public ResponseEntity<Resp<?>> unreadMessage(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"receiverUid","接受人不能为空");
-        Assert.hasKeyAndValue(json,"midList","消息ID不能为空");
+    @RequestMapping(value = "deleteAllMessage", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> deleteAllMessage(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "toUid", "接受人不能为空");
+
+        MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
+        // 查出所有消息 并标记为删除
+        Resp<List<MessageDtoOut>> resp = messageService.listMessages(in);
+        if (resp.hasData()) {
+            List<MessageDtoOut> dtoOuts = resp.getData();
+            List<Long> mids = dtoOuts.stream().map(MessageDtoOut::getMid).collect(Collectors.toList());
+
+            MessageDtoIn msg = new MessageDtoIn();
+            msg.setMidList(mids);
+            msg.setReceiverUid(in.getToUid());
+            messageService.deleteAllMessage(msg);
+        }
+
+        return RespUtil.OK(MsgCode.MSG_SUCCESS);
+    }
+
+    /**
+     * 解除标记消息已读
+     *
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "unreadMessage", method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> unreadMessage(@RequestBody JSONObject json) {
+        Assert.hasKeyAndValue(json, "receiverUid", "接受人不能为空");
+        Assert.hasKeyAndValue(json, "midList", "消息ID不能为空");
 
         MessageDtoIn in = BeanConvertUtil.covertBean(json, MessageDtoIn.class);
         Resp<Void> resp = messageService.unreadMessages(in);

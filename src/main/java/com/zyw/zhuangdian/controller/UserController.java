@@ -10,10 +10,7 @@ import com.zyw.zhuangdian.pojo.out.UserDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.CacheService;
 import com.zyw.zhuangdian.service.UserService;
-import com.zyw.zhuangdian.util.Assert;
-import com.zyw.zhuangdian.util.BeanConvertUtil;
-import com.zyw.zhuangdian.util.JWTUtil;
-import com.zyw.zhuangdian.util.RespUtil;
+import com.zyw.zhuangdian.util.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -169,7 +166,7 @@ public class UserController {
 
         // 查缓存得到用户 token，判断 token 是否一致
         String key = properties.getCacheTokenPrefix() + uid;
-        if (!cacheService.getKey(key).equals(token)){
+        if (!cacheService.hasKey(key) || !cacheService.getKey(key).equals(token)){
             return RespUtil.UN_AUTH(MsgCode.MSG_UN_AUTH);
         }
 
@@ -239,7 +236,7 @@ public class UserController {
         }
 
         //写入缓存
-        String verifyCode = String.valueOf(Math.random() * 414141 + 495721).substring(0, 6);
+        String verifyCode = DataUtil.genVerifyCode();
 
         String key = properties.getCacheVerifyCodePrefix() + phone;
         cacheService.setKeyValueExpire(key, verifyCode, properties.getVerifyCodeExpTimeMin());

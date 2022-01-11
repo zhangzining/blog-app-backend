@@ -45,6 +45,22 @@ public class MessageDaoImpl extends BaseDao implements MessageDao {
     }
 
     @Override
+    public void deleteMessage(Map in) {
+        int i = sqlTemplate.delete("MessageDaoImpl.deleteMessage",in);
+        if (i<1){
+            throw new MyDaoException("删除消息记录失败");
+        }
+    }
+
+    @Override
+    public void deleteAllMessage(Map in) {
+        int i = sqlTemplate.insert("MessageDaoImpl.deleteAllMessage",in);
+        if (i<1){
+            throw new MyDaoException("删除消息记录失败");
+        }
+    }
+
+    @Override
     public List<Map> listMessages(Map in) {
         List<Map> list = sqlTemplate.selectList("MessageDaoImpl.listMessages",in);
         return list;

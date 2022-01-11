@@ -21,5 +21,7 @@ public class MessageDtoIn extends MessageDto {
     private List<Long> midList;
     @ApiModelProperty("接收者ID")
     private String receiverUid;
+    @ApiModelProperty("另一个可选状态")
+    private String sideStatus;
 
 }

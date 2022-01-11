@@ -33,10 +33,12 @@ public class ServiceConstant {
     public static final String TYPE_SUBSCRIBE = "type_subscribe";
     public static final String TYPE_SYSTEM = "type_system";
     public static final String TYPE_ADMIN = "type_admin";
+    public static final String TYPE_ACTIVITY = "type_activity";
 
     public static final String MSG_TITLE_SUBSCRIBE = "关注信息";
     public static final String MSG_TITLE_SYSTEM = "系统信息";
     public static final String MSG_TITLE_ADMIN = "管理员信息";
+    public static final String MSG_TITLE_ACTIVITY = "活动信息";
 
 
     public static final String USERNAME = "Username";

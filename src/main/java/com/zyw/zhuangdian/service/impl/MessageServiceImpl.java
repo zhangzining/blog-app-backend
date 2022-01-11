@@ -9,6 +9,7 @@ import com.zyw.zhuangdian.pojo.out.MessageDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.MessageService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,14 +19,13 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class MessageServiceImpl implements MessageService {
     private final Logger logger = LoggerFactory.getLogger(MessageServiceImpl.class);
 
-    @Autowired
-    private MessageDao MessageDao;
+    private final MessageDao MessageDao;
 
-    @Autowired
-    private MyProperties properties;
+    private final MyProperties properties;
 
     @Override
     public Resp<Void> addMessage(MessageDtoIn in) {
@@ -49,12 +49,14 @@ public class MessageServiceImpl implements MessageService {
 
         in.setStatus(ServiceConstant.STATUS_INVALID);
 
-        MessageDao.updateMessage(BeanConvertUtil.beanCovertMap(in));
+        MessageDao.deleteMessage(BeanConvertUtil.beanCovertMap(in));
         return resp;
     }
 
     @Override
     public Resp<Void> readMessages(MessageDtoIn in) {
+        // 通过在已读表中增加记录标记已读
+
         Resp<Void> resp = new Resp<>();
 
         MessageDao.readMessages(BeanConvertUtil.beanCovertMap(in));
@@ -100,6 +102,15 @@ public class MessageServiceImpl implements MessageService {
             resp.setPage(in.getPage());
             resp.setRow(in.getRow());
         }
+        return resp;
+    }
+
+    @Override
+    public Resp<Void> deleteAllMessage(MessageDtoIn in) {
+        // 通过在已删除表中增加记录标记已删除
+        Resp<Void> resp = new Resp<>();
+
+        MessageDao.deleteAllMessage(BeanConvertUtil.beanCovertMap(in));
         return resp;
     }
 
