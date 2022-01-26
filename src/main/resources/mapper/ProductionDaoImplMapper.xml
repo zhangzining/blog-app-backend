@@ -67,7 +67,7 @@
         c.value_name brandName,
         ifnull(res2.count,0) favouriteCount,
         f2.fid favourite,
-        avgRes.avgScore avgScore
+        ifnull(avgRes.avgScore,0) avgScore
         from production t
         left join constant c on t.brand = c.value
         left join (
@@ -76,7 +76,9 @@
 
         left join favourite f2 on t.pid = f2.to_aid and f2.type='production' and f2.from_uid = #{currentUid} and f2.status = '1'
 
-        left join (select avg(c.score) avgScore from comments c where c.type='production' and c.aid = #{pid}) as avgRes on 1=1
+        left join (select avg(c.score) avgScore,c.aid
+            FROM comments c
+            WHERE c.type='production' group by c.aid) as avgRes ON avgRes.aid = t.pid
 
         where t.status = #{status}
         <if test="title != null and title != ''">

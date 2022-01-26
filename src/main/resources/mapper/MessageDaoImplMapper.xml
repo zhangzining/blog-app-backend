@@ -142,6 +142,12 @@
         <if test="content != null and content != ''">
             and t.content = #{content}
         </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="title != null and title != ''">
+            and t.title like concat('%', #{title}, '%')
+        </if>
         <if test="mid != null and mid != ''">
             and t.mid = #{mid}
         </if>

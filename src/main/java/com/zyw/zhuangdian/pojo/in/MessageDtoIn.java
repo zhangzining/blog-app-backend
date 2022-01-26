@@ -3,10 +3,7 @@ package com.zyw.zhuangdian.pojo.in;
 import com.zyw.zhuangdian.pojo.dto.MessageDto;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 
@@ -15,6 +12,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @ApiModel("消息表IN")
+@ToString(callSuper = true)
 public class MessageDtoIn extends MessageDto {
 
     @ApiModelProperty("消息记录主键数组")

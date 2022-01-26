@@ -3,6 +3,7 @@ package com.zyw.zhuangdian.service.impl;
 import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.ApproveDao;
 import com.zyw.zhuangdian.dao.CommentDao;
+import com.zyw.zhuangdian.exceptions.MyDaoException;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.dto.UserDto;
@@ -11,6 +12,8 @@ import com.zyw.zhuangdian.pojo.in.CommentDtoIn;
 import com.zyw.zhuangdian.pojo.out.CommentDtoOut;
 import com.zyw.zhuangdian.service.CommentService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,14 +24,11 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class CommentServiceImpl implements CommentService {
-    private final Logger logger = LoggerFactory.getLogger(CommentServiceImpl.class);
-
-    @Autowired
-    private CommentDao CommentDao;
-
-    @Autowired
-    private ApproveDao approveDao;
+    private final CommentDao CommentDao;
+    private final ApproveDao approveDao;
 
     @Override
     public Resp<Void> addComment(CommentDtoIn in) {
@@ -57,7 +57,11 @@ public class CommentServiceImpl implements CommentService {
         ApproveDtoIn approveDtoIn = new ApproveDtoIn();
         approveDtoIn.setToAid(in.getCid());
         approveDtoIn.setType("comment");
-        approveDao.deleteApprove(BeanConvertUtil.beanCovertMap(approveDtoIn));
+        try{
+            approveDao.deleteApprove(BeanConvertUtil.beanCovertMap(approveDtoIn));
+        }catch(MyDaoException e){
+            log.info("没有点赞记录");
+        }
         return resp;
     }
 

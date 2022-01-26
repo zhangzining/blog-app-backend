@@ -3,6 +3,7 @@ package com.zyw.zhuangdian.controller;
 import com.alibaba.fastjson.JSONObject;
 import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.enums.MsgCode;
+import com.zyw.zhuangdian.event.SystemMessageSendEvent;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.in.MessageDtoIn;
 import com.zyw.zhuangdian.pojo.in.SubscribeDtoIn;
@@ -17,6 +18,7 @@ import com.zyw.zhuangdian.util.BeanConvertUtil;
 import com.zyw.zhuangdian.util.RespUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationContext;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,6 +35,7 @@ public class SubscribeController {
     private final SubscribeService subscribeService;
     private final MessageService messageService;
     private final UserService userService;
+    private final ApplicationContext applicationContext;
 
     /**
      * 新增关注
@@ -64,14 +67,15 @@ public class SubscribeController {
 
         String fromName = listFrom.getData().get(0).getNickname();
 
+        // 创建消息 并发布事件
         MessageDtoIn msg = new MessageDtoIn();
         String content = fromName+" 关注了你";
-        msg.setTitle(ServiceConstant.MSG_TITLE_SUBSCRIBE);
+        msg.setTitle(content);
         msg.setType(ServiceConstant.TYPE_SUBSCRIBE);
         msg.setContent(Base64Util.encode(content));
         msg.setFromUid(in.getFromUid());
         msg.setToUid(in.getToUid());
-        messageService.addMessage(msg);
+        applicationContext.publishEvent(new SystemMessageSendEvent(this,msg));
 
         Resp<Void> resp = subscribeService.addSubscribe(in);
         return RespUtil.OK(resp);
@@ -105,12 +109,12 @@ public class SubscribeController {
 
         MessageDtoIn msg = new MessageDtoIn();
         String content = fromName+" 取消了关注";
-        msg.setTitle(ServiceConstant.MSG_TITLE_SUBSCRIBE);
+        msg.setTitle(content);
         msg.setType(ServiceConstant.TYPE_SUBSCRIBE);
         msg.setContent(Base64Util.encode(content));
         msg.setFromUid(in.getFromUid());
         msg.setToUid(in.getToUid());
-        messageService.addMessage(msg);
+        applicationContext.publishEvent(new SystemMessageSendEvent(this,msg));
 
         Resp<Void> resp = subscribeService.deleteSubscribe(in);
         return RespUtil.OK(resp);
