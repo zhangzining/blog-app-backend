@@ -57,8 +57,8 @@ public class LogAspect {
         List<String> list = Arrays.stream(point.getArgs()).map(Object::toString).collect(Collectors.toList());
 
         log.info("==== 请求入参 ====:{}", String.join("|", list));
-
-        try {
+        // 此处如果catch了异常，会影响全局 异常捕捉器 无效
+//        try {
             history.setRequestContent(String.join("|", list));
             history.setApi(request.getRequestURI());
             history.setIp(JWTInterceptor.getIpAddress(request));
@@ -80,12 +80,12 @@ public class LogAspect {
             log.info("==== 请求出参 ====:{}", out);
             history.setResponseHttpCode(out.getStatusCode().toString());
             history.setResponseContent(String.valueOf(out.getBody()));
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        } finally {
             log.info(history.toString());
 //            historyService.addHistory(history);
-        }
+//        }
 
         return out;
     }

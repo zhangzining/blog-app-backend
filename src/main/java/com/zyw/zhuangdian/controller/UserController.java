@@ -55,7 +55,9 @@ public class UserController {
             cacheService.delKey(key);
         }
 
-        in.setNickname("用户_" + in.getUsername());
+        if(StringUtils.isBlank(in.getNickname())) {
+            in.setNickname("用户_" + in.getUsername());
+        }
         in.setDescription("Hello ~");
         userService.addUser(in);
 
@@ -222,18 +224,6 @@ public class UserController {
     public ResponseEntity<Resp<?>> getVerifyCode(@RequestBody JSONObject json) {
         Assert.hasKeyAndValue(json, "phone", "用户手机号不能为空");
         String phone = json.getString("phone");
-
-        UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
-        in.harmless();
-        in.setUsername(in.getPhone());
-
-        in.setPrivilege(null);
-        Resp<List<UserDtoOut>> queryOut = userService.listUsersForLogin(in);
-
-        // 查不到用户
-        if (queryOut.getTotal() != 1) {
-            return RespUtil.OK(MsgCode.MSG_USER_NOT_EXIST);
-        }
 
         //写入缓存
         String verifyCode = DataUtil.genVerifyCode();
