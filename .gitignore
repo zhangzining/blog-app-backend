@@ -37,4 +37,5 @@ build/
 src/test/
 
 /uploads/
+/uploads1/
 /src/main/resources/application-*.yml

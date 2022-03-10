@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="QuestionDaoImpl">
+    <insert id="addQuestion" parameterType="Map">
+        insert into question(
+            `pid`,
+            `title`,
+            `score`,
+            `type`,
+            `option1`,
+            `option2`,
+            `option3`,
+            `option4`,
+            `answers`
+        ) values (
+                     #{pid},
+                     #{title},
+                     #{score},
+                     #{type},
+                     #{option1},
+                     #{option2},
+                     #{option3},
+                     #{option4},
+                     #{answers}
+                 )
+    </insert>
+
+    <insert id="addQuestions" parameterType="Map">
+        insert into question(
+            `pid`,
+            `title`,
+            `score`,
+            `type`,
+            `option1`,
+            `option2`,
+            `option3`,
+            `option4`,
+            `answers`
+        ) values
+        <foreach collection="questions" item="item" separator=",">
+                 (
+                     #{pid},
+                     #{item.title},
+                     #{item.score},
+                     #{item.type},
+                     #{item.option1},
+                     #{item.option2},
+                     #{item.option3},
+                     #{item.option4},
+                     #{item.answers}
+                 )
+        </foreach>
+    </insert>
+
+    <update id="updateQuestion" parameterType="Map">
+        update question t set status = #{status}
+        <if test="title != null and title != ''">
+            , t.title = #{title}
+        </if>
+        <if test="score != null and score != ''">
+            , t.score = #{score}
+        </if>
+        <if test="type != null and type != ''">
+            , t.type = #{type}
+        </if>
+        <if test="option1 != null and option1 != ''">
+            , t.option1 = #{option1}
+        </if>
+        <if test="option2 != null and option2 != ''">
+            , t.option2 = #{option2}
+        </if>
+        <if test="option3 != null and option3 != ''">
+            , t.option3 = #{option3}
+        </if>
+        <if test="option4 != null and option4 != ''">
+            , t.option4 = #{option4}
+        </if>
+        <if test="answers != null and answers != ''">
+            , t.answers = #{answers}
+        </if>
+        where 1=1
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="qid != null and qid != ''">
+            and t.qid = #{qid}
+        </if>
+    </update>
+
+    <select id="listQuestions" parameterType="Map" resultType="Map">
+        select t.qid,
+        t.pid,
+        t.title,
+        t.score,
+        t.type,
+        t.option1,
+        t.option2,
+        t.option3,
+        t.option4,
+        t.answers,
+        t.create_time createTime
+        from question t
+        where t.status = #{status}
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="score != null and score != ''">
+            and t.score = #{score}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="option1 != null and option1 != ''">
+            and t.option1 = #{option1}
+        </if>
+        <if test="option2 != null and option2 != ''">
+            and t.option2 = #{option2}
+        </if>
+        <if test="option3 != null and option3 != ''">
+            and t.option3 = #{option3}
+        </if>
+        <if test="option4 != null and option4 != ''">
+            and t.option4 = #{option4}
+        </if>
+        <if test="answers != null and answers != ''">
+            and t.answers = #{answers}
+        </if>
+        <if test="qid != null and qid != ''">
+            and t.qid = #{qid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listQuestionsCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from question t
+        where t.status = #{status}
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="score != null and score != ''">
+            and t.score = #{score}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="option1 != null and option1 != ''">
+            and t.option1 = #{option1}
+        </if>
+        <if test="option2 != null and option2 != ''">
+            and t.option2 = #{option2}
+        </if>
+        <if test="option3 != null and option3 != ''">
+            and t.option3 = #{option3}
+        </if>
+        <if test="option4 != null and option4 != ''">
+            and t.option4 = #{option4}
+        </if>
+        <if test="answers != null and answers != ''">
+            and t.answers = #{answers}
+        </if>
+        <if test="qid != null and qid != ''">
+            and t.qid = #{qid}
+        </if>
+    </select>
+</mapper>

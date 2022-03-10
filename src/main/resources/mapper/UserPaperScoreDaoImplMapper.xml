@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="UserPaperScoreDaoImpl">
+    <insert id="addUserPaperScore" parameterType="Map">
+        insert into user_paper_score(
+            `uid`,
+            `pid`,
+            `total_score`,
+            `cost_time`
+        ) values (
+                     #{uid},
+                     #{pid},
+                     #{totalScore},
+                     #{costTime}
+                 )
+    </insert>
+
+    <update id="updateUserPaperScore" parameterType="Map">
+        update user_paper_score t set status = #{status}
+
+        <if test="totalScore != null and totalScore != ''">
+            , t.total_score = #{totalScore}
+        </if>
+        <if test="costTime != null and costTime != ''">
+            , t.cost_time = #{costTime}
+        </if>
+        where 1=1
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+
+    </update>
+
+    <select id="listUserPaperScores" parameterType="Map" resultType="Map">
+        select t.id,
+        t.uid,
+        t.pid,
+        t.total_score,
+        t.total_score totalScore,
+        t.cost_time,
+        t.cost_time costTime,
+        t.create_time createTime
+        from user_paper_score t
+        where t.status = #{status}
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="totalScore != null and totalScore != ''">
+            and t.total_score = #{totalScore}
+        </if>
+        <if test="costTime != null and costTime != ''">
+            and t.cost_time = #{costTime}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listUserPaperScoresCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from user_paper_score t
+        where t.status = #{status}
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="totalScore != null and totalScore != ''">
+            and t.total_score = #{totalScore}
+        </if>
+        <if test="costTime != null and costTime != ''">
+            and t.cost_time = #{costTime}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+    </select>
+</mapper>

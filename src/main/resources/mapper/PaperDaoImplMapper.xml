@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="PaperDaoImpl">
+    <insert id="addPaper" parameterType="Map">
+        insert into paper(
+            `title`,
+            `summary`,
+            `type`,
+            `duration`,
+            `expire_time`,
+            `tag`
+        ) values (
+                     #{title},
+                     #{summary},
+                     #{type},
+                     #{duration},
+                     #{expireTime},
+                     #{tag}
+                 )
+    </insert>
+
+    <update id="updatePaper" parameterType="Map">
+        update paper t set status = #{status}
+        <if test="title != null and title != ''">
+            , t.title = #{title}
+        </if>
+        <if test="summary != null and summary != ''">
+            , t.summary = #{summary}
+        </if>
+        <if test="type != null and type != ''">
+            , t.type = #{type}
+        </if>
+        <if test="duration != null and duration != ''">
+            , t.duration = #{duration}
+        </if>
+        <if test="expireTime != null and expireTime != ''">
+            , t.expire_time = #{expireTime}
+        </if>
+        <if test="tag != null and tag != ''">
+            , t.tag = #{tag}
+        </if>
+        where t.pid = #{pid}
+    </update>
+
+    <select id="listPapers" parameterType="Map" resultType="Map">
+        select t.pid,
+        t.title,
+        t.summary,
+        t.type,
+        t.duration,
+        t.expire_time,
+        t.tag,
+        t.create_time createTime
+        from paper t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title like concat('%',#{title},'%')
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="duration != null and duration != ''">
+            and t.duration = #{duration}
+        </if>
+        <if test="tag != null and tag != ''">
+            and t.tag = #{tag}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listPapersCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from paper t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title like concat('%',#{title},'%')
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="duration != null and duration != ''">
+            and t.duration = #{duration}
+        </if>
+        <if test="tag != null and tag != ''">
+            and t.tag = #{tag}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="UserQuestionAnswerDaoImpl">
+    <insert id="addUserQuestionAnswer" parameterType="Map">
+        insert into user_question_answer(
+            `uid`,
+            `qid`,
+            `pid`,
+            `answer`
+        ) values (
+                     #{uid},
+                     #{qid},
+                     #{pid},
+                     #{answer}
+                 )
+    </insert>
+
+    <update id="updateUserQuestionAnswer" parameterType="Map">
+        update user_question_answer t set status = #{status}
+        <if test="uid != null and uid != ''">
+            , t.uid = #{uid}
+        </if>
+        <if test="answer != null and answer != ''">
+            , t.answer = #{answer}
+        </if>
+        where 1=1
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+        <if test="qid != null and qid != ''">
+            and t.qid = #{qid}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+    </update>
+
+    <select id="listUserQuestionAnswers" parameterType="Map" resultType="Map">
+        select t.id,
+        t.uid,
+        t.qid,
+        t.pid,
+        t.answer,
+        t.create_time createTime
+        from user_question_answer t
+        where t.status = #{status}
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="qid != null and qid != ''">
+            and t.qid = #{qid}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="answer != null and answer != ''">
+            and t.answer = #{answer}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listUserQuestionAnswersCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from user_question_answer t
+        where t.status = #{status}
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        <if test="qid != null and qid != ''">
+            and t.qid = #{qid}
+        </if>
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="answer != null and answer != ''">
+            and t.answer = #{answer}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+    </select>
+</mapper>

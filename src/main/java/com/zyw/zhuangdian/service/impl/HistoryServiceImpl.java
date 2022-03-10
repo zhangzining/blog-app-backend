@@ -8,6 +8,7 @@ import com.zyw.zhuangdian.pojo.dto.HistoryDto;
 import com.zyw.zhuangdian.service.HistoryService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,6 +16,7 @@ import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class HistoryServiceImpl implements HistoryService {
     private final HistoryDao HistoryDao;
 
@@ -52,12 +54,10 @@ public class HistoryServiceImpl implements HistoryService {
                 in.setPage((in.getPage() - 1) * in.getRow());
             }
         }
-        // 手动装配
         int count = HistoryDao.listHistoriesCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
             List<Map> articles = HistoryDao.listHistory(BeanConvertUtil.beanCovertMap(in));
             List<HistoryDto> dtoOuts = BeanConvertUtil.covertBeanList(articles,HistoryDto.class);
-//
             resp.setData(dtoOuts);
         }
 
