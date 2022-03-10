@@ -63,7 +63,6 @@ public class PaperServiceImpl implements PaperService {
         // 级联删除用户答案
         UserQuestionAnswerDtoIn questionAnswerDtoIn = new UserQuestionAnswerDtoIn();
         questionAnswerDtoIn.setPid(in.getPid());
-        questionAnswerDtoIn.setUid(in.getUid());
         if (questionAnswerDao.listUserQuestionAnswersCount(BeanConvertUtil.beanCovertMap(questionAnswerDtoIn))>0){
             questionAnswerDtoIn.setStatus(ServiceConstant.STATUS_INVALID);
             questionAnswerDao.updateUserQuestionAnswer(BeanConvertUtil.beanCovertMap(questionAnswerDtoIn));
@@ -72,7 +71,6 @@ public class PaperServiceImpl implements PaperService {
         // 级联删除用户成绩
         UserPaperScoreDtoIn paperScoreDtoIn = new UserPaperScoreDtoIn();
         paperScoreDtoIn.setPid(in.getPid());
-        paperScoreDtoIn.setUid(in.getUid());
         if (paperScoreDao.listUserPaperScoresCount(BeanConvertUtil.beanCovertMap(paperScoreDtoIn))>0){
             paperScoreDtoIn.setStatus(ServiceConstant.STATUS_INVALID);
             paperScoreDao.updateUserPaperScore(BeanConvertUtil.beanCovertMap(paperScoreDtoIn));

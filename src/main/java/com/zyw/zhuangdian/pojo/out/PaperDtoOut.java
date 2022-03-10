@@ -21,5 +21,5 @@ public class PaperDtoOut extends PaperDto {
     @ApiModelProperty("题目数量")
     Integer questionCount;
     @ApiModelProperty("题目总分")
-    Integer totalScore;
+    Double totalScore;
 }

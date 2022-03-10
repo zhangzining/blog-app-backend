@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @EqualsAndHashCode(callSuper = true)
@@ -28,11 +29,11 @@ public class PaperDto extends PageDto{
     @ApiModelProperty("测试时长 分钟")
     private String duration;
     @ApiModelProperty("过期时间")
-    private Date expireTime;
+    private String expireTime;
     @ApiModelProperty("试卷标签")
     private String tag;
     @ApiModelProperty("记录状态 0 失效 1 有效")
-    private int status = ServiceConstant.MESSAGE_UNREAD;
+    private int status = ServiceConstant.STATUS_VALID;
     @ApiModelProperty("创建时间")
     private Date createTime;
 }

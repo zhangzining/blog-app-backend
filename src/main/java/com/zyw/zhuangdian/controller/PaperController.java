@@ -83,7 +83,6 @@ public class PaperController {
     @RequestMapping(value = "deletePaper",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> deletePaper(@RequestBody JSONObject json){
         Assert.hasKeyAndValue(json,"pid","主键ID不能为空");
-        Assert.hasKeyAndValue(json,"uid","主键ID不能为空");
 
         PaperDtoIn in = BeanConvertUtil.covertBean(json, PaperDtoIn.class);
         Resp<Void> resp = paperService.deletePaper(in);

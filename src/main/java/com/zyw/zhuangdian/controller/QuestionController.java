@@ -29,19 +29,19 @@ public class QuestionController {
      * 新增试卷
      * @param json
      * @return
-     *//*
+     */
     @RequestMapping(value = "addQuestion",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> addQuestion(@RequestBody JSONObject json){
-        Assert.hasKeyAndValue(json,"title","试卷标题不能为空");
-        Assert.hasKeyAndValue(json,"type","试卷类型不能为空");
-        Assert.hasKeyAndValue(json,"duration","试卷时长不能为空");
-        Assert.hasKeyAndValue(json,"tag","试卷标签不能为空");
-        Assert.hasKeyAndValue(json,"questions","题目不能为空");
+        Assert.hasKeyAndValue(json,"title","问题不能为空");
+        Assert.hasKeyAndValue(json,"type","题目类型不能为空");
+        Assert.hasKeyAndValue(json,"score","分值不能为空");
+        Assert.hasKeyAndValue(json,"answers","答案不能为空");
+        Assert.hasKeyAndValue(json,"pid","试卷编号不能为空");
 
         QuestionDtoIn in = BeanConvertUtil.covertBean(json, QuestionDtoIn.class);
         Resp<Void> resp = questionService.addQuestion(in);
         return RespUtil.OK(resp);
-    }*/
+    }
 
     /**
      * 修改试卷基本信息
