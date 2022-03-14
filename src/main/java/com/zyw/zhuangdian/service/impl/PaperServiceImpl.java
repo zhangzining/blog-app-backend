@@ -123,6 +123,7 @@ public class PaperServiceImpl implements PaperService {
             // 查询题目
             QuestionDtoIn questionDtoIn = new QuestionDtoIn();
             questionDtoIn.setPid(paper.getPid());
+            questionDtoIn.setUid(in.getUid());
             int questionsCount = questionDao.listQuestionsCount(BeanConvertUtil.beanCovertMap(questionDtoIn));
             if(questionsCount > 0){
                 List<Map> question = questionDao.listQuestion(BeanConvertUtil.beanCovertMap(questionDtoIn));

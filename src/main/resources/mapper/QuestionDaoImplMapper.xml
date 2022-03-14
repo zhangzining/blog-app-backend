@@ -107,6 +107,9 @@
         from question t
         left join user_question_answer uqa on
             t.qid = uqa.qid and
+            <if test="uid != null and uid != ''">
+                uqa.uid = #{uid} and
+            </if>
             uqa.status = #{status}
         where t.status = #{status}
         <if test="pid != null and pid != ''">
