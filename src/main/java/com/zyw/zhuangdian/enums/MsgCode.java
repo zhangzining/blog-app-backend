@@ -15,6 +15,10 @@ public enum MsgCode {
     MSG_ILLEGAL_ARGUMENT("9990","参数错误"),
     MSG_DAO_ERROR("9991","数据处理失败"),
     MSG_QUESTION_EMPTY("9992","试卷不能为空"),
+    MSG_ANSWER_EMPTY("9993","答题不能为空"),
+    MSG_REPEAT_DO_EXAM("9994","已经做过该试卷"),
+    MSG_PAPER_NOT_EXIST("9995","该试卷不存在"),
+    MSG_PAPER_EXPIRE("9996","该试卷已过期"),
 
     MSG_ILLEGAL_SUBSCRIBE("9101","不能自己关注自己")
     ;

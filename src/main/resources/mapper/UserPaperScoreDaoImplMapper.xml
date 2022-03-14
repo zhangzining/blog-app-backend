@@ -9,12 +9,14 @@
             `uid`,
             `pid`,
             `total_score`,
-            `cost_time`
+            `cost_time`,
+            `correct_count`
         ) values (
                      #{uid},
                      #{pid},
                      #{totalScore},
-                     #{costTime}
+                     #{costTime},
+                     #{correctCount}
                  )
     </insert>
 
@@ -26,6 +28,9 @@
         </if>
         <if test="costTime != null and costTime != ''">
             , t.cost_time = #{costTime}
+        </if>
+        <if test="correctCount != null and correctCount != ''">
+            , t.correct_count = #{correctCount}
         </if>
         where 1=1
         <if test="uid != null and uid != ''">
@@ -48,6 +53,7 @@
         t.total_score totalScore,
         t.cost_time,
         t.cost_time costTime,
+        t.correct_count correctCount,
         t.create_time createTime
         from user_paper_score t
         where t.status = #{status}
@@ -62,6 +68,9 @@
         </if>
         <if test="costTime != null and costTime != ''">
             and t.cost_time = #{costTime}
+        </if>
+        <if test="correctCount != null and correctCount != ''">
+            and t.correct_count = #{correctCount}
         </if>
         <if test="id != null and id != ''">
             and t.id = #{id}
@@ -86,6 +95,9 @@
         </if>
         <if test="costTime != null and costTime != ''">
             and t.cost_time = #{costTime}
+        </if>
+        <if test="correctCount != null and correctCount != ''">
+            and t.correct_count = #{correctCount}
         </if>
         <if test="id != null and id != ''">
             and t.id = #{id}

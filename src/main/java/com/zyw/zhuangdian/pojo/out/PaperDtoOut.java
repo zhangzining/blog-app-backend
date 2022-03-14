@@ -17,9 +17,15 @@ import java.util.List;
 @ApiModel("试卷表OUT")
 public class PaperDtoOut extends PaperDto {
     @ApiModelProperty("题目")
-    List<QuestionDtoOut> questions;
+    private List<QuestionDtoOut> questions;
     @ApiModelProperty("题目数量")
-    Integer questionCount;
+    private Integer questionCount;
     @ApiModelProperty("题目总分")
-    Double totalScore;
+    private Double totalScore;
+    @ApiModelProperty("答对题数")
+    private Integer userCorrectCount;
+    @ApiModelProperty("所用时长")
+    private String userCostTime;
+    @ApiModelProperty("总成绩")
+    private String userTotalScore;
 }

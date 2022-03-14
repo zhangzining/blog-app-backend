@@ -4,6 +4,7 @@ import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.UserQuestionAnswerDao;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
+import com.zyw.zhuangdian.pojo.in.PaperDtoIn;
 import com.zyw.zhuangdian.pojo.in.UserQuestionAnswerDtoIn;
 import com.zyw.zhuangdian.pojo.out.UserQuestionAnswerDtoOut;
 import com.zyw.zhuangdian.service.UserQuestionAnswerService;
@@ -26,6 +27,13 @@ public class UserQuestionAnswerServiceImpl implements UserQuestionAnswerService 
         Resp<Void> resp = new Resp<>();
 
         UserQuestionAnswerDao.addUserQuestionAnswer(BeanConvertUtil.beanCovertMap(in));
+        return resp;
+    }
+    @Override
+    public Resp<Void> addUserQuestionAnswers(PaperDtoIn in) {
+        Resp<Void> resp = new Resp<>();
+
+        UserQuestionAnswerDao.addUserQuestionAnswers(BeanConvertUtil.beanCovertMap(in));
         return resp;
     }
 

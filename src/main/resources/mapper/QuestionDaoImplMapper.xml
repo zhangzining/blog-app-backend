@@ -66,16 +66,16 @@
         <if test="type != null and type != ''">
             , t.type = #{type}
         </if>
-        <if test="option1 != null and option1 != ''">
+        <if test="option1 != null">
             , t.option1 = #{option1}
         </if>
-        <if test="option2 != null and option2 != ''">
+        <if test="option2 != null">
             , t.option2 = #{option2}
         </if>
-        <if test="option3 != null and option3 != ''">
+        <if test="option3 != null">
             , t.option3 = #{option3}
         </if>
-        <if test="option4 != null and option4 != ''">
+        <if test="option4 != null">
             , t.option4 = #{option4}
         </if>
         <if test="answers != null and answers != ''">
@@ -101,8 +101,13 @@
         t.option3,
         t.option4,
         t.answers,
-        t.create_time createTime
+        t.create_time createTime,
+        uqa.is_correct isCorrect,
+        uqa.answer userAnswers
         from question t
+        left join user_question_answer uqa on
+            t.qid = uqa.qid and
+            uqa.status = #{status}
         where t.status = #{status}
         <if test="pid != null and pid != ''">
             and t.pid = #{pid}

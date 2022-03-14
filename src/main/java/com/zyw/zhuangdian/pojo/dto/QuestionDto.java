@@ -38,7 +38,7 @@ public class QuestionDto extends PageDto{
     @ApiModelProperty("答案 用,分割")
     private String answers;
     @ApiModelProperty("记录状态 0 失效 1 有效")
-    private int status = ServiceConstant.MESSAGE_UNREAD;
+    private int status = ServiceConstant.STATUS_VALID;
     @ApiModelProperty("创建时间")
     private Date createTime;
 }

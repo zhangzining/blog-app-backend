@@ -21,6 +21,14 @@ public class UserQuestionAnswerDaoImpl extends BaseDao implements UserQuestionAn
     }
 
     @Override
+    public void addUserQuestionAnswers(Map in) {
+        int i = sqlTemplate.insert("UserQuestionAnswerDaoImpl.addUserQuestionAnswers",in);
+        if (i<1){
+            throw new MyDaoException("批量插入用户试卷答案记录失败");
+        }
+    }
+
+    @Override
     public void updateUserQuestionAnswer(Map in) {
         int i = sqlTemplate.update("UserQuestionAnswerDaoImpl.updateUserQuestionAnswer",in);
         if (i<1){

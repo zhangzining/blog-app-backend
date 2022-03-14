@@ -24,10 +24,12 @@ public class UserPaperScoreDto extends PageDto{
     private Long pid;
     @ApiModelProperty("总成绩")
     private String totalScore;
+    @ApiModelProperty("答对题数")
+    private Integer correctCount;
     @ApiModelProperty("所用时长")
     private String costTime;
     @ApiModelProperty("记录状态 0 失效 1 有效")
-    private int status = ServiceConstant.MESSAGE_UNREAD;
+    private int status = ServiceConstant.STATUS_VALID;
     @ApiModelProperty("创建时间")
     private Date createTime;
 }

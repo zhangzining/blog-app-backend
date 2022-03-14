@@ -56,7 +56,10 @@
         t.tag,
         t.create_time createTime,
         q_c.question_count questionCount,
-        q_c.question_sum totalScore
+        q_c.question_sum totalScore,
+        ups.correct_count userCorrectCount,
+        ups.cost_time userCostTime,
+        ups.total_score userTotalScore
         from paper t
         left join (
             select count(q.qid) question_count,sum(q.score) question_sum,q.pid
@@ -64,6 +67,10 @@
             group by q.pid
             ) as q_c
             on q_c.pid = t.pid
+        left join user_paper_score ups on
+            t.pid = ups.pid and
+            ups.uid = #{uid} and
+            ups.status = #{status}
         where t.status = #{status}
         <if test="title != null and title != ''">
             and t.title like concat('%',#{title},'%')

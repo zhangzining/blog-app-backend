@@ -18,8 +18,12 @@ import java.util.List;
 public class PaperDtoIn extends PaperDto {
     @ApiModelProperty("设计的题目")
     private List<QuestionDtoIn> questions;
+    @ApiModelProperty("用户做的答案")
+    private List<UserQuestionAnswerDtoIn> userAnswers;
     @ApiModelProperty("做题的用户")
     private String uid;
+    @ApiModelProperty("做题的时长")
+    private String costTime;
 
     public String getUid() {
         return uid;

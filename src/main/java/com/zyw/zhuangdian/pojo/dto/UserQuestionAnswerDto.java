@@ -26,6 +26,8 @@ public class UserQuestionAnswerDto extends PageDto{
     private Long qid;
     @ApiModelProperty("答案 用!^!分割")
     private String answer;
+    @ApiModelProperty("是否正确 0 错误 1 正确")
+    private Integer isCorrect;
     @ApiModelProperty("记录状态 0 失效 1 有效")
     private int status = ServiceConstant.MESSAGE_UNREAD;
     @ApiModelProperty("创建时间")

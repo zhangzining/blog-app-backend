@@ -9,13 +9,34 @@
             `uid`,
             `qid`,
             `pid`,
-            `answer`
+            `answer`,
+            `is_correct`
         ) values (
                      #{uid},
                      #{qid},
                      #{pid},
-                     #{answer}
+                     #{answer},
+                     #{isCorrect}
                  )
+    </insert>
+
+    <insert id="addUserQuestionAnswers" parameterType="Map">
+        insert into user_question_answer(
+            `uid`,
+            `qid`,
+            `pid`,
+            `answer`,
+            `is_correct`
+        ) values
+        <foreach collection="userAnswers" item="item" separator=",">
+        (
+            #{uid},
+            #{item.qid},
+            #{pid},
+            #{item.answer},
+            #{item.isCorrect}
+        )
+    </foreach>
     </insert>
 
     <update id="updateUserQuestionAnswer" parameterType="Map">
@@ -25,6 +46,9 @@
         </if>
         <if test="answer != null and answer != ''">
             , t.answer = #{answer}
+        </if>
+        <if test="isCorrect != null and isCorrect != ''">
+            , t.is_correct = #{isCorrect}
         </if>
         where 1=1
         <if test="id != null and id != ''">
@@ -44,6 +68,7 @@
         t.qid,
         t.pid,
         t.answer,
+        t.is_correct isCorrect,
         t.create_time createTime
         from user_question_answer t
         where t.status = #{status}
