@@ -28,10 +28,8 @@ public class ProductionDto extends PageDto{
     private String size;
     @ApiModelProperty("产品参考价格 20")
     private String price;
-    @ApiModelProperty("产品主要功效 50")
+    @ApiModelProperty("产品主要描述 50")
     private String usage;
-    @ApiModelProperty("产品适合肤质 50")
-    private String forSkin;
     @ApiModelProperty("产品图片")
     private String pictures;
     @ApiModelProperty("记录状态 0 失效 1 可见 2 隐藏")

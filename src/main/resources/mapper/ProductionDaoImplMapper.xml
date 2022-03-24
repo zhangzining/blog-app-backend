@@ -11,16 +11,14 @@
                                `size`,
                                `price`,
                                `usage`,
-                               `pictures`,
-                               `for_skin`)
+                               `pictures`)
         values (#{title},
                 #{brand},
                 #{type},
                 #{size},
                 #{price},
                 #{usage},
-                #{pictures},
-                #{forSkin})
+                #{pictures})
     </insert>
 
     <update id="updateProduction" parameterType="Map">
@@ -43,9 +41,6 @@
         <if test="usage != null and usage != ''">
             , t.usage = #{usage}
         </if>
-        <if test="forSkin != null and forSkin != ''">
-            , t.for_skin = #{forSkin}
-        </if>
         <if test="pictures != null and pictures != ''">
             , t.pictures = #{pictures}
         </if>
@@ -60,8 +55,6 @@
         t.size,
         t.price,
         t.usage,
-        t.for_skin,
-        t.for_skin forSkin,
         t.pictures,
         t.create_time createTime,
         c.value_name brandName,
@@ -99,9 +92,6 @@
         <if test="usage != null and usage != ''">
             and t.usage = #{usage}
         </if>
-        <if test="forSkin != null and forSkin != ''">
-            and t.for_skin like concat('%',#{forSkin},'%')
-        </if>
         <if test="pictures != null and pictures != ''">
             and t.pictures = #{pictures}
         </if>
@@ -134,9 +124,6 @@
         </if>
         <if test="usage != null and usage != ''">
             and t.usage = #{usage}
-        </if>
-        <if test="forSkin != null and forSkin != ''">
-            and t.for_skin like concat('%',#{forSkin},'%')
         </if>
         <if test="pictures != null and pictures != ''">
             and t.pictures = #{pictures}

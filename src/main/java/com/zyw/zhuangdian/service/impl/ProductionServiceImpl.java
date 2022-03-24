@@ -67,9 +67,6 @@ public class ProductionServiceImpl implements ProductionService {
             }
         }
 
-        if (!CollectionUtils.isEmpty(in.getFitSkins())){
-            in.setForSkin(String.join("%",in.getFitSkins()));
-        }
 
         int count = productionDao.listProductionsCount(BeanConvertUtil.beanCovertMap(in));
         if (count > 0){
