@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="CarouselDaoImpl">
+    <insert id="addCarousel" parameterType="Map">
+        insert into carousel(
+            `title`,
+            `picture`,
+            `type`,
+            `preview_title`,
+            `to_id`
+        ) values (
+                     #{title},
+                     #{picture},
+                     #{type},
+                     #{previewTitle},
+                     #{toId}
+                 )
+    </insert>
+
+    <update id="updateCarousel" parameterType="Map">
+        update carousel t set status = #{status}
+        <if test="title != null and title != ''">
+            , t.title = #{title}
+        </if>
+        <if test="picture != null and picture != ''">
+            , t.picture = #{picture}
+        </if>
+        <if test="type != null and type != ''">
+            , t.type = #{type}
+        </if>
+        <if test="toId != null and toId != ''">
+            , t.to_id = #{toId}
+        </if>
+        <if test="previewTitle != null and previewTitle != ''">
+            , t.preview_title = #{previewTitle}
+        </if>
+        where t.cid = #{cid}
+    </update>
+
+    <select id="listCarousels" parameterType="Map" resultType="Map">
+        select t.cid,
+        t.title,
+        t.picture,
+        t.type,
+        t.to_id,
+        t.to_id toId,
+        t.create_time createTime,
+        t.preview_title previewTitle
+        from carousel t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title like concat('%',#{title},'%')
+        </if>
+        <if test="picture != null and picture != ''">
+            and t.picture = #{picture}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="toId != null and toId != ''">
+            and t.to_id = #{toId}
+        </if>
+        <if test="cid != null and cid != ''">
+            and t.cid = #{cid}
+        </if>
+        <if test="previewTitle != null and previewTitle != ''">
+            and t.preview_title = #{previewTitle}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listCarouselsCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from carousel t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title like concat('%',#{title},'%')
+        </if>
+        <if test="picture != null and picture != ''">
+            and t.picture = #{picture}
+        </if>
+        <if test="type != null and type != ''">
+            and t.type = #{type}
+        </if>
+        <if test="toId != null and toId != ''">
+            and t.to_id = #{toId}
+        </if>
+        <if test="cid != null and cid != ''">
+            and t.cid = #{cid}
+        </if>
+        <if test="previewTitle != null and previewTitle != ''">
+            and t.preview_title = #{previewTitle}
+        </if>
+    </select>
+</mapper>
