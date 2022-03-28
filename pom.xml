@@ -8,11 +8,11 @@
         <version>2.5.3</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.zyw</groupId>
-    <artifactId>zhuangdian</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>zhuangdian</name>
-    <description>zhuangdian app</description>
+    <groupId>com.zll</groupId>
+    <artifactId>onlineExam</artifactId>
+    <version>0.0.3-zll</version>
+    <name>onlineExam</name>
+    <description>onlineExam app</description>
     <properties>
         <java.version>1.8</java.version>
     </properties>
