@@ -11,4 +11,6 @@ public interface ProductionService {
     Resp<Void> updateProduction(ProductionDtoIn in);
     Resp<Void> deleteProduction(ProductionDtoIn in);
     Resp<List<ProductionDtoOut>> listProductions(ProductionDtoIn in);
+    Resp<List<ProductionDtoOut>> listUserProduction(ProductionDtoIn in);
+    Resp<Void> exchangeProduction(ProductionDtoIn in);
 }

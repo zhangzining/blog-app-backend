@@ -14,4 +14,8 @@ import lombok.NoArgsConstructor;
 public class ArticleDtoIn extends ArticleDto {
     @ApiModelProperty("当前登录用户")
     private String currentUid;
+    @ApiModelProperty("当前登录用户")
+    private String uid;
+    @ApiModelProperty("获得积分")
+    private Integer gainBonusScore;
 }

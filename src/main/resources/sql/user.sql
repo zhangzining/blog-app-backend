@@ -13,6 +13,7 @@ CREATE TABLE `user`
     `phone`       varchar(20) DEFAULT NULL COMMENT '手机号',
     `description` varchar(50) DEFAULT NULL COMMENT '个性签名',
     `skin_type`   varchar(30) DEFAULT NULL COMMENT '用户肤质',
+    `score`       int         DEFAULT 0 COMMENT '用户积分',
     `privilege`   tinyint(4) NOT NULL DEFAULT '1' COMMENT '用户权限 0 禁用 1 普通 2 管理员 3 admin',
     `status`      tinyint(4) NOT NULL DEFAULT '1' COMMENT '记录状态 0 失效 1 有效',
     `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -22,4 +23,5 @@ CREATE TABLE `user`
     UNIQUE KEY `user_phone_uindex` (`phone`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
 
-create index user_uid_index on user(`uid`);
+create
+index user_uid_index on user(`uid`);

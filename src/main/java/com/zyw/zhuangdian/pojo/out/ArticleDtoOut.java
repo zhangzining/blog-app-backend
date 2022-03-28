@@ -25,4 +25,6 @@ public class ArticleDtoOut extends ArticleDto {
     private Integer subscribed;
     @ApiModelProperty("评论数")
     private Integer commentCount;
+    @ApiModelProperty("获得积分")
+    private Integer gainBonusScore;
 }

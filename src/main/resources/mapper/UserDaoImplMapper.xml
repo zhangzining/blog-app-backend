@@ -53,6 +53,9 @@
         <if test="phone != null and phone != ''">
             ,t.phone = #{phone}
         </if>
+        <if test="score != null and score != ''">
+            ,t.score = #{score}
+        </if>
         <if test="privilege != null and privilege != ''">
             ,t.privilege = #{privilege}
         </if>
@@ -80,6 +83,7 @@
                t.privilege,
                t.description,
                t.skin_type skinType,
+               t.score,
                t.create_time,
                t.create_time createTime,
                ifnull(s.sid,0) subscribed,
@@ -153,6 +157,7 @@
                t.email,
                t.phone,
                t.privilege,
+               t.score,
                t.description,
                t.skin_type skinType,
                t.create_time,

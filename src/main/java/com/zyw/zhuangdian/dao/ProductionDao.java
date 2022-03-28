@@ -8,4 +8,7 @@ public interface ProductionDao {
     void updateProduction(Map in);
     List<Map> listProductions(Map in);
     int listProductionsCount(Map in);
+    void addExchangeProduction(Map in);
+    List<Map> listUserProductions(Map in);
+    int listUserProductionsCount(Map in);
 }

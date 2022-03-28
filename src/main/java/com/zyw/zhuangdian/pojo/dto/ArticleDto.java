@@ -30,6 +30,10 @@ public class ArticleDto extends PageDto{
     private Long pid;
     @ApiModelProperty("标签 300")
     private String tags;
+    @ApiModelProperty("奖励时间")
+    private String bonusTime;
+    @ApiModelProperty("奖励分数")
+    private String bonusScore;
     @ApiModelProperty("记录状态 0 失效 1 可见 2 隐藏")
     private int status = ServiceConstant.ARTICLE_VISIBLE;
     @ApiModelProperty("创建时间")

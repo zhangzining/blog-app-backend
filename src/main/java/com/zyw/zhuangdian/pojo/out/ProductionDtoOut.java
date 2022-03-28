@@ -24,4 +24,6 @@ public class ProductionDtoOut extends ProductionDto {
     private Integer favouriteCount;
     @ApiModelProperty("平均分")
     private String avgScore;
+    @ApiModelProperty("兑换花费积分")
+    private Integer exchangeScore;
 }

@@ -81,4 +81,34 @@ public class ProductionController {
         Resp<List<ProductionDtoOut>> resp = productionService.listProductions(in);
         return RespUtil.OK(resp);
     }
+    /**
+     * 列出用户兑换的产品
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "listUserProduction",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listUserProduction(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"uid","用户ID不能为空");
+
+        ProductionDtoIn in = BeanConvertUtil.covertBean(json, ProductionDtoIn.class);
+        Resp<List<ProductionDtoOut>> resp = productionService.listUserProduction(in);
+        return RespUtil.OK(resp);
+    }
+
+    /**
+     * 兑换产品
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "exchangeProduction",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> exchangeProduction(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"pid","主键ID不能为空");
+        Assert.hasKeyAndValue(json,"uid","用户ID不能为空");
+        Assert.hasKeyAndValue(json,"exchangeScore","兑换积分不能为空");
+
+        ProductionDtoIn in = BeanConvertUtil.covertBean(json, ProductionDtoIn.class);
+        Resp<Void> resp = productionService.exchangeProduction(in);
+        return RespUtil.OK(resp);
+    }
+
 }

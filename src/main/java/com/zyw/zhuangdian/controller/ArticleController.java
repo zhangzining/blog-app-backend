@@ -97,4 +97,33 @@ public class ArticleController {
         Resp<List<ArticleDtoOut>> resp = articleService.listArticles(in);
         return RespUtil.OK(resp);
     }
+    /**
+     * 列出用户读过的文章
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "listUserReadArticle",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listUserReadArticle(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"uid","读者ID不能为空");
+        Assert.hasKeyAndValue(json,"aid","文章ID不能为空");
+
+        ArticleDtoIn in = BeanConvertUtil.covertBean(json, ArticleDtoIn.class);
+        Resp<List<ArticleDtoOut>> resp = articleService.listUserReadArticles(in);
+        return RespUtil.OK(resp);
+    }
+
+    /**
+     * 用户读完文章获得积分
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "userReadArticle",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> userReadArticle(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"uid","读者ID不能为空");
+        Assert.hasKeyAndValue(json,"aid","文章ID不能为空");
+
+        ArticleDtoIn in = BeanConvertUtil.covertBean(json, ArticleDtoIn.class);
+        Resp<Void> resp = articleService.userReadArticle(in);
+        return RespUtil.OK(resp);
+    }
 }

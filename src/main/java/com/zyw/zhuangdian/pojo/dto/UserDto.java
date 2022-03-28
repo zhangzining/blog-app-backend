@@ -46,6 +46,8 @@ public class UserDto extends PageDto{
     private String description;
     @ApiModelProperty("用户肤质 30")
     private String skinType;
+    @ApiModelProperty("用户积分")
+    private String score;
 
     @ApiModelProperty("用户权限 0 禁用 1 普通 2 超管 3 admin")
     private Integer privilege = ServiceConstant.PRIVILEGE_NORMAL;

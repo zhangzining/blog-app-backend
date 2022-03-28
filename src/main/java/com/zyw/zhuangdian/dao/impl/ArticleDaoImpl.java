@@ -42,4 +42,35 @@ public class ArticleDaoImpl extends BaseDao implements ArticleDao {
         }
         return Integer.parseInt(list.get(0).get("count").toString());
     }
+
+    @Override
+    public List<Map> listUserReadArticles(Map in) {
+        List<Map> list = sqlTemplate.selectList("ArticleDaoImpl.listUserReadArticles",in);
+        return list;
+    }
+
+    @Override
+    public int listUserReadArticlesCount(Map in) {
+        List<Map> list = sqlTemplate.selectList("ArticleDaoImpl.listUserReadArticlesCount",in);
+        if (list.size() < 1){
+            return 0;
+        }
+        return Integer.parseInt(list.get(0).get("count").toString());
+    }
+
+    @Override
+    public void addUserReadArticle(Map in) {
+        int i = sqlTemplate.insert("ArticleDaoImpl.addUserReadArticle",in);
+        if (i<1){
+            throw new MyDaoException("插入文章记录失败");
+        }
+    }
+
+    @Override
+    public void updateUserReadArticle(Map in) {
+        int i = sqlTemplate.update("ArticleDaoImpl.updateUserReadArticle",in);
+        if (i<1){
+            throw new MyDaoException("更新文章记录失败");
+        }
+    }
 }

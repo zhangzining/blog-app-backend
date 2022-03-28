@@ -42,4 +42,27 @@ public class ProductionDaoImpl extends BaseDao implements ProductionDao {
         }
         return Integer.parseInt(list.get(0).get("count").toString());
     }
+
+    @Override
+    public void addExchangeProduction(Map in) {
+        int i = sqlTemplate.insert("ProductionDaoImpl.exchangeProduction",in);
+        if (i<1){
+            throw new MyDaoException("添加兑换记录失败");
+        }
+    }
+
+    @Override
+    public List<Map> listUserProductions(Map in) {
+        List<Map> list = sqlTemplate.selectList("ProductionDaoImpl.listProductions",in);
+        return list;
+    }
+
+    @Override
+    public int listUserProductionsCount(Map in) {
+        List<Map> list = sqlTemplate.selectList("ProductionDaoImpl.listUserProductionsCount",in);
+        if (list.size() < 1){
+            return 0;
+        }
+        return Integer.parseInt(list.get(0).get("count").toString());
+    }
 }

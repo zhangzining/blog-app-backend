@@ -11,6 +11,8 @@
                                `size`,
                                `price`,
                                `usage`,
+                               `bonus_score`,
+                               `stock`,
                                `pictures`)
         values (#{title},
                 #{brand},
@@ -18,6 +20,8 @@
                 #{size},
                 #{price},
                 #{usage},
+                #{bonusScore},
+                #{stock},
                 #{pictures})
     </insert>
 
@@ -41,7 +45,13 @@
         <if test="usage != null and usage != ''">
             , t.usage = #{usage}
         </if>
-        <if test="pictures != null and pictures != ''">
+        <if test="bonusScore != null and bonusScore != ''">
+            , t.bonus_score = #{bonusScore}
+        </if>
+        <if test="stock != null and stock != ''">
+            , t.stock = #{stock}
+        </if>
+        <if test="pictures != null">
             , t.pictures = #{pictures}
         </if>
         where t.pid = #{pid}
@@ -55,12 +65,15 @@
         t.size,
         t.price,
         t.usage,
+        t.stock,
         t.pictures,
+        t.bonus_score bonusScore,
         t.create_time createTime,
         c.value_name brandName,
         ifnull(res2.count,0) favouriteCount,
         f2.fid favourite,
-        ifnull(avgRes.avgScore,0) avgScore
+        ifnull(avgRes.avgScore,0) avgScore,
+        ifnull(ep.exchange_score,0) exchangeScore
         from production t
         left join constant c on t.brand = c.value
         left join (
@@ -72,6 +85,8 @@
         left join (select avg(c.score) avgScore,c.aid
             FROM comments c
             WHERE c.type='production' group by c.aid) as avgRes ON avgRes.aid = t.pid
+
+        left join exchange_production ep on ep.pid = t.pid and ep.uid = #{uid}
 
         where t.status = #{status}
         <if test="title != null and title != ''">
@@ -98,11 +113,18 @@
         <if test="pid != null and pid != ''">
             and t.pid = #{pid}
         </if>
+        <if test="stock != null and stock != ''">
+            and t.stock > #{stock}
+        </if>
+        <if test="bonusScore != null and bonusScore != ''">
+            and t.bonus_score = #{bonusScore}
+        </if>
         order by t.create_time desc
         <if test="page != -1 and page != null ">
             limit #{page}, #{row}
         </if>
     </select>
+
     <select id="listProductionsCount" parameterType="Map" resultType="Map">
         select count(1) count
         from production t
@@ -128,8 +150,56 @@
         <if test="pictures != null and pictures != ''">
             and t.pictures = #{pictures}
         </if>
+        <if test="bonusScore != null and bonusScore != ''">
+            and t.bonus_score = #{bonusScore}
+        </if>
         <if test="pid != null and pid != ''">
             and t.pid = #{pid}
         </if>
+        <if test="stock != null and stock != ''">
+            and t.stock > #{stock}
+        </if>
+    </select>
+
+    <insert id="exchangeProduction" parameterType="Map">
+        insert into exchange_production(
+                                        `uid`,
+                                        `pid`,
+                                        `exchange_score`
+        )
+        values (
+                   #{uid},
+                   #{pid},
+                   #{exchangeScore}
+               )
+    </insert>
+
+    <select id="listUserProductions" parameterType="Map" resultType="Map">
+        select t.pid,
+        t.title,
+        t.brand,
+        t.type,
+        t.size,
+        t.price,
+        t.usage,
+        t.stock,
+        t.pictures,
+        ep.exchange_score exchangeScore,
+        ep.create_time createTime,
+        c.value_name brandName
+        from production t,exchange_production ep
+        left join constant c on t.brand = c.value
+
+        where ep.uid = #{uid} and ep.pid = #{pid} and ep.pid = t.pid
+        order by ep.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listUserProductionsCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from exchange_production t
+        where t.uid = #{uid} and t.pid = #{pid}
     </select>
 </mapper>

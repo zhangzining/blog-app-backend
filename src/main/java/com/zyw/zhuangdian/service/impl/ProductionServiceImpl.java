@@ -2,10 +2,14 @@ package com.zyw.zhuangdian.service.impl;
 
 import com.zyw.zhuangdian.constant.ServiceConstant;
 import com.zyw.zhuangdian.dao.ProductionDao;
+import com.zyw.zhuangdian.dao.UserDao;
+import com.zyw.zhuangdian.enums.MsgCode;
 import com.zyw.zhuangdian.pojo.Resp;
 import com.zyw.zhuangdian.pojo.dto.PageDto;
 import com.zyw.zhuangdian.pojo.in.ProductionDtoIn;
+import com.zyw.zhuangdian.pojo.in.UserDtoIn;
 import com.zyw.zhuangdian.pojo.out.ProductionDtoOut;
+import com.zyw.zhuangdian.pojo.out.UserDtoOut;
 import com.zyw.zhuangdian.property.MyProperties;
 import com.zyw.zhuangdian.service.ProductionService;
 import com.zyw.zhuangdian.util.BeanConvertUtil;
@@ -26,6 +30,8 @@ public class ProductionServiceImpl implements ProductionService {
 
     @Autowired
     private ProductionDao productionDao;
+    @Autowired
+    private UserDao userDao;
 
     @Autowired
     private MyProperties properties;
@@ -94,6 +100,91 @@ public class ProductionServiceImpl implements ProductionService {
             resp.setPage(in.getPage());
             resp.setRow(in.getRow());
         }
+        return resp;
+    }
+
+    @Override
+    public Resp<List<ProductionDtoOut>> listUserProduction(ProductionDtoIn in) {
+        Resp<List<ProductionDtoOut>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+
+
+        int count = productionDao.listUserProductionsCount(BeanConvertUtil.beanCovertMap(in));
+        if (count > 0){
+            List<Map> users = productionDao.listUserProductions(BeanConvertUtil.beanCovertMap(in));
+            List<ProductionDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(users, ProductionDtoOut.class);
+            dtoOuts.forEach(item->{
+                if (StringUtils.isNotBlank(item.getPictures())){
+                    List<String> picList = new ArrayList<>();
+                    String pics = item.getPictures();
+                    String[] strings = pics.split(",");
+                    for(String pic :strings){
+                        if (!",".equals(pic)){
+                            picList.add(pic);
+                        }
+                    }
+                    item.setPictureList(picList);
+                }
+            });
+            resp.setData(dtoOuts);
+        }
+
+        resp.setTotal(count);
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
+        return resp;
+    }
+
+    @Override
+    public Resp<Void> exchangeProduction(ProductionDtoIn in) {
+        Resp<Void> resp = new Resp<>();
+        // 校验用户
+        UserDtoIn userDtoIn = new UserDtoIn();
+        userDtoIn.setUid(in.getUid());
+        int userCount = userDao.listUsersCount(BeanConvertUtil.beanCovertMap(in));
+        if(userCount > 0){
+            List<UserDtoOut> userDtoOuts = BeanConvertUtil.covertBeanList(userDao.listUsers(BeanConvertUtil.beanCovertMap(userDtoIn)),UserDtoOut.class);
+            UserDtoOut user = userDtoOuts.get(0);
+            if (Integer.parseInt(user.getScore()) < in.getExchangeScore()){
+                throw new IllegalArgumentException("积分不足");
+            }
+        }else{
+            return new Resp<>(MsgCode.MSG_USER_NOT_EXIST);
+        }
+        // 校验商品
+        ProductionDtoOut production = null;
+        ProductionDtoIn productionDtoIn = new ProductionDtoIn();
+        productionDtoIn.setPid(in.getPid());
+        int productionCount = productionDao.listProductionsCount(BeanConvertUtil.beanCovertMap(in));
+        if(productionCount > 0){
+            List<ProductionDtoOut> productionDtoOuts = BeanConvertUtil.covertBeanList(productionDao.listProductions(BeanConvertUtil.beanCovertMap(productionDtoIn)),ProductionDtoOut.class);
+            production = productionDtoOuts.get(0);
+            if (production.getStock() == 0){
+                throw new IllegalArgumentException("库存不足");
+            }else{
+                // 更新库存
+                production.setStock(production.getStock()-1);
+                productionDao.updateProduction(BeanConvertUtil.beanCovertMap(in));
+            }
+        }else{
+            throw new IllegalArgumentException("商品不存在");
+        }
+        // 校验记录
+        int exchangeCount = productionDao.listUserProductionsCount(BeanConvertUtil.beanCovertMap(in));
+        if (exchangeCount > 0){
+            throw new IllegalArgumentException("重复的记录");
+        }
+        // 添加兑换记录
+        productionDao.addExchangeProduction(BeanConvertUtil.beanCovertMap(in));
         return resp;
     }
 }

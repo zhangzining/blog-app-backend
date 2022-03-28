@@ -11,4 +11,6 @@ public interface ArticleService {
     Resp<Void> updateArticle(ArticleDtoIn in);
     Resp<Void> deleteArticle(ArticleDtoIn in);
     Resp<List<ArticleDtoOut>> listArticles(ArticleDtoIn in);
+    Resp<Void> userReadArticle(ArticleDtoIn in);
+    Resp<List<ArticleDtoOut>> listUserReadArticles(ArticleDtoIn in);
 }

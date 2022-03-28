@@ -32,6 +32,10 @@ public class ProductionDto extends PageDto{
     private String usage;
     @ApiModelProperty("产品图片")
     private String pictures;
+    @ApiModelProperty("奖励分数")
+    private String bonusScore;
+    @ApiModelProperty("库存")
+    private Integer stock;
     @ApiModelProperty("记录状态 0 失效 1 可见 2 隐藏")
     private int status = ServiceConstant.PRODUCTION_VISIBLE;
     @ApiModelProperty("创建时间")

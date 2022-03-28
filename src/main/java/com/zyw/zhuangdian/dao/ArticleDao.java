@@ -8,4 +8,8 @@ public interface ArticleDao {
     void updateArticle(Map in);
     List<Map> listArticles(Map in);
     int listArticlesCount(Map in);
+    List<Map> listUserReadArticles(Map in);
+    int listUserReadArticlesCount(Map in);
+    void addUserReadArticle(Map in);
+    void updateUserReadArticle(Map in);
 }

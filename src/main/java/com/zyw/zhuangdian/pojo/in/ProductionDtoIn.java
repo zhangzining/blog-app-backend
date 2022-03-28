@@ -18,4 +18,8 @@ import java.util.List;
 public class ProductionDtoIn extends ProductionDto {
     @ApiModelProperty("当前登录用户")
     private String currentUid;
+    @ApiModelProperty("当前登录用户")
+    private String uid;
+    @ApiModelProperty("兑换花费积分")
+    private Integer exchangeScore;
 }
