@@ -202,7 +202,10 @@
         left join user u on t.publisher = u.uid and u.status = '1'
         where t.status = #{status}
         and r.aid = t.aid
-        and r.aid = #{aid} and r.uid = #{uid}
+        and r.uid = #{uid}
+        <if test="aid != null and aid !=''">
+            and r.aid = #{aid}
+        </if>
         order by r.create_time desc
         <if test="page != -1 and page != null ">
             limit #{page}, #{row}
@@ -212,7 +215,10 @@
     <select id="listUserReadArticlesCount" parameterType="Map" resultType="Map">
         select count(1) count
         from read_article r
-        where r.aid = #{aid} and r.uid = #{uid}
+        where r.uid = #{uid}
+        <if test="aid != null and aid !=''">
+            and r.aid = #{aid}
+        </if>
         order by r.create_time desc
         <if test="page != -1 and page != null ">
             limit #{page}, #{row}

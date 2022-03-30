@@ -105,7 +105,7 @@ public class ArticleController {
     @RequestMapping(value = "listUserReadArticle",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> listUserReadArticle(@RequestBody JSONObject json){
         Assert.hasKeyAndValue(json,"uid","读者ID不能为空");
-        Assert.hasKeyAndValue(json,"aid","文章ID不能为空");
+//        Assert.hasKeyAndValue(json,"aid","文章ID不能为空");
 
         ArticleDtoIn in = BeanConvertUtil.covertBean(json, ArticleDtoIn.class);
         Resp<List<ArticleDtoOut>> resp = articleService.listUserReadArticles(in);

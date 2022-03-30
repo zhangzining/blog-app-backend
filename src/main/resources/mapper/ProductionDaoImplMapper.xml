@@ -187,10 +187,13 @@
         ep.exchange_score exchangeScore,
         ep.create_time createTime,
         c.value_name brandName
-        from production t,exchange_production ep
+        from (production t,exchange_production ep)
         left join constant c on t.brand = c.value
 
-        where ep.uid = #{uid} and ep.pid = #{pid} and ep.pid = t.pid
+        where ep.uid = #{uid} and ep.pid = t.pid
+        <if test="pid != null and pid !=''">
+            and ep.pid = #{pid}
+        </if>
         order by ep.create_time desc
         <if test="page != -1 and page != null ">
             limit #{page}, #{row}
@@ -200,6 +203,9 @@
     <select id="listUserProductionsCount" parameterType="Map" resultType="Map">
         select count(1) count
         from exchange_production t
-        where t.uid = #{uid} and t.pid = #{pid}
+        where t.uid = #{uid}
+        <if test="pid != null and pid !=''">
+            and t.pid = #{pid}
+        </if>
     </select>
 </mapper>

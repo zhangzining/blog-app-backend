@@ -53,7 +53,7 @@ public class ProductionDaoImpl extends BaseDao implements ProductionDao {
 
     @Override
     public List<Map> listUserProductions(Map in) {
-        List<Map> list = sqlTemplate.selectList("ProductionDaoImpl.listProductions",in);
+        List<Map> list = sqlTemplate.selectList("ProductionDaoImpl.listUserProductions",in);
         return list;
     }
 
