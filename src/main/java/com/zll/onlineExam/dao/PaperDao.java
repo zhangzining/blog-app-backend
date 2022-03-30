@@ -8,4 +8,6 @@ public interface PaperDao {
     void updatePaper(Map in);
     List<Map> listPaper(Map in);
     int listPapersCount(Map in);
+    int listPapersRankingCount(Map in);
+    List<Map> listPaperRanking(Map in);
 }

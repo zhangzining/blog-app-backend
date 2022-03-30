@@ -12,4 +12,5 @@ public interface PaperService {
     Resp<Void> deletePaper(PaperDtoIn in);
     Resp<List<PaperDtoOut>> listPapers(PaperDtoIn in);
     Resp<PaperDtoOut> listPaperQuestions(PaperDtoIn in);
+    Resp<List<PaperDtoOut>> listPaperRanking(PaperDtoIn in);
 }

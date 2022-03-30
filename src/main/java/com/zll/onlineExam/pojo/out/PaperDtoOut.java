@@ -28,4 +28,8 @@ public class PaperDtoOut extends PaperDto {
     private String userCostTime;
     @ApiModelProperty("总成绩")
     private String userTotalScore;
+    @ApiModelProperty("答题者")
+    private String committerId;
+    @ApiModelProperty("答题者")
+    private String committerName;
 }

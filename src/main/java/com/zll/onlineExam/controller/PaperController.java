@@ -110,10 +110,25 @@ public class PaperController {
     @RequestMapping(value = "listPaperQuestion",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> listPaperQuestion(@RequestBody JSONObject json){
         Assert.hasKeyAndValue(json,"pid","主键ID不能为空");
-        Assert.hasKeyAndValue(json,"uid","用户ID不能为空");
+//        Assert.hasKeyAndValue(json,"uid","用户ID不能为空");
 
         PaperDtoIn in = BeanConvertUtil.covertBean(json, PaperDtoIn.class);
         Resp<PaperDtoOut> resp = paperService.listPaperQuestions(in);
+        return RespUtil.OK(resp);
+    }
+
+    /**
+     * 列出试卷答题排行
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "listPaperRanking",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listPaperRanking(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"pid","主键ID不能为空");
+//        Assert.hasKeyAndValue(json,"uid","用户ID不能为空");
+
+        PaperDtoIn in = BeanConvertUtil.covertBean(json, PaperDtoIn.class);
+        Resp<List<PaperDtoOut>> resp = paperService.listPaperRanking(in);
         return RespUtil.OK(resp);
     }
 }

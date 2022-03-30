@@ -92,6 +92,7 @@
             limit #{page}, #{row}
         </if>
     </select>
+
     <select id="listPapersCount" parameterType="Map" resultType="Map">
         select count(1) count
         from paper t
@@ -112,4 +113,36 @@
             and t.pid = #{pid}
         </if>
     </select>
+
+    <select id="listPapersRanking" parameterType="Map" resultType="Map">
+        select ups.pid,
+               ups.total_score userTotalScore,
+               ups.cost_time userCostTime,
+               ups.correct_count userCorrectCount,
+               ups.uid committerId,
+               ups.create_time createTime,
+               u.nickname committerName
+        from user_paper_score ups, user u
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        where u.uid = ups.uid and ups.pid = #{pid}
+        order by ups.total_score desc,ups.cost_time
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listPapersRankingCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from user_paper_score t
+        where t.status = #{status}
+        <if test="pid != null and pid != ''">
+            and t.pid = #{pid}
+        </if>
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+    </select>
+
 </mapper>

@@ -42,4 +42,19 @@ public class PaperDaoImpl extends BaseDao implements PaperDao {
         }
         return Integer.parseInt(list.get(0).get("count").toString());
     }
+
+    @Override
+    public List<Map> listPaperRanking(Map in) {
+        List<Map> list = sqlTemplate.selectList("PaperDaoImpl.listPapersRanking",in);
+        return list;
+    }
+
+    @Override
+    public int listPapersRankingCount(Map in) {
+        List<Map> list = sqlTemplate.selectList("PaperDaoImpl.listPapersRankingCount",in);
+        if (list.size() < 1){
+            return 0;
+        }
+        return Integer.parseInt(list.get(0).get("count").toString());
+    }
 }

@@ -142,4 +142,30 @@ public class PaperServiceImpl implements PaperService {
         }
         return resp;
     }
+
+    @Override
+    public Resp<List<PaperDtoOut>> listPaperRanking(PaperDtoIn in) {
+        Resp<List<PaperDtoOut>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+        int count = PaperDao.listPapersRankingCount(BeanConvertUtil.beanCovertMap(in));
+        if (count > 0){
+            List<Map> articles = PaperDao.listPaperRanking(BeanConvertUtil.beanCovertMap(in));
+            List<PaperDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,PaperDtoOut.class);
+            resp.setData(dtoOuts);
+        }
+
+        resp.setTotal(count);
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
+        return resp;
+    }
 }
