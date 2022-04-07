@@ -153,11 +153,12 @@ public class ProductionServiceImpl implements ProductionService {
         // 校验用户
         UserDtoIn userDtoIn = new UserDtoIn();
         userDtoIn.setUid(in.getUid());
+        UserDtoOut userDtoOut = null;
         int userCount = userDao.listUsersCount(BeanConvertUtil.beanCovertMap(in));
         if(userCount > 0){
             List<UserDtoOut> userDtoOuts = BeanConvertUtil.covertBeanList(userDao.listUsers(BeanConvertUtil.beanCovertMap(userDtoIn)),UserDtoOut.class);
-            UserDtoOut user = userDtoOuts.get(0);
-            if (Integer.parseInt(user.getScore()) < in.getExchangeScore()){
+            userDtoOut = userDtoOuts.get(0);
+            if (Integer.parseInt(userDtoOut.getScore()) < in.getExchangeScore()){
                 throw new IllegalArgumentException("积分不足");
             }
         }else{
@@ -188,6 +189,8 @@ public class ProductionServiceImpl implements ProductionService {
         }
         // 添加兑换记录
         productionDao.addExchangeProduction(BeanConvertUtil.beanCovertMap(in));
+        userDtoIn.setScore(String.valueOf(Integer.parseInt(userDtoOut.getScore())-in.getExchangeScore()));
+        userDao.updateUser(BeanConvertUtil.beanCovertMap(userDtoIn));
         return resp;
     }
 }

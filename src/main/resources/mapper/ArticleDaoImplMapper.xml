@@ -8,6 +8,7 @@
         insert into article(`publisher`,
                             `title`,
                             `content`,
+                            `cover_image`,
                             `type`,
                             `pid`,
                             `bonus_time`,
@@ -16,6 +17,7 @@
         values (#{publisher},
                 #{title},
                 #{content},
+                #{coverImage},
                 #{type},
                 #{pid},
                 #{bonusTime},
@@ -33,6 +35,9 @@
         </if>
         <if test="content != null and content != ''">
             , t.content = #{content}
+        </if>
+        <if test="coverImage != null">
+            , t.cover_image = #{coverImage}
         </if>
         <if test="type != null and type != ''">
             , t.type = #{type}
@@ -57,6 +62,7 @@
         t.publisher,
         t.title,
         t.content,
+        t.cover_image coverImage,
         t.type,
         t.pid,
         t.tags,

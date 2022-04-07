@@ -24,6 +24,8 @@ public class ArticleDto extends PageDto{
     private String title;
     @ApiModelProperty("内容")
     private String content;
+    @ApiModelProperty("封面图片")
+    private String coverImage;
     @ApiModelProperty("文章类型 'article/review' 20")
     private String type;
     @ApiModelProperty("关联产品Id")
