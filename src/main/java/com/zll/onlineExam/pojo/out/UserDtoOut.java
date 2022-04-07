@@ -19,4 +19,8 @@ public class UserDtoOut extends UserDto {
     private Integer subscriberCount;
     @ApiModelProperty("文章数")
     private Integer articleCount;
+    @ApiModelProperty("已读文章数")
+    private Integer readCount;
+    @ApiModelProperty("已做测试数")
+    private Integer examCount;
 }

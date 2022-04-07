@@ -81,6 +81,8 @@ public class ArticleServiceImpl implements ArticleService {
                 dtoOuts.add(o);
             }
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);
@@ -112,6 +114,7 @@ public class ArticleServiceImpl implements ArticleService {
                     List<UserDtoOut> userDtoOuts = BeanConvertUtil.covertBeanList(userDao.listUsers(BeanConvertUtil.beanCovertMap(userDtoIn)),UserDtoOut.class);
                     UserDtoOut user = userDtoOuts.get(0);
                     user.setScore(String.valueOf(Integer.parseInt(user.getScore())+in.getGainBonusScore()));
+                    user.setTotalScore(String.valueOf(Integer.parseInt(user.getTotalScore())+in.getGainBonusScore()));
                     userDao.updateUser(BeanConvertUtil.beanCovertMap(user));
                 }else{
                     return new Resp<>(MsgCode.MSG_USER_NOT_EXIST);
@@ -147,6 +150,8 @@ public class ArticleServiceImpl implements ArticleService {
                 dtoOuts.add(o);
             }
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

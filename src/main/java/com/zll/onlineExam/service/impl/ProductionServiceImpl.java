@@ -83,7 +83,7 @@ public class ProductionServiceImpl implements ProductionService {
                     String pics = item.getPictures();
                     String[] strings = pics.split(",");
                     for(String pic :strings){
-                        if (!",".equals(pic)){
+                        if (!"".equals(pic)){
                             picList.add(pic);
                         }
                     }
@@ -91,6 +91,8 @@ public class ProductionServiceImpl implements ProductionService {
                 }
             });
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);
@@ -124,7 +126,7 @@ public class ProductionServiceImpl implements ProductionService {
                     String pics = item.getPictures();
                     String[] strings = pics.split(",");
                     for(String pic :strings){
-                        if (!",".equals(pic)){
+                        if (!"".equals(pic)){
                             picList.add(pic);
                         }
                     }
@@ -132,6 +134,8 @@ public class ProductionServiceImpl implements ProductionService {
                 }
             });
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

@@ -17,6 +17,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -80,6 +81,8 @@ public class FavouriteServiceImpl implements FavouriteService {
                 List<ProductionDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(productions,ProductionDtoOut.class);
                 dtoOuts.forEach(item->item.setPictureList(Arrays.asList(item.getPictures().split(","))));
                 resp.setData(dtoOuts);
+            }else{
+                resp.setData(new ArrayList<>());
             }
         }else if (ServiceConstant.ARTICLE.equals(in.getType())){
             count = FavouriteDao.listFavouritesCount(BeanConvertUtil.beanCovertMap(in));
@@ -87,6 +90,8 @@ public class FavouriteServiceImpl implements FavouriteService {
                 List<Map> productions = FavouriteDao.listFavouriteArticles(BeanConvertUtil.beanCovertMap(in));
                 List<ArticleDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(productions,ArticleDtoOut.class);
                 resp.setData(dtoOuts);
+            }else{
+                resp.setData(new ArrayList<>());
             }
         }else{
             resp.setCode(MsgCode.MSG_ILLEGAL_ARGUMENT.getCode());

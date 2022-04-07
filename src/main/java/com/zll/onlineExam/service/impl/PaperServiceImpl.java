@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -94,6 +95,8 @@ public class PaperServiceImpl implements PaperService {
             List<Map> articles = PaperDao.listPaper(BeanConvertUtil.beanCovertMap(in));
             List<PaperDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,PaperDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);
@@ -158,6 +161,8 @@ public class PaperServiceImpl implements PaperService {
             List<Map> articles = PaperDao.listPaperRanking(BeanConvertUtil.beanCovertMap(in));
             List<PaperDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,PaperDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

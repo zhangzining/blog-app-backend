@@ -81,6 +81,8 @@ public class ConstantServiceImpl implements ConstantService {
             }
 
             list = new ArrayList<>(map.values());
+        }else{
+            resp.setData(new ArrayList<>());
         }
         resp.setData(list);
 

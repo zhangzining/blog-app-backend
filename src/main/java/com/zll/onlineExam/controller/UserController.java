@@ -349,4 +349,22 @@ public class UserController {
         }
         return RespUtil.OK(resp);
     }
+
+
+    /**
+     * 用户积分排名
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "listUserRank",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listUserRank(@RequestBody JSONObject json){
+
+        UserDtoIn in = BeanConvertUtil.covertBean(json, UserDtoIn.class);
+        in.setPrivilege(null);
+        Resp<List<UserDtoOut>> resp = userService.listUsersRanking(in);
+        if (resp.getTotal()>0){
+            resp.getData().forEach(UserDto::harmless);
+        }
+        return RespUtil.OK(resp);
+    }
 }

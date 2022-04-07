@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -73,6 +74,8 @@ public class QuestionServiceImpl implements QuestionService {
             List<Map> articles = QuestionDao.listQuestion(BeanConvertUtil.beanCovertMap(in));
             List<QuestionDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,QuestionDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

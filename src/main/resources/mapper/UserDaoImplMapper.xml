@@ -56,6 +56,9 @@
         <if test="score != null and score != ''">
             ,t.score = #{score}
         </if>
+        <if test="totalScore != null and totalScore != ''">
+            ,t.total_score = #{totalScore}
+        </if>
         <if test="privilege != null and privilege != ''">
             ,t.privilege = #{privilege}
         </if>
@@ -84,6 +87,7 @@
                t.description,
                t.skin_type skinType,
                t.score,
+               t.total_score totalScore,
                t.create_time,
                t.create_time createTime,
                ifnull(s.sid,0) subscribed,
@@ -144,6 +148,7 @@
             limit #{page}, #{row}
         </if>
     </select>
+
     <select id="listUsersForLogin" parameterType="Map" resultType="Map">
         select t.id,
                t.uid,
@@ -158,6 +163,7 @@
                t.phone,
                t.privilege,
                t.score,
+               t.total_score totalScore,
                t.description,
                t.skin_type skinType,
                t.create_time,
@@ -172,6 +178,7 @@
             limit #{page}, #{row}
         </if>
     </select>
+
     <select id="listUsersCount" parameterType="Map" resultType="Map">
         select count(1) count
         from user t
@@ -213,6 +220,7 @@
             and t.skin_type = #{skinType}
         </if>
     </select>
+
     <select id="listUsersCountForLogin" parameterType="Map" resultType="Map">
         select count(1) count
         from user t
@@ -221,4 +229,45 @@
             and (t.phone = #{username} or t.email = #{username} or t.username = #{username})
         </if>
     </select>
+
+    <select id="listUsersRanking" parameterType="Map" resultType="Map">
+        select t.id,
+        t.uid,
+        t.nickname,
+        t.avatar,
+        t.score,
+        t.total_score totalScore,
+
+        ifnull(res1.count,0) readCount,
+        ifnull(res2.count,0) examCount
+        from user t
+
+        left join (
+        select count(s1.id) count,s1.uid from read_article s1 group by s1.uid
+        ) res1 on res1.uid = t.uid
+
+        left join (
+        select count(s2.id) count,s2.uid from user_paper_score s2 group by s2.uid
+        ) res2 on res2.uid = t.uid
+
+        where t.status = #{status} and t.total_score > 0
+        <if test="uid != null and uid != ''">
+            and t.uid = #{uid}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listUsersRankingCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from user t
+        where t.status = #{status} and t.total_score > 0
+        order by t.total_score desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
 </mapper>

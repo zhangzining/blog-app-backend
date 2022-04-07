@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -62,6 +63,8 @@ public class SubscribeServiceImpl implements SubscribeService {
             List<UserDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(users,UserDtoOut.class);
 
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);
@@ -90,6 +93,8 @@ public class SubscribeServiceImpl implements SubscribeService {
             List<UserDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(users,UserDtoOut.class);
 
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

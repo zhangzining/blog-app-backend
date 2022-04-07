@@ -96,6 +96,35 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public Resp<List<UserDtoOut>> listUsersRanking(UserDtoIn in) {
+        Resp<List<UserDtoOut>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+
+        int count = userDao.listUsersRankingCount(BeanConvertUtil.beanCovertMap(in));
+        if (count > 0) {
+            List<Map> users = userDao.listUsersRanking(BeanConvertUtil.beanCovertMap(in));
+            resp.setData(BeanConvertUtil.covertBeanList(users, UserDtoOut.class));
+        }else{
+            resp.setData(new ArrayList<>());
+        }
+
+        resp.setTotal(count);
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
+
+        return resp;
+    }
+
+    @Override
     public Resp<List<UserDtoOut>> listUsersForLogin(UserDtoIn in) {
         Resp<List<UserDtoOut>> resp = new Resp<>();
 

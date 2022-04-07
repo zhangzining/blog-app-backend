@@ -70,6 +70,8 @@ public class MenuServiceImpl implements MenuService {
                 dtoList.sort(Comparator.comparingLong(MenuDto::getBelongTo));
             }
             resp.setData(dtoList);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);
@@ -140,6 +142,8 @@ public class MenuServiceImpl implements MenuService {
             list.sort(Comparator.comparingInt(MenuDtoOut::getSeq));
             list.forEach((a)->a.getSubMenu().sort(Comparator.comparingInt(MenuDto::getSeq)));
             resp.setData(list);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

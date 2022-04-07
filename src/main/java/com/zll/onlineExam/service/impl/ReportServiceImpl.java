@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -62,6 +63,8 @@ public class ReportServiceImpl implements ReportService {
             List<Map> articles = ReportDao.listReports(BeanConvertUtil.beanCovertMap(in));
             List<ReportDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,ReportDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

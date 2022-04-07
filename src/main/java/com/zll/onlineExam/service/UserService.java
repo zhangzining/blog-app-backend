@@ -11,6 +11,7 @@ public interface UserService {
     Resp<Void> updateUser(UserDtoIn user);
     Resp<Void> deleteUser(UserDtoIn user);
     Resp<List<UserDtoOut>> listUsers(UserDtoIn user);
+    Resp<List<UserDtoOut>> listUsersRanking(UserDtoIn user);
     Resp<List<UserDtoOut>> listUsersForLogin(UserDtoIn user);
 
 }

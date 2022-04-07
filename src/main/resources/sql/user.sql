@@ -14,6 +14,7 @@ CREATE TABLE `user`
     `description` varchar(50) DEFAULT NULL COMMENT '个性签名',
     `skin_type`   varchar(30) DEFAULT NULL COMMENT '用户肤质',
     `score`       int         DEFAULT 0 COMMENT '用户积分',
+    `total_score` int         DEFAULT 0 COMMENT '总积分',
     `privilege`   tinyint(4) NOT NULL DEFAULT '1' COMMENT '用户权限 0 禁用 1 普通 2 管理员 3 admin',
     `status`      tinyint(4) NOT NULL DEFAULT '1' COMMENT '记录状态 0 失效 1 有效',
     `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',

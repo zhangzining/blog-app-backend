@@ -10,4 +10,8 @@ public interface UserDao{
     List<Map> listUsers(Map in);
     int listUsersCountForLogin(Map in);
     int listUsersCount(Map in);
+
+    int listUsersRankingCount(Map in);
+
+    List<Map> listUsersRanking(Map in);
 }

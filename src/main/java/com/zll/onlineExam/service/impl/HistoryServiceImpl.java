@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -58,6 +59,8 @@ public class HistoryServiceImpl implements HistoryService {
             List<Map> articles = HistoryDao.listHistory(BeanConvertUtil.beanCovertMap(in));
             List<HistoryDto> dtoOuts = BeanConvertUtil.covertBeanList(articles,HistoryDto.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

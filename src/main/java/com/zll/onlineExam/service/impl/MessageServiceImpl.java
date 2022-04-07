@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -93,6 +94,8 @@ public class MessageServiceImpl implements MessageService {
             List<Map> messages = MessageDao.listUnreadMessages(BeanConvertUtil.beanCovertMap(in));
             List<MessageDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(messages,MessageDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);
@@ -128,6 +131,8 @@ public class MessageServiceImpl implements MessageService {
             List<Map> messages = MessageDao.listMessages(BeanConvertUtil.beanCovertMap(in));
             List<MessageDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(messages,MessageDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

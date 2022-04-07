@@ -58,4 +58,19 @@ public class UserDaoImpl extends BaseDao implements UserDao {
         }
         return Integer.parseInt(list.get(0).get("count").toString());
     }
+
+    @Override
+    public List<Map> listUsersRanking(Map in) {
+        List<Map> list = sqlTemplate.selectList("UserDaoImpl.listUsersRanking",in);
+        return list;
+    }
+
+    @Override
+    public int listUsersRankingCount(Map in) {
+        List<Map> list = sqlTemplate.selectList("UserDaoImpl.listUsersRankingCount",in);
+        if (list.size() < 1){
+            return 0;
+        }
+        return Integer.parseInt(list.get(0).get("count").toString());
+    }
 }

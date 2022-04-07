@@ -9,6 +9,7 @@ import com.zll.onlineExam.pojo.dto.PageDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -57,6 +58,8 @@ public class ApproveServiceImpl implements ApproveService {
             List<ApproveDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,ApproveDtoOut.class);
 //
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -77,6 +78,8 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
             List<Map> articles = userPaperScoreDao.listUserPaperScore(BeanConvertUtil.beanCovertMap(in));
             List<UserPaperScoreDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,UserPaperScoreDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

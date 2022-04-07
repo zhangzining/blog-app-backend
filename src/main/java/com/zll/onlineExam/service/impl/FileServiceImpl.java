@@ -64,6 +64,8 @@ public class FileServiceImpl implements FileService {
             fileDtos = BeanConvertUtil.covertBeanList(
                     fileDao.listFiles(BeanConvertUtil.beanCovertMap(in)),FileDto.class);
             resp.setData(fileDtos);
+        }else{
+            resp.setData(new ArrayList<>());
         }
         resp.setTotal(count);
         if (in.getPage() != PageDto.DEFAULT_PAGE) {

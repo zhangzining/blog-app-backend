@@ -84,6 +84,8 @@ public class CommentServiceImpl implements CommentService {
                 dtoOuts.add(o);
             }
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);
