@@ -1,20 +1,15 @@
 package com.zll.onlineExam.service.impl;
 
 import com.zll.onlineExam.constant.ServiceConstant;
-import com.zll.onlineExam.dao.PaperDao;
-import com.zll.onlineExam.dao.QuestionDao;
-import com.zll.onlineExam.dao.UserPaperScoreDao;
-import com.zll.onlineExam.dao.UserQuestionAnswerDao;
+import com.zll.onlineExam.dao.*;
 import com.zll.onlineExam.enums.MsgCode;
 import com.zll.onlineExam.pojo.Resp;
 import com.zll.onlineExam.pojo.dto.PageDto;
 import com.zll.onlineExam.pojo.dto.UserQuestionAnswerDto;
-import com.zll.onlineExam.pojo.in.PaperDtoIn;
-import com.zll.onlineExam.pojo.in.QuestionDtoIn;
-import com.zll.onlineExam.pojo.in.UserPaperScoreDtoIn;
-import com.zll.onlineExam.pojo.in.UserQuestionAnswerDtoIn;
+import com.zll.onlineExam.pojo.in.*;
 import com.zll.onlineExam.pojo.out.PaperDtoOut;
 import com.zll.onlineExam.pojo.out.QuestionDtoOut;
+import com.zll.onlineExam.pojo.out.UserDtoOut;
 import com.zll.onlineExam.pojo.out.UserPaperScoreDtoOut;
 import com.zll.onlineExam.service.UserPaperScoreService;
 import com.zll.onlineExam.util.BeanConvertUtil;
@@ -38,6 +33,7 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
     private final UserQuestionAnswerDao userQuestionAnswerDao;
     private final QuestionDao questionDao;
     private final PaperDao paperDao;
+    private final UserDao userDao;
 
     @Override
     public Resp<Void> addUserPaperScore(UserPaperScoreDtoIn in) {
@@ -138,12 +134,19 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
         int correctCount = 0;
         double totalScore = 0;
         for (int i = 0; i < userAnswers.size(); i++) {
-            if (questionDtoOuts.get(i).getAnswers().equals(userAnswers.get(i).getAnswer())){
+            boolean isCorrect = false;
+            if ("fill".equals(questionDtoOuts.get(i).getType()) && questionDtoOuts.get(i).getOption1().equals(userAnswers.get(i).getAnswer())){
+                isCorrect = true;
+            }else if (questionDtoOuts.get(i).getAnswers().equals(userAnswers.get(i).getAnswer())){
+                isCorrect = true;
+            }
+
+            if(isCorrect){
                 // 答对了
                 userAnswers.get(i).setIsCorrect(ServiceConstant.IS_CORRECT);
                 correctCount++;
                 totalScore+=Double.parseDouble(questionDtoOuts.get(i).getScore());
-            }else{
+            } else{
                 // 答错了
                 userAnswers.get(i).setIsCorrect(ServiceConstant.IS_NOT_CORRECT);
             }
@@ -158,6 +161,19 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
         scoreDtoIn.setCostTime(in.getCostTime());
         userPaperScoreDao.addUserPaperScore(BeanConvertUtil.beanCovertMap(scoreDtoIn));
 
+        // 以用户作对题数加积分
+        UserDtoIn userDtoIn = new UserDtoIn();
+        userDtoIn.setUid(in.getUid());
+        int userCount = userDao.listUsersCount(BeanConvertUtil.beanCovertMap(in));
+        if(userCount > 0){
+            List<UserDtoOut> userDtoOuts = BeanConvertUtil.covertBeanList(userDao.listUsers(BeanConvertUtil.beanCovertMap(userDtoIn)),UserDtoOut.class);
+            UserDtoOut user = userDtoOuts.get(0);
+            user.setScore(String.valueOf(Integer.parseInt(user.getScore())+scoreDtoIn.getCorrectCount()));
+            user.setTotalScore(String.valueOf(Integer.parseInt(user.getTotalScore())+scoreDtoIn.getCorrectCount()));
+            userDao.updateUser(BeanConvertUtil.beanCovertMap(user));
+        }else{
+            return new Resp<>(MsgCode.MSG_USER_NOT_EXIST);
+        }
         return resp;
     }
 }

@@ -254,7 +254,7 @@
         <if test="uid != null and uid != ''">
             and t.uid = #{uid}
         </if>
-        order by t.create_time desc
+        order by t.total_score desc
         <if test="page != -1 and page != null ">
             limit #{page}, #{row}
         </if>
