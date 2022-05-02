@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Data
 @NoArgsConstructor
 @Component
-@ConfigurationProperties(prefix = "online-exam",ignoreUnknownFields = false)
+@ConfigurationProperties(prefix = "study",ignoreUnknownFields = false)
 public class MyProperties {
 
     // 一天 ms
@@ -18,7 +18,7 @@ public class MyProperties {
     // 5 分钟
     private long verifyCodeExpTimeMin = 5;
 
-    private String tokenPrefix = "onlineExam ";
+    private String tokenPrefix = "study ";
 
     private String cacheVerifyCodePrefix="VERIFY_CODE-";
 

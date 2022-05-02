@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="NoteDaoImpl">
+    <insert id="addNote" parameterType="Map">
+        insert into note(
+            `creator`,
+            `title`,
+            `content`,
+            `tag`,
+            `importance`,
+            `remark`,
+            `backup`
+        ) values (
+                     #{creator},
+                     #{title},
+                     #{content},
+                     #{tag},
+                     #{importance},
+                     #{remark},
+                     #{backup}
+                 )
+    </insert>
+
+    <update id="updateNote" parameterType="Map">
+        update note t set status = #{status}
+        <if test="creator != null and creator != ''">
+            , t.creator = #{creator}
+        </if>
+        <if test="title != null and title != ''">
+            , t.title = #{title}
+        </if>
+        <if test="content != null and content != ''">
+            , t.content = #{content}
+        </if>
+        <if test="tag != null and tag != ''">
+            , t.tag = #{tag}
+        </if>
+        <if test="importance != null and importance != ''">
+            , t.importance = #{importance}
+        </if>
+        <if test="remark != null and remark != ''">
+            , t.remark = #{remark}
+        </if>
+        <if test="backup != null and backup != ''">
+            , t.backup = #{backup}
+        </if>
+        where t.id = #{id}
+    </update>
+
+    <select id="listNotes" parameterType="Map" resultType="Map">
+        select t.id,
+        t.creator,
+        t.title,
+        t.content,
+        t.tag,
+        t.importance,
+        t.remark,
+        t.backup,
+        t.create_time createTime
+        from note t
+        where t.status = #{status}
+        <if test="creator != null and creator != ''">
+            and t.creator = #{creator}
+        </if>
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="content != null and content != ''">
+            and t.content = #{content}
+        </if>
+        <if test="tag != null and tag != ''">
+            and t.tag = #{tag}
+        </if>
+        <if test="importance != null and importance != ''">
+            and t.importance = #{importance}
+        </if>
+        <if test="remark != null and remark != ''">
+            and t.remark = #{remark}
+        </if>
+        <if test="backup != null and backup != ''">
+            and t.backup = #{backup}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listNotesCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from note t
+        where t.status = #{status}
+        <if test="creator != null and creator != ''">
+            and t.creator = #{creator}
+        </if>
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="content != null and content != ''">
+            and t.content = #{content}
+        </if>
+        <if test="tag != null and tag != ''">
+            and t.tag = #{tag}
+        </if>
+        <if test="importance != null and importance != ''">
+            and t.importance = #{importance}
+        </if>
+        <if test="remark != null and remark != ''">
+            and t.remark = #{remark}
+        </if>
+        <if test="backup != null and backup != ''">
+            and t.backup = #{backup}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+    </select>
+</mapper>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="CourseDaoImpl">
+    <insert id="addCourse" parameterType="Map">
+        insert into course(
+            `creator`,
+            `course_name`,
+            `course_position`,
+            `teacher_name`,
+            `course_day`,
+            `start_section`,
+            `end_section`,
+            `remark`
+        ) values (
+                     #{creator},
+                     #{courseName},
+                     #{coursePosition},
+                     #{teacherName},
+                     #{courseDay},
+                     #{startSection},
+                     #{endSection},
+                     #{remark}
+                 )
+    </insert>
+
+    <update id="updateCourse" parameterType="Map">
+        update course t set status = #{status}
+        <if test="creator != null and creator != ''">
+            , t.creator = #{creator}
+        </if>
+        <if test="courseName != null and courseName != ''">
+            , t.course_name = #{courseName}
+        </if>
+        <if test="coursePosition != null and coursePosition != ''">
+            , t.course_position = #{coursePosition}
+        </if>
+        <if test="teacherName != null and teacherName != ''">
+            , t.teacher_name = #{teacherName}
+        </if>
+        <if test="courseDay != null and courseDay != ''">
+            , t.course_day = #{courseDay}
+        </if>
+        <if test="startSection != null and startSection != ''">
+            , t.start_section = #{startSection}
+        </if>
+        <if test="endSection != null and endSection != ''">
+            , t.end_section = #{endSection}
+        </if>
+        <if test="remark != null and remark != ''">
+            , t.remark = #{remark}
+        </if>
+        where t.id = #{id}
+    </update>
+
+    <select id="listCourses" parameterType="Map" resultType="Map">
+        select t.id,
+        t.creator,
+        t.course_name,
+        t.course_name courseName,
+        t.course_position,
+        t.course_position coursePosition,
+        t.teacher_name,
+        t.teacher_name teacherName,
+        t.course_day,
+        t.course_day courseDay,
+        t.start_section,
+        t.start_section startSection,
+        t.end_section,
+        t.end_section endSection,
+        t.remark,
+        t.create_time createTime
+        from course t
+        where t.status = #{status}
+        <if test="creator != null and creator != ''">
+            and t.creator = #{creator}
+        </if>
+        <if test="courseName != null and courseName != ''">
+            and t.course_name = #{courseName}
+        </if>
+        <if test="coursePosition != null and coursePosition != ''">
+            and t.course_position = #{coursePosition}
+        </if>
+        <if test="teacherName != null and teacherName != ''">
+            and t.teacher_name = #{teacherName}
+        </if>
+        <if test="courseDay != null and courseDay != ''">
+            and t.course_day = #{courseDay}
+        </if>
+        <if test="startSection != null and startSection != ''">
+            and t.start_section = #{startSection}
+        </if>
+        <if test="endSection != null and endSection != ''">
+            and t.end_section = #{endSection}
+        </if>
+        <if test="remark != null and remark != ''">
+            and t.remark = #{remark}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listCoursesCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from course t
+        where t.status = #{status}
+        <if test="creator != null and creator != ''">
+            and t.creator = #{creator}
+        </if>
+        <if test="courseName != null and courseName != ''">
+            and t.course_name = #{courseName}
+        </if>
+        <if test="coursePosition != null and coursePosition != ''">
+            and t.course_position = #{coursePosition}
+        </if>
+        <if test="teacherName != null and teacherName != ''">
+            and t.teacher_name = #{teacherName}
+        </if>
+        <if test="courseDay != null and courseDay != ''">
+            and t.course_day = #{courseDay}
+        </if>
+        <if test="startSection != null and startSection != ''">
+            and t.start_section = #{startSection}
+        </if>
+        <if test="endSection != null and endSection != ''">
+            and t.end_section = #{endSection}
+        </if>
+        <if test="remark != null and remark != ''">
+            and t.remark = #{remark}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+    </select>
+</mapper>

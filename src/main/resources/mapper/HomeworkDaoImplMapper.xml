@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="HomeworkDaoImpl">
+    <insert id="addHomework" parameterType="Map">
+        insert into homework(
+            `title`,
+            `source`,
+            `section`,
+            `knowledge`,
+            `tag`
+        ) values (
+                     #{title},
+                     #{source},
+                     #{section},
+                     #{knowledge},
+                     #{tag}
+                 )
+    </insert>
+
+    <update id="updateHomework" parameterType="Map">
+        update homework t set status = #{status}
+        <if test="title != null and title != ''">
+            , t.title = #{title}
+        </if>
+        <if test="source != null and source != ''">
+            , t.source = #{source}
+        </if>
+        <if test="section != null and section != ''">
+            , t.section = #{section}
+        </if>
+        <if test="knowledge != null and knowledge != ''">
+            , t.knowledge = #{knowledge}
+        </if>
+        <if test="tag != null and tag != ''">
+            , t.tag = #{tag}
+        </if>
+        where t.id = #{id}
+    </update>
+
+    <select id="listHomeworks" parameterType="Map" resultType="Map">
+        select t.id,
+        t.title,
+        t.source,
+        t.section,
+        t.knowledge,
+        t.tag,
+        t.create_time createTime
+        from homework t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="source != null and source != ''">
+            and t.source = #{source}
+        </if>
+        <if test="section != null and section != ''">
+            and t.section = #{section}
+        </if>
+        <if test="knowledge != null and knowledge != ''">
+            and t.knowledge = #{knowledge}
+        </if>
+        <if test="tag != null and tag != ''">
+            and t.tag = #{tag}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+    <select id="listHomeworksCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from homework t
+        where t.status = #{status}
+        <if test="title != null and title != ''">
+            and t.title = #{title}
+        </if>
+        <if test="source != null and source != ''">
+            and t.source = #{source}
+        </if>
+        <if test="section != null and section != ''">
+            and t.section = #{section}
+        </if>
+        <if test="knowledge != null and knowledge != ''">
+            and t.knowledge = #{knowledge}
+        </if>
+        <if test="tag != null and tag != ''">
+            and t.tag = #{tag}
+        </if>
+        <if test="id != null and id != ''">
+            and t.id = #{id}
+        </if>
+    </select>
+</mapper>
