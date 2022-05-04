@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -60,6 +61,8 @@ public class CourseServiceImpl implements CourseService {
             List<Map> articles = courseDao.listCourse(BeanConvertUtil.beanCovertMap(in));
             List<CourseDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,CourseDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

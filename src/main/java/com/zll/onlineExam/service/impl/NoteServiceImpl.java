@@ -12,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -24,6 +26,7 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public Resp<Void> addNote(NoteDtoIn in) {
         Resp<Void> resp = new Resp<>();
+        in.setUpdateTime(new Date());
 
         noteDao.addNote(BeanConvertUtil.beanCovertMap(in));
         return resp;
@@ -32,6 +35,7 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public Resp<Void> updateNote(NoteDtoIn in) {
         Resp<Void> resp = new Resp<>();
+        in.setUpdateTime(new Date());
 
         noteDao.updateNote(BeanConvertUtil.beanCovertMap(in));
         return resp;
@@ -60,6 +64,8 @@ public class NoteServiceImpl implements NoteService {
             List<Map> articles = noteDao.listNote(BeanConvertUtil.beanCovertMap(in));
             List<NoteDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,NoteDtoOut.class);
             resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
         }
 
         resp.setTotal(count);

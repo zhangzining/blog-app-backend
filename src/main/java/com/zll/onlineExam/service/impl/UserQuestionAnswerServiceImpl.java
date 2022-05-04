@@ -3,7 +3,7 @@ package com.zll.onlineExam.service.impl;
 import com.zll.onlineExam.constant.ServiceConstant;
 import com.zll.onlineExam.pojo.Resp;
 import com.zll.onlineExam.pojo.dto.PageDto;
-import com.zll.onlineExam.pojo.in.PaperDtoIn;
+import com.zll.onlineExam.pojo.in.HomeworkDtoIn;
 import com.zll.onlineExam.pojo.in.UserQuestionAnswerDtoIn;
 import com.zll.onlineExam.pojo.out.UserQuestionAnswerDtoOut;
 import com.zll.onlineExam.service.UserQuestionAnswerService;
@@ -30,7 +30,7 @@ public class UserQuestionAnswerServiceImpl implements UserQuestionAnswerService 
         return resp;
     }
     @Override
-    public Resp<Void> addUserQuestionAnswers(PaperDtoIn in) {
+    public Resp<Void> addUserQuestionAnswers(HomeworkDtoIn in) {
         Resp<Void> resp = new Resp<>();
 
         UserQuestionAnswerDao.addUserQuestionAnswers(BeanConvertUtil.beanCovertMap(in));

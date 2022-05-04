@@ -4,7 +4,7 @@ import com.zll.onlineExam.constant.ServiceConstant;
 import com.zll.onlineExam.enums.MsgCode;
 import com.zll.onlineExam.pojo.Resp;
 import com.zll.onlineExam.pojo.dto.PageDto;
-import com.zll.onlineExam.pojo.in.PaperDtoIn;
+import com.zll.onlineExam.pojo.in.HomeworkDtoIn;
 import com.zll.onlineExam.pojo.in.QuestionDtoIn;
 import com.zll.onlineExam.pojo.out.QuestionDtoOut;
 import com.zll.onlineExam.service.QuestionService;
@@ -32,7 +32,7 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public Resp<Void> addQuestions(PaperDtoIn in) {
+    public Resp<Void> addQuestions(HomeworkDtoIn in) {
         Resp<Void> resp = new Resp<>();
         // 如果没传试卷数据报错
         if(in == null || in.getQuestions() == null || in.getQuestions().size() ==0){

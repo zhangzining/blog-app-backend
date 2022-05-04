@@ -12,6 +12,7 @@
             `tag`,
             `importance`,
             `remark`,
+            `update_time`,
             `backup`
         ) values (
                      #{creator},
@@ -20,6 +21,7 @@
                      #{tag},
                      #{importance},
                      #{remark},
+                     #{updateTime},
                      #{backup}
                  )
     </insert>
@@ -47,6 +49,9 @@
         <if test="backup != null and backup != ''">
             , t.backup = #{backup}
         </if>
+        <if test="updateTime != null">
+            , t.update_time = #{updateTime}
+        </if>
         where t.id = #{id}
     </update>
 
@@ -59,14 +64,15 @@
         t.importance,
         t.remark,
         t.backup,
-        t.create_time createTime
+        t.create_time createTime,
+        t.update_time updateTime
         from note t
         where t.status = #{status}
         <if test="creator != null and creator != ''">
             and t.creator = #{creator}
         </if>
         <if test="title != null and title != ''">
-            and t.title = #{title}
+            and t.title like concat('%',#{title},'%')
         </if>
         <if test="content != null and content != ''">
             and t.content = #{content}
@@ -99,7 +105,7 @@
             and t.creator = #{creator}
         </if>
         <if test="title != null and title != ''">
-            and t.title = #{title}
+            and t.title like concat('%',#{title},'%')
         </if>
         <if test="content != null and content != ''">
             and t.content = #{content}

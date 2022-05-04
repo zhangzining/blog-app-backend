@@ -7,7 +7,6 @@ import com.zll.onlineExam.pojo.Resp;
 import com.zll.onlineExam.pojo.dto.PageDto;
 import com.zll.onlineExam.pojo.dto.UserQuestionAnswerDto;
 import com.zll.onlineExam.pojo.in.*;
-import com.zll.onlineExam.pojo.out.PaperDtoOut;
 import com.zll.onlineExam.pojo.out.QuestionDtoOut;
 import com.zll.onlineExam.pojo.out.UserDtoOut;
 import com.zll.onlineExam.pojo.out.UserPaperScoreDtoOut;
@@ -17,8 +16,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -88,7 +85,7 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
     }
 
     @Override
-    public Resp<Void> computeScore(PaperDtoIn in) {
+    public Resp<Void> computeScore(HomeworkDtoIn in) {
         Resp<Void> resp = new Resp<>();
 
         // 如果过期的试卷，不准提交
@@ -96,16 +93,10 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
         if (papersCount != 1){
             return new Resp<>(MsgCode.MSG_REPEAT_DO_EXAM);
         }
-        List<Map> paper = paperDao.listPaper(BeanConvertUtil.beanCovertMap(in));
-        PaperDtoOut paperDtoOut = BeanConvertUtil.covertBeanList(paper, PaperDtoOut.class).get(0);
-        LocalDate expire = LocalDate.parse(paperDtoOut.getExpireTime(), DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-        if (expire.isBefore(LocalDate.now())){
-            return new Resp<>(MsgCode.MSG_PAPER_EXPIRE);
-        }
 
         // 如果有成绩记录了，不准重复提交
         UserPaperScoreDtoIn scoreDtoIn = new UserPaperScoreDtoIn();
-        scoreDtoIn.setPid(in.getPid());
+        scoreDtoIn.setPid(in.getId());
         scoreDtoIn.setUid(in.getUid());
         int paperScoresCount = userPaperScoreDao.listUserPaperScoresCount(BeanConvertUtil.beanCovertMap(scoreDtoIn));
         if (paperScoresCount>0){
@@ -114,7 +105,7 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
 
         // 查找试卷
         QuestionDtoIn questionDtoIn = new QuestionDtoIn();
-        questionDtoIn.setPid(in.getPid());
+        questionDtoIn.setPid(in.getId());
 
         int questionCount = questionDao.listQuestionsCount(BeanConvertUtil.beanCovertMap(questionDtoIn));
         if (in.getUserAnswers().size() != questionCount){
@@ -158,7 +149,7 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
 
         scoreDtoIn.setCorrectCount(correctCount);
         scoreDtoIn.setTotalScore(String.valueOf(totalScore));
-        scoreDtoIn.setCostTime(in.getCostTime());
+        scoreDtoIn.setCostTime("");
         userPaperScoreDao.addUserPaperScore(BeanConvertUtil.beanCovertMap(scoreDtoIn));
 
         // 以用户作对题数加积分

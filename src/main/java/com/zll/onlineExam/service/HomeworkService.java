@@ -12,4 +12,5 @@ public interface HomeworkService {
     Resp<Void> updateHomework(HomeworkDtoIn in);
     Resp<Void> deleteHomework(HomeworkDtoIn in);
     Resp<List<HomeworkDtoOut>> listHomeworks(HomeworkDtoIn in);
+    Resp<HomeworkDtoOut> listHomeworkQuestions(HomeworkDtoIn in);
 }
