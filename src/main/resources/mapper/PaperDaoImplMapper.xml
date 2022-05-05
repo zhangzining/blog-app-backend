@@ -5,19 +5,16 @@
 
 <mapper namespace="PaperDaoImpl">
     <insert id="addPaper" parameterType="Map">
-        insert into paper(
-            `title`,
-            `source`,
-            `section`,
-            `knowledge`,
-            `tag`
-        ) values (
-            #{title},
-            #{source},
-            #{section},
-            #{knowledge},
-            #{tag}
-        )
+        insert into paper(`title`,
+                          `source`,
+                          `section`,
+                          `knowledge`,
+                          `tag`)
+        values (#{title},
+                #{source},
+                #{section},
+                #{knowledge},
+                #{tag})
     </insert>
 
     <update id="updatePaper" parameterType="Map">
@@ -41,7 +38,7 @@
     </update>
 
     <select id="listPapers" parameterType="Map" resultType="Map">
-        select t.pid,
+        select distinct t.pid,
         t.title,
         t.source,
         t.section,
@@ -53,26 +50,31 @@
         ups.correct_count userCorrectCount,
         ups.cost_time userCostTime,
         ups.total_score userTotalScore
-        from paper t
+        from (paper t,question q)
         left join (
-            select count(q.qid) question_count,sum(q.score) question_sum,q.pid
-            from question q
-            group by q.pid
-            ) as q_c
-            on q_c.pid = t.pid
+        select count(q.qid) question_count,sum(q.score) question_sum,q.pid
+        from question q
+        group by q.pid
+        ) as q_c
+        on q_c.pid = t.pid
         left join user_paper_score ups on
             t.pid = ups.pid and
             ups.uid = #{uid} and
             ups.status = #{status}
         where t.status = #{status}
+        <if test="queryQuestion != null and queryQuestion != ''">
+            and q.pid = t.pid
+            and q.status = #{status}
+            and q.title like concat('%',#{queryQuestion},'%')
+        </if>
         <if test="title != null and title != ''">
             and t.title like concat('%',#{title},'%')
         </if>
-        <if test="type != null and type != ''">
-            and t.type = #{type}
+        <if test="source != null and source != ''">
+            and t.source = #{source}
         </if>
-        <if test="duration != null and duration != ''">
-            and t.duration = #{duration}
+        <if test="section != null and section != ''">
+            and t.section = #{section}
         </if>
         <if test="tag != null and tag != ''">
             and t.tag = #{tag}
@@ -87,17 +89,22 @@
     </select>
 
     <select id="listPapersCount" parameterType="Map" resultType="Map">
-        select count(1) count
-        from paper t
+        select count( distinct t.pid) count
+        from (paper t,question q)
         where t.status = #{status}
+        <if test="queryQuestion != null and queryQuestion != ''">
+            and q.pid = t.pid
+            and q.status = #{status}
+            and q.title like concat('%',#{queryQuestion},'%')
+        </if>
         <if test="title != null and title != ''">
             and t.title like concat('%',#{title},'%')
         </if>
-        <if test="type != null and type != ''">
-            and t.type = #{type}
+        <if test="source != null and source != ''">
+            and t.source = #{source}
         </if>
-        <if test="duration != null and duration != ''">
-            and t.duration = #{duration}
+        <if test="section != null and section != ''">
+            and t.section = #{section}
         </if>
         <if test="tag != null and tag != ''">
             and t.tag = #{tag}
@@ -109,12 +116,12 @@
 
     <select id="listPapersRanking" parameterType="Map" resultType="Map">
         select ups.pid,
-               ups.total_score userTotalScore,
-               ups.cost_time userCostTime,
-               ups.correct_count userCorrectCount,
-               ups.uid committerId,
-               ups.create_time createTime,
-               u.nickname committerName
+        ups.total_score userTotalScore,
+        ups.cost_time userCostTime,
+        ups.correct_count userCorrectCount,
+        ups.uid committerId,
+        ups.create_time createTime,
+        u.nickname committerName
         from user_paper_score ups, user u
         <if test="uid != null and uid != ''">
             and t.uid = #{uid}
@@ -136,6 +143,89 @@
         <if test="uid != null and uid != ''">
             and t.uid = #{uid}
         </if>
+    </select>
+
+    <select id="listDonePapers" parameterType="Map" resultType="Map">
+        select distinct t.pid,
+        t.title,
+        t.source,
+        t.section,
+        t.knowledge,
+        t.tag,
+        ups.create_time createTime,
+        q_c.question_count questionCount,
+        q_c.question_sum totalScore,
+        ups.correct_count userCorrectCount,
+        ups.cost_time userCostTime,
+        ups.total_score userTotalScore
+        from (paper t, user_paper_score ups, question q)
+        left join (
+            select count(q.qid) question_count,sum(q.score) question_sum,q.pid
+            from question q
+            group by q.pid
+        ) as q_c
+            on q_c.pid = t.pid
+
+        where t.status = #{status}
+        and ups.status = #{status}
+        and t.pid = ups.pid
+        and ups.uid = #{uid}
+        <if test="queryQuestion != null and queryQuestion != ''">
+            and q.pid = t.pid
+            and q.status = #{status}
+            and q.title like concat('%',#{queryQuestion},'%')
+        </if>
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listDonePapersCount" parameterType="Map" resultType="Map">
+        select count(distinct t.pid) count
+        from paper t, user_paper_score ups, question q
+        where t.status = #{status}
+        and ups.status = #{status}
+        and t.pid = ups.pid
+        and ups.uid = #{uid}
+        <if test="queryQuestion != null and queryQuestion != ''">
+            and q.pid = t.pid
+            and q.status = #{status}
+            and q.title like concat('%',#{queryQuestion},'%')
+        </if>
+    </select>
+
+    <select id="listTodoPapers" parameterType="Map" resultType="Map">
+        select t.pid,
+        t.title,
+        t.source,
+        t.section,
+        t.knowledge,
+        t.tag,
+        t.create_time createTime,
+        q_c.question_count questionCount,
+        q_c.question_sum totalScore
+        from paper t
+        left join (
+        select count(q.qid) question_count,sum(q.score) question_sum,q.pid
+        from question q
+        group by q.pid
+        ) as q_c
+        on q_c.pid = t.pid
+
+        where t.status = #{status}
+        and t.pid not in (select ups.pid from user_paper_score ups where ups.status = #{status} and ups.uid = #{uid})
+        order by t.create_time desc
+        <if test="page != -1 and page != null ">
+            limit #{page}, #{row}
+        </if>
+    </select>
+
+    <select id="listTodoPapersCount" parameterType="Map" resultType="Map">
+        select count(1) count
+        from paper t
+        where t.status = #{status}
+          and t.pid not in (select ups.pid from user_paper_score ups where ups.status = #{status} and ups.uid = #{uid})
     </select>
 
 </mapper>

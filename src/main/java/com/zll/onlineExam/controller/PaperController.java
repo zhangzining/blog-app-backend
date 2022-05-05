@@ -12,6 +12,7 @@ import com.zll.onlineExam.util.BeanConvertUtil;
 import com.zll.onlineExam.util.RespUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -93,9 +94,36 @@ public class PaperController {
      */
     @RequestMapping(value = "listPaper",method = RequestMethod.POST)
     public ResponseEntity<Resp<?>> listPaper(@RequestBody JSONObject json){
-
         PaperDtoIn in = BeanConvertUtil.covertBean(json, PaperDtoIn.class);
         Resp<List<PaperDtoOut>> resp = paperService.listPapers(in);
+        return RespUtil.OK(resp);
+    }
+
+    /**
+     * 列出未做的试卷
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "listTodoPaper",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listTodoPaper(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"uid","uID不能为空");
+
+        PaperDtoIn in = BeanConvertUtil.covertBean(json, PaperDtoIn.class);
+        Resp<List<PaperDtoOut>> resp = paperService.listTodoPaper(in);
+        return RespUtil.OK(resp);
+    }
+
+    /**
+     * 列出已做的试卷
+     * @param json
+     * @return
+     */
+    @RequestMapping(value = "listDonePaper",method = RequestMethod.POST)
+    public ResponseEntity<Resp<?>> listDonePaper(@RequestBody JSONObject json){
+        Assert.hasKeyAndValue(json,"uid","uID不能为空");
+
+        PaperDtoIn in = BeanConvertUtil.covertBean(json, PaperDtoIn.class);
+        Resp<List<PaperDtoOut>> resp = paperService.listDonePaper(in);
         return RespUtil.OK(resp);
     }
 

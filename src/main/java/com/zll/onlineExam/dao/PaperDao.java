@@ -10,4 +10,13 @@ public interface PaperDao {
     int listPapersCount(Map in);
     int listPapersRankingCount(Map in);
     List<Map> listPaperRanking(Map in);
+
+    int listDonePapersCount(Map in);
+
+    List<Map> listDonePaper(Map in);
+
+    int listTodoPapersCount(Map in);
+
+    List<Map> listTodoPaper(Map in);
+
 }

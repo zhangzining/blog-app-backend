@@ -13,4 +13,9 @@ public interface PaperService {
     Resp<List<PaperDtoOut>> listPapers(PaperDtoIn in);
     Resp<PaperDtoOut> listPaperQuestions(PaperDtoIn in);
     Resp<List<PaperDtoOut>> listPaperRanking(PaperDtoIn in);
+
+    Resp<List<PaperDtoOut>> listDonePaper(PaperDtoIn in);
+
+    Resp<List<PaperDtoOut>> listTodoPaper(PaperDtoIn in);
+
 }

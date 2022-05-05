@@ -173,4 +173,61 @@ public class PaperServiceImpl implements PaperService {
         }
         return resp;
     }
+
+    @Override
+    public Resp<List<PaperDtoOut>> listDonePaper(PaperDtoIn in) {
+        Resp<List<PaperDtoOut>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+        int count = PaperDao.listDonePapersCount(BeanConvertUtil.beanCovertMap(in));
+        if (count > 0){
+            List<Map> articles = PaperDao.listDonePaper(BeanConvertUtil.beanCovertMap(in));
+            List<PaperDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,PaperDtoOut.class);
+            resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
+        }
+
+        resp.setTotal(count);
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
+        return resp;
+    }
+
+    @Override
+    public Resp<List<PaperDtoOut>> listTodoPaper(PaperDtoIn in) {
+        Resp<List<PaperDtoOut>> resp = new Resp<>();
+        if (in.getPage() != PageDto.DEFAULT_PAGE){
+            if (in.getRow() == PageDto.DEFAULT_PAGE){
+                in.setPage(PageDto.DEFAULT_PAGE);
+            }else{
+                in.setPage((in.getPage() - 1) * in.getRow());
+            }
+        }
+        int count = PaperDao.listTodoPapersCount(BeanConvertUtil.beanCovertMap(in));
+        if (count > 0){
+            List<Map> articles = PaperDao.listTodoPaper(BeanConvertUtil.beanCovertMap(in));
+            List<PaperDtoOut> dtoOuts = BeanConvertUtil.covertBeanList(articles,PaperDtoOut.class);
+            resp.setData(dtoOuts);
+        }else{
+            resp.setData(new ArrayList<>());
+        }
+
+        resp.setTotal(count);
+        if (in.getPage() != PageDto.DEFAULT_PAGE) {
+            resp.setRecords((int) Math.ceil((double) count / (double) in.getRow()));
+            resp.setPage(in.getPage());
+            resp.setRow(in.getRow());
+        }
+        return resp;
+    }
+
 }
