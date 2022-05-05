@@ -19,17 +19,15 @@ public class PaperDto extends PageDto{
 
     @ApiModelProperty("主键id")
     private Long pid;
-    @ApiModelProperty("试卷标题")
+    @ApiModelProperty("作业标题")
     private String title;
-    @ApiModelProperty("试卷简介")
-    private String summary;
-    @ApiModelProperty("试卷类型 limited unlimited")
-    private String type;
-    @ApiModelProperty("测试时长 分钟")
-    private String duration;
-    @ApiModelProperty("过期时间")
-    private String expireTime;
-    @ApiModelProperty("试卷标签")
+    @ApiModelProperty("作业来源")
+    private String source;
+    @ApiModelProperty("作业章节")
+    private String section;
+    @ApiModelProperty("知识点")
+    private String knowledge;
+    @ApiModelProperty("作业标签")
     private String tag;
     @ApiModelProperty("记录状态 0 失效 1 有效")
     private int status = ServiceConstant.STATUS_VALID;

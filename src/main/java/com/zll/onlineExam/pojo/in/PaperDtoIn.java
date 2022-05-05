@@ -24,6 +24,8 @@ public class PaperDtoIn extends PaperDto {
     private String uid;
     @ApiModelProperty("做题的时长")
     private String costTime;
+    @ApiModelProperty("查询题目")
+    private String QueryQuestion;
 
     public String getUid() {
         return uid;

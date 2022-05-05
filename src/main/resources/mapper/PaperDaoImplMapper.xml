@@ -7,19 +7,17 @@
     <insert id="addPaper" parameterType="Map">
         insert into paper(
             `title`,
-            `summary`,
-            `type`,
-            `duration`,
-            `expire_time`,
+            `source`,
+            `section`,
+            `knowledge`,
             `tag`
         ) values (
-                     #{title},
-                     #{summary},
-                     #{type},
-                     #{duration},
-                     #{expireTime},
-                     #{tag}
-                 )
+            #{title},
+            #{source},
+            #{section},
+            #{knowledge},
+            #{tag}
+        )
     </insert>
 
     <update id="updatePaper" parameterType="Map">
@@ -27,17 +25,14 @@
         <if test="title != null and title != ''">
             , t.title = #{title}
         </if>
-        <if test="summary != null and summary != ''">
-            , t.summary = #{summary}
+        <if test="source != null and source != ''">
+            , t.source = #{source}
         </if>
-        <if test="type != null and type != ''">
-            , t.type = #{type}
+        <if test="section != null and section != ''">
+            , t.section = #{section}
         </if>
-        <if test="duration != null and duration != ''">
-            , t.duration = #{duration}
-        </if>
-        <if test="expireTime != null and expireTime != ''">
-            , t.expire_time = #{expireTime}
+        <if test="knowledge != null and knowledge != ''">
+            , t.knowledge = #{knowledge}
         </if>
         <if test="tag != null and tag != ''">
             , t.tag = #{tag}
@@ -48,11 +43,9 @@
     <select id="listPapers" parameterType="Map" resultType="Map">
         select t.pid,
         t.title,
-        t.summary,
-        t.type,
-        t.duration,
-        t.expire_time,
-        t.expire_time expireTime,
+        t.source,
+        t.section,
+        t.knowledge,
         t.tag,
         t.create_time createTime,
         q_c.question_count questionCount,

@@ -2,11 +2,11 @@ package com.zll.onlineExam.controller;
 
 import com.alibaba.fastjson.JSONObject;
 import com.zll.onlineExam.enums.MsgCode;
+import com.zll.onlineExam.pojo.in.PaperDtoIn;
 import com.zll.onlineExam.util.Assert;
 import com.zll.onlineExam.util.BeanConvertUtil;
 import com.zll.onlineExam.util.RespUtil;
 import com.zll.onlineExam.pojo.Resp;
-import com.zll.onlineExam.pojo.in.HomeworkDtoIn;
 import com.zll.onlineExam.pojo.in.UserQuestionAnswerDtoIn;
 import com.zll.onlineExam.service.UserPaperScoreService;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +37,7 @@ public class ExamController {
         Assert.hasKeyAndValue(json,"uid","用户ID不能为空");
         Assert.hasKeyAndValue(json,"costTime","做题时长不能为空");
 
-        HomeworkDtoIn in = BeanConvertUtil.covertBean(json, HomeworkDtoIn.class);
+        PaperDtoIn in = BeanConvertUtil.covertBean(json, PaperDtoIn.class);
         in.setUserAnswers(BeanConvertUtil.covertBeanList(json.getJSONArray("userAnswers"), UserQuestionAnswerDtoIn.class));
         if (in.getUserAnswers() == null || in.getUserAnswers().size() == 0){
             return RespUtil.SYSTEM_ERROR(MsgCode.MSG_ANSWER_EMPTY);

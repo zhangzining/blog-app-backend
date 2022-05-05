@@ -85,7 +85,7 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
     }
 
     @Override
-    public Resp<Void> computeScore(HomeworkDtoIn in) {
+    public Resp<Void> computeScore(PaperDtoIn in) {
         Resp<Void> resp = new Resp<>();
 
         // 如果过期的试卷，不准提交
@@ -96,7 +96,7 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
 
         // 如果有成绩记录了，不准重复提交
         UserPaperScoreDtoIn scoreDtoIn = new UserPaperScoreDtoIn();
-        scoreDtoIn.setPid(in.getId());
+        scoreDtoIn.setPid(in.getPid());
         scoreDtoIn.setUid(in.getUid());
         int paperScoresCount = userPaperScoreDao.listUserPaperScoresCount(BeanConvertUtil.beanCovertMap(scoreDtoIn));
         if (paperScoresCount>0){
@@ -105,7 +105,7 @@ public class UserPaperScoreServiceImpl implements UserPaperScoreService {
 
         // 查找试卷
         QuestionDtoIn questionDtoIn = new QuestionDtoIn();
-        questionDtoIn.setPid(in.getId());
+        questionDtoIn.setPid(in.getPid());
 
         int questionCount = questionDao.listQuestionsCount(BeanConvertUtil.beanCovertMap(questionDtoIn));
         if (in.getUserAnswers().size() != questionCount){
