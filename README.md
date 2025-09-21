@@ -1,15 +1,30 @@
-# webAPP-end
+# Blog App backend codebase
 
-#### 介绍
-使用springboot 以及 mybatis 制作的前后端分离的网站后端
+创建时间：2021年8月
 
-#### 软件架构
-使用 SSM 架构
+#### 依赖
+
+- Springboot 2.5.3
+- Mybatis
+- Spring data redis
+
+#### 功能
+
+- 用户登录注册
+- 用户发布文章
+- 关注用户
+- 用户投诉
+- 用户关注、点赞、评论、收藏
+- 管理员管理用户
+- 管理员发布消息
+- 管理员管理产品
+- 管理员处理投诉
 
 
-#### 安装教程
+#### 安装和使用
 
-1.  使用 IDEA 打开项目
-2.  配置 yaml 中的 数据库连接
-3.  使用 sql 文件夹下的 DDL 建表
+1. Maven import
+2. 使用 ```resources/sql/``` 下的DDL文件初始化数据表
+3. 根据实际填写 ```Application.yml``` 中的连接参数
+4. 启动应用
 
